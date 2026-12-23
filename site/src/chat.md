@@ -2,13 +2,13 @@
 title: Ask the data
 toc: false
 sql:
-  players: ./data/players.csv
-  shortlist: ./data/shortlist.csv
-  careers: ./data/careers.csv
-  matches: ./data/matches.csv
-  ladders: ./data/ladders.csv
-  teams: ./data/teams.csv
-  clubs: ./data/clubs.csv
+  players: ./data/chat/players.parquet
+  shortlist: ./data/chat/shortlist.parquet
+  careers: ./data/chat/careers.parquet
+  matches: ./data/chat/matches.parquet
+  ladders: ./data/chat/ladders.parquet
+  teams: ./data/chat/teams.parquet
+  clubs: ./data/chat/clubs.parquet
   appearances: ./data/appearances.parquet
   member_matches: ./data/member_matches.parquet
 ---

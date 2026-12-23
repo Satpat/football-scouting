@@ -526,6 +526,20 @@ def member_match_frame(member_matches: dict, known_matches: set, player_teams: d
     return df.sort_values(["player_id", "date"])
 
 
+def chat_copies(data_dir):
+    """Parquet copies of every CSV, for Ask the data only.
+
+    Pages gzips CSVs, and a DuckDB range read of a URL another page has already
+    downloaded in full fails. No other page may load site/src/data/chat/.
+    """
+    import duckdb
+
+    out = data_dir / "chat"
+    out.mkdir(exist_ok=True)
+    for csv in sorted(data_dir.glob("*.csv")):
+        duckdb.sql(f"COPY (FROM read_csv('{csv}')) TO '{out / csv.stem}.parquet' (FORMAT parquet)")
+
+
 def main():
     tables = build_scouting.compute()
     profiles, careers, member_matches = load_profiles()
@@ -599,6 +613,8 @@ def main():
         else:
             df.to_csv(SITE_DATA / name, index=False)
         print(f"{name}: {len(df)} rows x {len(df.columns)} cols, {(SITE_DATA / name).stat().st_size / 1e6:.2f} MB")
+
+    chat_copies(SITE_DATA)
 
     labels = {c: {"label": v[0], "short": v[1], "desc": v[2], "fmt": v[3], "higher_is_better": v[4], "metric": v[5]}
               for c, v in LABELS.items()}

@@ -41,7 +41,7 @@ python build_site_data.py
 # 3. Commit site/src/data and push — GitHub Actions rebuilds the site.
 ```
 
-Python deps: `pip install pandas openpyxl requests pyarrow`.
+Python deps: `pip install pandas openpyxl requests pyarrow duckdb`.
 
 ## Run the site locally
 
