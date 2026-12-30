@@ -37,6 +37,25 @@ test('wrong association fails before extraction', () => {
 });
 
 const response = (data, next_cursor) => ({ok:true, json:()=>({data,meta:{next_cursor}})});
+test('missing cursor metadata cannot certify the last page', async () => {
+  const w = {};
+  load(w, 'FSA_2026', ()=>({ok:true,json:()=>({data:[]})}));
+  w.__v2.state.leagues = [{}];
+  await assert.rejects(w.__v2.results(), /cursor/);
+});
+
+test('profile failures are reported once and removed on successful retry', async () => {
+  const w = {};
+  let ok = false;
+  load(w, 'FSA_2026', ()=>({ok,status:400,json:()=>({data:{age:20}})}));
+  w.__p.ids = ['p'];
+  await w.__p.profiles();
+  const errors = () => ['profiles','careers','matches'].flatMap(k=>JSON.parse(w.__p.dump(k)).errors);
+  assert.equal(errors().length, 1);
+  ok = true;
+  await w.__p.profiles();
+  assert.equal(errors().length, 0);
+});
 test('missing SL2 fails even with other leagues present', async () => {
   const w = {};
   load(w, 'FSA_2026', ()=>response([{name:'HPG Homes State League 1',leagues:[{}]}]));

@@ -24,10 +24,11 @@
   const attrs = (rec) => (rec && rec.attributes) ? { hash_id: rec.hash_id || rec.id, ...rec.attributes } : rec;
   const list = (body) => Array.isArray(body) ? body : (Array.isArray(body.data) ? body.data : Object.values(body.data || {}));
 
-  async function batched(items, fn) {
+  async function batched(part, items, fn) {
+    st.errors = st.errors.filter(e => e.part !== part);
     for (let i = 0; i < items.length; i += BATCH) {
       await Promise.all(items.slice(i, i + BATCH).map(async (it) => {
-        try { await fn(it); } catch (e) { st.errors.push({ item: it, error: String(e) }); }
+        try { await fn(it); } catch (e) { st.errors.push({ part, item: it, error: String(e) }); }
       }));
     }
   }
@@ -37,19 +38,19 @@
     run: RUN,
     ids: [...new Set(players.map(p => p.user_hash_id).filter(Boolean))],
     async profiles() {
-      await batched(api.ids.filter((id) => !st.profiles[id]), async (id) => {
+      await batched('profiles', api.ids.filter((id) => !st.profiles[id]), async (id) => {
         st.profiles[id] = attrs((await get(`memberprofile/${id}?tenant=${TENANT}&season=${SEASON}`)).data);
       });
       return Object.keys(st.profiles).length;
     },
     async careers() {
-      await batched(api.ids.filter((id) => !st.careers[id]), async (id) => {
+      await batched('careers', api.ids.filter((id) => !st.careers[id]), async (id) => {
         st.careers[id] = list(await get(`memberprofile-careers/member/${id}/tenant/${TENANT}?member=${id}&season=${SEASON}`)).map(attrs);
       });
       return Object.keys(st.careers).length;
     },
     async matches() {
-      await batched(api.ids.filter((id) => !st.member_matches[id]), async (id) => {
+      await batched('matches', api.ids.filter((id) => !st.member_matches[id]), async (id) => {
         st.member_matches[id] = list(await get(`memberprofile-matches/member/${id}?member=${id}&tenant=${TENANT}&date_range=default&m=${id}&season=${SEASON}`)).map(attrs);
       });
       return Object.keys(st.member_matches).length;
@@ -60,7 +61,7 @@
       const keys = Object.keys(st[key]).sort();
       const size = Math.ceil(keys.length / n);
       const slice = Object.fromEntries(keys.slice(i * size, (i + 1) * size).map((k) => [k, st[key][k]]));
-      return JSON.stringify({ ...head, slice: i, of: n, [key]: slice, errors: i === 0 ? st.errors : [] });
+      return JSON.stringify({ ...head, slice: i, of: n, [key]: slice, errors: i === 0 ? st.errors.filter(e => e.part === part) : [] });
     },
   };
   window.__p = api;

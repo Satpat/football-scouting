@@ -33,7 +33,7 @@ def unwrap(path: Path) -> dict:
 def validate(data, raw_path, profiles):
     if profiles:
         raw = json.loads(raw_path.read_text())
-        if any(raw[k] != data[k] for k in ("run", "tenant", "season")):
+        if "run" in data and any(raw[k] != data[k] for k in ("run", "tenant", "season")):
             raise ValueError("Profile run differs from saved matches")
         ids = {p["user_hash_id"] for team in raw["members"].values() for p in team
                if p.get("role_slug") == "player" and p.get("user_hash_id")}
@@ -42,12 +42,16 @@ def validate(data, raw_path, profiles):
                 raise ValueError(f"{key} does not cover the lineup players")
         return
     matches = {f["match_hash_id"] for f in data["fixtures"]}
-    if not matches or not all(matches) or len(matches) != len(data["fixtures"]):
-        raise ValueError("Missing or duplicate fixture IDs")
+    for key in ("match_hash_id", "hash_id"):
+        ids = {f.get(key) for f in data["fixtures"]}
+        if not ids or not all(ids) or len(ids) != len(data["fixtures"]):
+            raise ValueError(f"Missing or duplicate {key}")
     if matches != data["mc"].keys() or not all(data["mc"].values()):
         raise ValueError("Match centres differ from fixtures")
     if {f"{mid}:{side}" for mid in matches for side in ("home", "away")} != data["members"].keys():
         raise ValueError("Lineups differ from fixtures")
+    if any(not isinstance(team, list) for team in data["members"].values()):
+        raise ValueError("Invalid lineup")
     if not data["leagues"] or {lg["league_id"] for lg in data["leagues"]} != data["ladders"].keys():
         raise ValueError("Ladders differ from leagues")
 
@@ -72,11 +76,11 @@ def main():
                 raise ValueError("Unknown run")
             if not d.get("tenant") or not d.get("season"):
                 raise ValueError("Missing tenant or season")
-            if "slice" in d or "of" in d:
-                count, seen = slices.setdefault(part, (d["of"], set()))
-                if count != d["of"] or not 0 <= d["slice"] < count or d["slice"] in seen:
-                    raise ValueError(f"Invalid {part} slice")
-                seen.add(d["slice"])
+        if "slice" in d or "of" in d:
+            count, seen = slices.setdefault(part, (d["of"], set()))
+            if count != d["of"] or not 0 <= d["slice"] < count or d["slice"] in seen:
+                raise ValueError(f"Invalid {part} slice")
+            seen.add(d["slice"])
         for k in ("extracted_at", "run", "tenant", "season"):
             if k in d:
                 merged[k] = d[k]
@@ -90,20 +94,24 @@ def main():
                 merged[k].update(d[k])
         print(f"{f.name}: part={part} " + ", ".join(f"{k}={len(d[k])}" for k in ("leagues", "fixtures", "mc", "members", "ladders", "profiles", "careers", "member_matches") if k in d))
 
+    if any(len(seen) != count for count, seen in slices.values()):
+        raise ValueError("Missing slices")
+    profiles = any(merged[k] for k in ("profiles", "careers", "member_matches"))
+    if profiles and any(merged[k] for k in ("fixtures", "leagues", "mc", "members", "ladders")):
+        raise ValueError("Merge profiles separately")
     if "run" in merged:
-        if any(len(seen) != count for count, seen in slices.values()):
-            raise ValueError("Missing slices")
-        profiles = any(merged[k] for k in ("profiles", "careers", "member_matches"))
-        if profiles and any(merged[k] for k in ("fixtures", "leagues", "mc", "members", "ladders")):
-            raise ValueError("Merge profiles separately")
         root = Path("output") / merged["run"]
         validate(merged, root / "raw.json", profiles)
         target = root / ("profiles.json" if profiles else "raw.json")
         if args.out and args.out != target:
             raise ValueError(f"Tagged dumps must use {target}")
         args.out = target
-    elif not args.out:
-        args.out = Path("output/dribl_raw_2026_v2.json")
+    else:
+        raw_path = Path("output/dribl_raw_2026_v2.json")
+        if profiles and (not args.out or args.out.resolve() == raw_path.resolve()):
+            raise ValueError("Specify a separate output file for legacy profiles")
+        validate(merged, raw_path, profiles)
+        args.out = args.out or raw_path
     args.out.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile("w", dir=args.out.parent, delete=False) as fh:
         tmp = Path(fh.name)

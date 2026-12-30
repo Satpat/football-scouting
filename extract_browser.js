@@ -90,7 +90,8 @@
             if (a.status !== 'complete') continue;
             fixtures.push({ ...lg, hash_id: f.hash_id || a.hash_id || a.id, match_hash_id: a.match_hash_id, home_team_hash_id: a.home_team_hash_id, away_team_hash_id: a.away_team_hash_id, date: a.date, name: a.name, round: a.round_label || a.round });
           }
-          cursor = body.meta && body.meta.next_cursor;
+          cursor = body.meta?.next_cursor;
+          if (cursor !== null && (typeof cursor !== 'string' || !cursor)) throw new Error(`${RUN}: missing results cursor`);
           if (cursor && (seen.has(cursor) || seen.size >= 99)) throw new Error(`${RUN}: invalid results cursor`);
           seen.add(cursor);
         } while (cursor);

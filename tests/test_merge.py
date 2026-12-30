@@ -7,7 +7,7 @@ from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "merge_dumps.py"
 HEADER = dict(run="FSA_2026", tenant="t", season="s")
-RAW = dict(HEADER, part="all", fixtures=[{"match_hash_id":"m"}],
+RAW = dict(HEADER, part="all", fixtures=[{"match_hash_id":"m","hash_id":"f"}],
            leagues=[{"league_id":"l"}], ladders={"l":[]}, mc={"m":{"id":"m"}},
            members={"m:home":[{"role_slug":"player","user_hash_id":"p"}], "m:away":[]})
 PROFILES = dict(HEADER, part="profiles", profiles={"p":{"age":20}})
@@ -57,3 +57,11 @@ class Merge(unittest.TestCase):
         del part["run"]
         self.assertEqual(self.merge(part).returncode,0)
         self.assertTrue((self.root/"output/dribl_raw_2026_v2.json").exists())
+        self.assertNotEqual(self.merge(dict(part, mc={})).returncode,0)
+
+    def test_invalid_lineup_and_duplicate_fixture(self):
+        self.assertNotEqual(self.merge(dict(RAW, members={"m:home":[], "m:away":None})).returncode,0)
+        duplicate = dict(RAW, fixtures=RAW["fixtures"]+[{"match_hash_id":"n","hash_id":"f"}],
+                         mc={"m":{"id":"m"},"n":{"id":"n"}},
+                         members={**RAW["members"],"n:home":[],"n:away":[]})
+        self.assertNotEqual(self.merge(duplicate).returncode,0)
