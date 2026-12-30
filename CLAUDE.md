@@ -12,3 +12,12 @@ Satya chose confirmed breakouts and a watchlist with backtesting. Keep forecasts
 - Make rows clickable with a visible cue and keyboard access. Summarise first and use “Show more”. Use one matching skeleton without empty flashes. Use one filled primary action per view. Never nest modals. Store tabs and filters in the URL.
 - Reuse components across sibling pages. Prefer identifiable logos. Use body type for menus and options. Reserve monospace for literal machine text and existing button and badge themes. Use straight chart lines and square marks. Show isolated points.
 - For large redesigns, study Mobbin or an alternative. Draw three structurally different options in a design tool. Critique and simplify before showing them. Wait for a choice before coding. Remove obsolete code when removing UI.
+
+## Scouting roadmap to revisit
+
+After player development trends, breakout detection and the historical Sofascore coverage check:
+
+- Track club, grade and competition changes. Separate observed moves from confirmed transfers. Check 2027 squad registrations when available.
+- Compare players side by side across years, clubs and leagues. Identify consistent three-year improvement and players who maintained performance after moving up.
+- Recommend recruits for specific team weaknesses. Include SAASL candidates for State League and reserves ready for senior opportunities.
+- Extend historical Sofascore extraction wherever match and player identities can be verified.

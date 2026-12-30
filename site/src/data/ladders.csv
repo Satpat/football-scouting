@@ -742,16 +742,16 @@ Saturday Division 2 A,SEN,SAASL,false,7,xNxWn0V8mk,Adelaide Blue Eagles All Age 
 Saturday Division 2 A,SEN,SAASL,false,8,2KpvR9rOmY,Adelaide Red Blue Eagles Football Club All Age Men (Sat) Division Two Male,Adelaide Red Blue Eagles Football Club,18,4,4,10,37,58,-21,16,2024
 Saturday Division 2 A,SEN,SAASL,false,9,nmYyz2Xpmz,Stirling Districts All Age Men (Sat) Division Two Male,Stirling Districts,18,2,5,11,27,41,-14,11,2024
 Saturday Division 2 A,SEN,SAASL,false,10,xK5kxwJ5m6,Salisbury Sharks United All Age Men (Sat) Division Two Male,Salisbury Sharks United,18,1,5,12,36,61,-25,8,2024
-Saturday Division 2 B,SEN,SAASL,false,1,3NPQo2LPKr,Elizabeth Grove All Age Men (Sat) Division Two Reserves Male,Elizabeth Grove,18,15,2,1,74,14,60,47,2024
-Saturday Division 2 B,SEN,SAASL,false,2,lNb3p25wKx,Monarchs Sports Club All Age Men (Sat) Division Two Reserves Male,Monarchs Sports Club,18,12,3,3,56,23,33,39,2024
-Saturday Division 2 B,SEN,SAASL,false,3,bd9X15j8K4,Messinian Association Hawks All Age Men (Sat) Division Two Reserves Male,Messinian Association Hawks,18,12,3,3,59,30,29,39,2024
-Saturday Division 2 B,SEN,SAASL,false,4,JmXbQ20lKn,Adelaide Red Blue Eagles Football Club All Age Men (Sat) Division Two Reserves Male,Adelaide Red Blue Eagles Football Club,18,8,3,7,34,31,3,27,2024
-Saturday Division 2 B,SEN,SAASL,false,5,RdkvqlAjKG,Adelaide University Soccer Club All Age Men (Sat) Division Two Reserves Male,Adelaide University Soccer Club,18,8,3,7,41,42,-1,27,2024
-Saturday Division 2 B,SEN,SAASL,false,6,nmYyz20zmz,Croydon Cougars Sports & Social Club All Age Men (Sat) Division Two Reserves Male,Croydon Cougars Sports & Social Club,18,8,1,9,27,40,-13,25,2024
-Saturday Division 2 B,SEN,SAASL,false,7,nmYyzE7xmz,Adelaide Blue Eagles All Age Men (Sat) Division Two Reserves Male,Adelaide Blue Eagles,18,6,1,11,33,62,-29,19,2024
-Saturday Division 2 B,SEN,SAASL,false,8,BdD1x2z4mb,Stirling Districts All Age Men (Sat) Division Two Reserves Male,Stirling Districts,18,4,3,11,31,49,-18,15,2024
-Saturday Division 2 B,SEN,SAASL,false,9,xK5kxw5am6,Salisbury Sharks United All Age Men (Sat) Division Two Reserves Male,Salisbury Sharks United,18,4,2,12,27,51,-24,14,2024
-Saturday Division 2 B,SEN,SAASL,false,10,8NODp2JWKZ,Adelaide Pumas Soccer Club All Age Men (Sat) Division Two Reserves Male,Adelaide Pumas Soccer Club,18,1,3,14,15,55,-40,6,2024
+Saturday Division 2 B,RES,SAASL,false,1,3NPQo2LPKr,Elizabeth Grove All Age Men (Sat) Division Two Reserves Male,Elizabeth Grove,18,15,2,1,74,14,60,47,2024
+Saturday Division 2 B,RES,SAASL,false,2,lNb3p25wKx,Monarchs Sports Club All Age Men (Sat) Division Two Reserves Male,Monarchs Sports Club,18,12,3,3,56,23,33,39,2024
+Saturday Division 2 B,RES,SAASL,false,3,bd9X15j8K4,Messinian Association Hawks All Age Men (Sat) Division Two Reserves Male,Messinian Association Hawks,18,12,3,3,59,30,29,39,2024
+Saturday Division 2 B,RES,SAASL,false,4,JmXbQ20lKn,Adelaide Red Blue Eagles Football Club All Age Men (Sat) Division Two Reserves Male,Adelaide Red Blue Eagles Football Club,18,8,3,7,34,31,3,27,2024
+Saturday Division 2 B,RES,SAASL,false,5,RdkvqlAjKG,Adelaide University Soccer Club All Age Men (Sat) Division Two Reserves Male,Adelaide University Soccer Club,18,8,3,7,41,42,-1,27,2024
+Saturday Division 2 B,RES,SAASL,false,6,nmYyz20zmz,Croydon Cougars Sports & Social Club All Age Men (Sat) Division Two Reserves Male,Croydon Cougars Sports & Social Club,18,8,1,9,27,40,-13,25,2024
+Saturday Division 2 B,RES,SAASL,false,7,nmYyzE7xmz,Adelaide Blue Eagles All Age Men (Sat) Division Two Reserves Male,Adelaide Blue Eagles,18,6,1,11,33,62,-29,19,2024
+Saturday Division 2 B,RES,SAASL,false,8,BdD1x2z4mb,Stirling Districts All Age Men (Sat) Division Two Reserves Male,Stirling Districts,18,4,3,11,31,49,-18,15,2024
+Saturday Division 2 B,RES,SAASL,false,9,xK5kxw5am6,Salisbury Sharks United All Age Men (Sat) Division Two Reserves Male,Salisbury Sharks United,18,4,2,12,27,51,-24,14,2024
+Saturday Division 2 B,RES,SAASL,false,10,8NODp2JWKZ,Adelaide Pumas Soccer Club All Age Men (Sat) Division Two Reserves Male,Adelaide Pumas Soccer Club,18,1,3,14,15,55,-40,6,2024
 Saturday Division 3 A,SEN,SAASL,false,1,MNGov2AXNA,One Tree Hill Soccer Club All Age Men (Sat) Division Three Male,One Tree Hill Soccer Club,18,17,0,1,80,25,55,51,2024
 Saturday Division 3 A,SEN,SAASL,false,2,4KLnx20pmq,Salisbury Villa Soccer Club All Age Men (Sat) Division Three Male,Salisbury Villa Soccer Club,18,12,1,5,60,25,35,37,2024
 Saturday Division 3 A,SEN,SAASL,false,3,RmwwqxojmE,BIH United All Age Men (Sat) Division Three Male,BIH United,18,12,0,6,42,32,10,36,2024
@@ -762,16 +762,16 @@ Saturday Division 3 A,SEN,SAASL,false,7,vmZwv200Nq,Adelaide Dragon Sporting Club
 Saturday Division 3 A,SEN,SAASL,false,8,gdMvX28xmE,Prince Alfred Old Collegians Soccer Club All Age Men (Sat) Division Three Male,Prince Alfred Old Collegians Soccer Club,18,5,2,11,23,51,-28,17,2024
 Saturday Division 3 A,SEN,SAASL,false,9,BdD1x2E1mb,Northern Wolves Soccer Club All Age Men (Sat) Division Three Male,Northern Wolves Soccer Club,18,3,5,10,33,67,-34,11,2024
 Saturday Division 3 A,SEN,SAASL,false,10,yKJDy2G0mY,ADFC All Age Men (Sat) Division Three Male,ADFC,18,2,3,13,36,77,-41,9,2024
-Saturday Division 3 B,SEN,SAASL,false,1,4KLnx2Q0mq,Salisbury Villa Soccer Club All Age Men (Sat) Division Three Reserves Male,Salisbury Villa Soccer Club,18,16,0,2,63,12,51,48,2024
-Saturday Division 3 B,SEN,SAASL,false,2,nmYyzE1Dmz,One Tree Hill Soccer Club All Age Men (Sat) Division Three Reserves Male,One Tree Hill Soccer Club,18,14,0,4,77,27,50,42,2024
-Saturday Division 3 B,SEN,SAASL,false,3,ld4Opw2GKW,FIZI FC All Age Men (Sat) Division Three Reserves Male,FIZI FC,18,11,3,4,51,22,29,36,2024
-Saturday Division 3 B,SEN,SAASL,false,4,BdVOxJ8gmE,Angle Vale All Age Men (Sat) Division Three Reserves Male,Angle Vale,18,11,3,4,48,27,21,36,2024
-Saturday Division 3 B,SEN,SAASL,false,5,zdBJvwzWdB,BIH United All Age Men (Sat) Division Three Reserves Male,BIH United,18,8,1,9,51,34,17,25,2024
-Saturday Division 3 B,SEN,SAASL,false,6,1K3YBwqqmQ,Adelaide Dragon Sporting Club All Age Men (Sat) Division Three Reserves Male,Adelaide Dragon Sporting Club,18,7,2,9,39,54,-15,23,2024
-Saturday Division 3 B,SEN,SAASL,false,7,PmjnOkoBmZ,Prince Alfred Old Collegians Soccer Club All Age Men (Sat) Division Three Reserves Male,Prince Alfred Old Collegians Soccer Club,18,5,4,9,37,44,-7,19,2024
-Saturday Division 3 B,SEN,SAASL,false,8,xm8pR5qEmr,Murray Bridge United SC All Age Men (Sat) Division Three Reserves Male,Murray Bridge United SC,18,5,2,11,29,53,-24,17,2024
-Saturday Division 3 B,SEN,SAASL,false,9,ZNQna26xKx,Northern Wolves Soccer Club All Age Men (Sat) Division Three Reserves Male,Northern Wolves Soccer Club,18,4,0,14,35,83,-48,12,2024
-Saturday Division 3 B,SEN,SAASL,false,10,jdye4bEbd5,ADFC All Age Men (Sat) Division Three Reserves Male,ADFC,18,1,1,16,16,90,-74,4,2024
+Saturday Division 3 B,RES,SAASL,false,1,4KLnx2Q0mq,Salisbury Villa Soccer Club All Age Men (Sat) Division Three Reserves Male,Salisbury Villa Soccer Club,18,16,0,2,63,12,51,48,2024
+Saturday Division 3 B,RES,SAASL,false,2,nmYyzE1Dmz,One Tree Hill Soccer Club All Age Men (Sat) Division Three Reserves Male,One Tree Hill Soccer Club,18,14,0,4,77,27,50,42,2024
+Saturday Division 3 B,RES,SAASL,false,3,ld4Opw2GKW,FIZI FC All Age Men (Sat) Division Three Reserves Male,FIZI FC,18,11,3,4,51,22,29,36,2024
+Saturday Division 3 B,RES,SAASL,false,4,BdVOxJ8gmE,Angle Vale All Age Men (Sat) Division Three Reserves Male,Angle Vale,18,11,3,4,48,27,21,36,2024
+Saturday Division 3 B,RES,SAASL,false,5,zdBJvwzWdB,BIH United All Age Men (Sat) Division Three Reserves Male,BIH United,18,8,1,9,51,34,17,25,2024
+Saturday Division 3 B,RES,SAASL,false,6,1K3YBwqqmQ,Adelaide Dragon Sporting Club All Age Men (Sat) Division Three Reserves Male,Adelaide Dragon Sporting Club,18,7,2,9,39,54,-15,23,2024
+Saturday Division 3 B,RES,SAASL,false,7,PmjnOkoBmZ,Prince Alfred Old Collegians Soccer Club All Age Men (Sat) Division Three Reserves Male,Prince Alfred Old Collegians Soccer Club,18,5,4,9,37,44,-7,19,2024
+Saturday Division 3 B,RES,SAASL,false,8,xm8pR5qEmr,Murray Bridge United SC All Age Men (Sat) Division Three Reserves Male,Murray Bridge United SC,18,5,2,11,29,53,-24,17,2024
+Saturday Division 3 B,RES,SAASL,false,9,ZNQna26xKx,Northern Wolves Soccer Club All Age Men (Sat) Division Three Reserves Male,Northern Wolves Soccer Club,18,4,0,14,35,83,-48,12,2024
+Saturday Division 3 B,RES,SAASL,false,10,jdye4bEbd5,ADFC All Age Men (Sat) Division Three Reserves Male,ADFC,18,1,1,16,16,90,-74,4,2024
 Saturday Division 4 A,SEN,SAASL,false,1,xm8pYpgDmr,Adelaide Brasfoot All Age Men (Sat) Division Four Male,Adelaide Brasfoot,18,15,3,0,75,11,64,48,2024
 Saturday Division 4 A,SEN,SAASL,false,2,ld4OpwVeKW,Southern Breakers All Age Men (Sat) Division Four Male,Southern Breakers,18,12,4,2,76,17,59,40,2024
 Saturday Division 4 A,SEN,SAASL,false,3,PmjnODQ9mZ,Western United Soccer Club All Age Men (Sat) Division Four Male,Western United Soccer Club,18,9,2,7,55,36,19,29,2024
@@ -779,13 +779,13 @@ Saturday Division 4 A,SEN,SAASL,false,4,EN2OZwqZKq,F.C Summit All Age Men (Sat) 
 Saturday Division 4 A,SEN,SAASL,false,5,BdD1x2ywmb,Brothers United Football Club All Age Men (Sat) Division Four Male,Brothers United Football Club,18,6,2,10,41,51,-10,20,2024
 Saturday Division 4 A,SEN,SAASL,false,6,nmYyz28amz,Strathalbyn Strikers FC All Age Men (Sat) Division Four Male,Strathalbyn Strikers FC,18,4,2,12,20,49,-29,14,2024
 Saturday Division 4 A,SEN,SAASL,false,7,8NODp27bKZ,Old Ignatians Soccer Club All Age Men (Sat) Division Four Male,Old Ignatians Soccer Club,18,1,0,17,13,128,-115,3,2024
-Saturday Division 4 B,SEN,SAASL,false,1,jmaVyVWANR,Adelaide Brasfoot All Age Men (Sat) Division Four Reserves Male,Adelaide Brasfoot,18,17,0,1,107,16,91,51,2024
-Saturday Division 4 B,SEN,SAASL,false,2,jmaV0A6YNR,Southern Breakers All Age Men (Sat) Division Four Reserves Male,Southern Breakers,18,15,0,3,94,14,80,45,2024
-Saturday Division 4 B,SEN,SAASL,false,3,4KLnxvAgmq,Western United Soccer Club All Age Men (Sat) Division Four Reserves Male,Western United Soccer Club,18,11,0,7,62,46,16,33,2024
-Saturday Division 4 B,SEN,SAASL,false,4,3NPQo24YKr,Brothers United Football Club All Age Men (Sat) Division Four Reserves Male,Brothers United Football Club,18,9,1,8,53,50,3,28,2024
-Saturday Division 4 B,SEN,SAASL,false,5,pN6Opw2DK0,F.C Summit All Age Men (Sat) Division Four Reserves Male,F.C Summit,18,4,1,13,35,78,-43,13,2024
-Saturday Division 4 B,SEN,SAASL,false,6,nmYyz2Dxmz,Old Ignatians Soccer Club All Age Men (Sat) Division Four Reserves Male,Old Ignatians Soccer Club,18,3,2,13,23,104,-81,11,2024
-Saturday Division 4 B,SEN,SAASL,false,7,EN2OZw77Kq,Strathalbyn Strikers FC All Age Men (Sat) Division Four Reserves Male,Strathalbyn Strikers FC,18,2,0,16,16,82,-66,6,2024
+Saturday Division 4 B,RES,SAASL,false,1,jmaVyVWANR,Adelaide Brasfoot All Age Men (Sat) Division Four Reserves Male,Adelaide Brasfoot,18,17,0,1,107,16,91,51,2024
+Saturday Division 4 B,RES,SAASL,false,2,jmaV0A6YNR,Southern Breakers All Age Men (Sat) Division Four Reserves Male,Southern Breakers,18,15,0,3,94,14,80,45,2024
+Saturday Division 4 B,RES,SAASL,false,3,4KLnxvAgmq,Western United Soccer Club All Age Men (Sat) Division Four Reserves Male,Western United Soccer Club,18,11,0,7,62,46,16,33,2024
+Saturday Division 4 B,RES,SAASL,false,4,3NPQo24YKr,Brothers United Football Club All Age Men (Sat) Division Four Reserves Male,Brothers United Football Club,18,9,1,8,53,50,3,28,2024
+Saturday Division 4 B,RES,SAASL,false,5,pN6Opw2DK0,F.C Summit All Age Men (Sat) Division Four Reserves Male,F.C Summit,18,4,1,13,35,78,-43,13,2024
+Saturday Division 4 B,RES,SAASL,false,6,nmYyz2Dxmz,Old Ignatians Soccer Club All Age Men (Sat) Division Four Reserves Male,Old Ignatians Soccer Club,18,3,2,13,23,104,-81,11,2024
+Saturday Division 4 B,RES,SAASL,false,7,EN2OZw77Kq,Strathalbyn Strikers FC All Age Men (Sat) Division Four Reserves Male,Strathalbyn Strikers FC,18,2,0,16,16,82,-66,6,2024
 Saturday Division 6,SEN,SAASL,false,1,RNEpG2aMmv,Messinian Association Hawks All Age Men (Sat) Division Six Male,Messinian Association Hawks,16,15,1,0,78,19,59,46,2024
 Saturday Division 6,SEN,SAASL,false,2,1K3YBwVGmQ,Elizabeth Grove All Age Men (Sat) Division Six Male,Elizabeth Grove,16,11,4,1,54,26,28,37,2024
 Saturday Division 6,SEN,SAASL,false,3,am1qnw3zmw,Monarchs Sports Club All Age Men (Sat) Division Six Male,Monarchs Sports Club,16,9,1,6,36,34,2,28,2024
@@ -923,16 +923,16 @@ Sunday Division 2 A,SEN,SAASL,false,7,BdD1x268mb,Southern Knights Football Club 
 Sunday Division 2 A,SEN,SAASL,false,8,MNGov96ENA,Adelaide Atletico All Age Men (Sun) Division Two Male,Adelaide Atletico,18,4,5,9,28,42,-14,17,2024
 Sunday Division 2 A,SEN,SAASL,false,9,JmXbQ2ZDKn,FK Beograd All Age Men (Sun) Division Two Male,FK Beograd,18,2,2,14,26,66,-40,8,2024
 Sunday Division 2 A,SEN,SAASL,false,10,xNxWnj4Dmk,Parafield Gardens Soccer Club All Age Men (Sun) Division Two Male,Parafield Gardens Soccer Club,18,0,3,15,33,74,-41,3,2024
-Sunday Division 2 B,SEN,SAASL,false,1,nm7OYZvLmO,Adelaide Eagles Soccer Club All Age Men (Sun) Division Two Reserves Male,Adelaide Eagles Soccer Club,18,15,2,1,104,21,83,47,2024
-Sunday Division 2 B,SEN,SAASL,false,2,1K3YBwaomQ,Ghan United All Age Men (Sun) Division Two Reserves Male,Ghan United,18,14,2,2,65,30,35,44,2024
-Sunday Division 2 B,SEN,SAASL,false,3,2KpvRlOzmY,West Beach Football Club All Age Men (Sun) Division Two Reserves Male,West Beach Football Club,18,14,1,3,59,23,36,43,2024
-Sunday Division 2 B,SEN,SAASL,false,4,Vdz5O3oxKG,Para Hills United Soccer Club All Age Men (Sun) Division Two Reserves Male,Para Hills United Soccer Club,18,11,2,5,70,18,52,35,2024
-Sunday Division 2 B,SEN,SAASL,false,5,jdye4ZQbd5,W A Raptors Soccer Club All Age Men (Sun) Division Two Reserves Male,W A Raptors Soccer Club,18,7,4,7,49,43,6,25,2024
-Sunday Division 2 B,SEN,SAASL,false,6,ld4Op7wGKW,Adelaide Atletico All Age Men (Sun) Division Two Reserves Male,Adelaide Atletico,18,6,4,8,29,35,-6,22,2024
-Sunday Division 2 B,SEN,SAASL,false,7,emA1bgGRmB,Southern Knights Football Club All Age Men (Sun) Division Two Reserves Male,Southern Knights Football Club,18,5,2,11,20,54,-34,17,2024
-Sunday Division 2 B,SEN,SAASL,false,8,BdVOxJqqmE,Parafield Gardens Soccer Club All Age Men (Sun) Division Two Reserves Male,Parafield Gardens Soccer Club,18,3,1,14,32,97,-65,10,2024
-Sunday Division 2 B,SEN,SAASL,false,9,ZNQnaY4xKx,FK Beograd All Age Men (Sun) Division Two Reserves Male,FK Beograd,18,3,0,15,23,55,-32,9,2024
-Sunday Division 2 B,SEN,SAASL,false,10,ZNQnaY4jKx,Elizabeth Vale Soccer Club All Age Men (Sun) Division Two Reserves Male,Elizabeth Vale Soccer Club,18,2,2,14,21,96,-75,8,2024
+Sunday Division 2 B,RES,SAASL,false,1,nm7OYZvLmO,Adelaide Eagles Soccer Club All Age Men (Sun) Division Two Reserves Male,Adelaide Eagles Soccer Club,18,15,2,1,104,21,83,47,2024
+Sunday Division 2 B,RES,SAASL,false,2,1K3YBwaomQ,Ghan United All Age Men (Sun) Division Two Reserves Male,Ghan United,18,14,2,2,65,30,35,44,2024
+Sunday Division 2 B,RES,SAASL,false,3,2KpvRlOzmY,West Beach Football Club All Age Men (Sun) Division Two Reserves Male,West Beach Football Club,18,14,1,3,59,23,36,43,2024
+Sunday Division 2 B,RES,SAASL,false,4,Vdz5O3oxKG,Para Hills United Soccer Club All Age Men (Sun) Division Two Reserves Male,Para Hills United Soccer Club,18,11,2,5,70,18,52,35,2024
+Sunday Division 2 B,RES,SAASL,false,5,jdye4ZQbd5,W A Raptors Soccer Club All Age Men (Sun) Division Two Reserves Male,W A Raptors Soccer Club,18,7,4,7,49,43,6,25,2024
+Sunday Division 2 B,RES,SAASL,false,6,ld4Op7wGKW,Adelaide Atletico All Age Men (Sun) Division Two Reserves Male,Adelaide Atletico,18,6,4,8,29,35,-6,22,2024
+Sunday Division 2 B,RES,SAASL,false,7,emA1bgGRmB,Southern Knights Football Club All Age Men (Sun) Division Two Reserves Male,Southern Knights Football Club,18,5,2,11,20,54,-34,17,2024
+Sunday Division 2 B,RES,SAASL,false,8,BdVOxJqqmE,Parafield Gardens Soccer Club All Age Men (Sun) Division Two Reserves Male,Parafield Gardens Soccer Club,18,3,1,14,32,97,-65,10,2024
+Sunday Division 2 B,RES,SAASL,false,9,ZNQnaY4xKx,FK Beograd All Age Men (Sun) Division Two Reserves Male,FK Beograd,18,3,0,15,23,55,-32,9,2024
+Sunday Division 2 B,RES,SAASL,false,10,ZNQnaY4jKx,Elizabeth Vale Soccer Club All Age Men (Sun) Division Two Reserves Male,Elizabeth Vale Soccer Club,18,2,2,14,21,96,-75,8,2024
 Sunday Division 3 A,SEN,SAASL,false,1,BdD1x6e3mb,AC Unito Adelaide All Age Men (Sun) Division Three Male,AC Unito Adelaide,16,12,0,4,39,23,16,36,2024
 Sunday Division 3 A,SEN,SAASL,false,2,bd9X1ooDK4,Payneham Postel Lions All Age Men (Sun) Division Three Male,Payneham Postel Lions,16,10,3,3,50,36,14,33,2024
 Sunday Division 3 A,SEN,SAASL,false,3,am1qnXXrmw,Adelaide Khukuri All Age Men (Sun) Division Three Male,Adelaide Khukuri,16,10,4,2,50,34,16,31,2024
@@ -942,26 +942,26 @@ Sunday Division 3 A,SEN,SAASL,false,6,1K3YB9n9mQ,MetroStars All Age Men (Sun) Di
 Sunday Division 3 A,SEN,SAASL,false,7,EN2OZVr2Kq,Modbury Vista Soccer Club All Age Men (Sun) Division Three Male,Modbury Vista Soccer Club,16,5,1,10,35,38,-3,16,2024
 Sunday Division 3 A,SEN,SAASL,false,8,8NqW4O28d9,Virginia United All Age Men (Sun) Division Three Male,Virginia United,16,4,1,11,33,56,-23,13,2024
 Sunday Division 3 A,SEN,SAASL,false,9,Ome0jDOjd0,Rowe Park United Soccer Club All Age Men (Sun) Division Three Male,Rowe Park United Soccer Club,16,2,1,13,18,68,-50,7,2024
-Sunday Division 3 B,SEN,SAASL,false,1,bd9X1okYK4,Seaford Rangers All Age Men (Sun) Division Three Reserves Male,Seaford Rangers,16,14,1,1,79,19,60,43,2024
-Sunday Division 3 B,SEN,SAASL,false,2,xK5kxR82m6,Munno Para All Age Men (Sun) Division Three Reserves Male,Munno Para,16,10,1,5,53,30,23,31,2024
-Sunday Division 3 B,SEN,SAASL,false,3,Ome0j6Ovd0,Payneham Postel Lions All Age Men (Sun) Division Three Reserves Male,Payneham Postel Lions,16,9,4,3,45,29,16,31,2024
-Sunday Division 3 B,SEN,SAASL,false,4,BdD1x6eJmb,Modbury Vista Soccer Club All Age Men (Sun) Division Three Reserves Male,Modbury Vista Soccer Club,16,7,1,8,56,49,7,22,2024
-Sunday Division 3 B,SEN,SAASL,false,5,yKJDyQQXmY,AC Unito Adelaide All Age Men (Sun) Division Three Reserves Male,AC Unito Adelaide,16,7,1,8,40,33,7,22,2024
-Sunday Division 3 B,SEN,SAASL,false,6,lNb3pgoyKx,MetroStars All Age Men (Sun) Division Three Reserves Male,MetroStars,16,6,1,9,32,43,-11,19,2024
-Sunday Division 3 B,SEN,SAASL,false,7,yKJDyQzMmY,Virginia United All Age Men (Sun) Division Three Reserves Male,Virginia United,16,6,1,9,33,54,-21,19,2024
-Sunday Division 3 B,SEN,SAASL,false,8,xm8pR3PDmr,Adelaide Khukuri All Age Men (Sun) Division Three Reserves Male,Adelaide Khukuri,16,4,3,9,34,58,-24,15,2024
-Sunday Division 3 B,SEN,SAASL,false,9,ld4OpevGKW,Rowe Park United Soccer Club All Age Men (Sun) Division Three Reserves Male,Rowe Park United Soccer Club,16,2,1,13,18,75,-57,7,2024
+Sunday Division 3 B,RES,SAASL,false,1,bd9X1okYK4,Seaford Rangers All Age Men (Sun) Division Three Reserves Male,Seaford Rangers,16,14,1,1,79,19,60,43,2024
+Sunday Division 3 B,RES,SAASL,false,2,xK5kxR82m6,Munno Para All Age Men (Sun) Division Three Reserves Male,Munno Para,16,10,1,5,53,30,23,31,2024
+Sunday Division 3 B,RES,SAASL,false,3,Ome0j6Ovd0,Payneham Postel Lions All Age Men (Sun) Division Three Reserves Male,Payneham Postel Lions,16,9,4,3,45,29,16,31,2024
+Sunday Division 3 B,RES,SAASL,false,4,BdD1x6eJmb,Modbury Vista Soccer Club All Age Men (Sun) Division Three Reserves Male,Modbury Vista Soccer Club,16,7,1,8,56,49,7,22,2024
+Sunday Division 3 B,RES,SAASL,false,5,yKJDyQQXmY,AC Unito Adelaide All Age Men (Sun) Division Three Reserves Male,AC Unito Adelaide,16,7,1,8,40,33,7,22,2024
+Sunday Division 3 B,RES,SAASL,false,6,lNb3pgoyKx,MetroStars All Age Men (Sun) Division Three Reserves Male,MetroStars,16,6,1,9,32,43,-11,19,2024
+Sunday Division 3 B,RES,SAASL,false,7,yKJDyQzMmY,Virginia United All Age Men (Sun) Division Three Reserves Male,Virginia United,16,6,1,9,33,54,-21,19,2024
+Sunday Division 3 B,RES,SAASL,false,8,xm8pR3PDmr,Adelaide Khukuri All Age Men (Sun) Division Three Reserves Male,Adelaide Khukuri,16,4,3,9,34,58,-24,15,2024
+Sunday Division 3 B,RES,SAASL,false,9,ld4OpevGKW,Rowe Park United Soccer Club All Age Men (Sun) Division Three Reserves Male,Rowe Park United Soccer Club,16,2,1,13,18,75,-57,7,2024
 Sunday Division 4 A,SEN,SAASL,false,1,8NODplOaKZ,The Cove FC All Age Men (Sun) Division Four Male,The Cove FC,20,17,1,2,99,33,66,49,2024
 Sunday Division 4 A,SEN,SAASL,false,2,ld4Opev2KW,Maiwand Football Club All Age Men (Sun) Division Four Male,Maiwand Football Club,20,17,1,2,82,21,61,46,2024
 Sunday Division 4 A,SEN,SAASL,false,3,gdMvX4gbmE,Shaheed Bhagat Singh Football Club All Age Men (Sun) Division Four Male,Shaheed Bhagat Singh Football Club,20,11,1,8,44,47,-3,34,2024
 Sunday Division 4 A,SEN,SAASL,false,4,EN2OZVyOKq,Andrews Farm Soccer & Community Club All Age Men (Sun) Division Four Male,Andrews Farm Soccer & Community Club,20,4,2,14,34,63,-29,14,2024
 Sunday Division 4 A,SEN,SAASL,false,5,RNEpGEEamv,Macedonia United Lions Socer Club All Age Men (Sun) Division Four Male,Macedonia United Lions Socer Club,20,4,1,15,36,90,-54,13,2024
 Sunday Division 4 A,SEN,SAASL,false,6,pmvzQenomv,Adelaide Croatia Vukovi Soccer Club All Age Men (Sun) Division Four Male,Adelaide Croatia Vukovi Soccer Club,20,3,2,15,19,60,-41,11,2024
-Sunday Division 4 B,SEN,SAASL,false,1,nmYyz3YDmz,Maiwand Football Club All Age Men (Sun) Division Four Reserves Male,Maiwand Football Club,16,11,3,2,57,24,33,36,2024
-Sunday Division 4 B,SEN,SAASL,false,2,8NOD523WKZ,The Cove FC All Age Men (Sun) Division Four Reserves Male,The Cove FC,16,9,3,4,48,21,27,30,2024
-Sunday Division 4 B,SEN,SAASL,false,3,PmrkBY6rNo,Shaheed Bhagat Singh Football Club All Age Men (Sun) Division Four Reserves Male,Shaheed Bhagat Singh Football Club,16,8,2,6,48,28,20,26,2024
-Sunday Division 4 B,SEN,SAASL,false,4,3NPQoOb0Kr,Macedonia United Lions Socer Club All Age Men (Sun) Division Four Reserves Male,Macedonia United Lions Socer Club,16,7,2,7,35,37,-2,23,2024
-Sunday Division 4 B,SEN,SAASL,false,5,yKJD5azrmY,Andrews Farm Soccer & Community Club All Age Men (Sun) Division Four Reserves Male,Andrews Farm Soccer & Community Club,16,0,0,16,10,88,-78,0,2024
+Sunday Division 4 B,RES,SAASL,false,1,nmYyz3YDmz,Maiwand Football Club All Age Men (Sun) Division Four Reserves Male,Maiwand Football Club,16,11,3,2,57,24,33,36,2024
+Sunday Division 4 B,RES,SAASL,false,2,8NOD523WKZ,The Cove FC All Age Men (Sun) Division Four Reserves Male,The Cove FC,16,9,3,4,48,21,27,30,2024
+Sunday Division 4 B,RES,SAASL,false,3,PmrkBY6rNo,Shaheed Bhagat Singh Football Club All Age Men (Sun) Division Four Reserves Male,Shaheed Bhagat Singh Football Club,16,8,2,6,48,28,20,26,2024
+Sunday Division 4 B,RES,SAASL,false,4,3NPQoOb0Kr,Macedonia United Lions Socer Club All Age Men (Sun) Division Four Reserves Male,Macedonia United Lions Socer Club,16,7,2,7,35,37,-2,23,2024
+Sunday Division 4 B,RES,SAASL,false,5,yKJD5azrmY,Andrews Farm Soccer & Community Club All Age Men (Sun) Division Four Reserves Male,Andrews Farm Soccer & Community Club,16,0,0,16,10,88,-78,0,2024
 Sunday Division 6,SEN,SAASL,false,1,WdgG6PMXdR,Tea Tree Gully All Age Men (Sun) Division Six Male,Tea Tree Gully,16,15,1,0,69,16,53,46,2024
 Sunday Division 6,SEN,SAASL,false,2,JmXbJ5DzKn,Adelaide Eagles Soccer Club All Age Men (Sun) Division Six Male,Adelaide Eagles Soccer Club,16,13,1,2,49,15,34,40,2024
 Sunday Division 6,SEN,SAASL,false,3,zdBJRGGndB,Para Hills West Soccer Club All Age Men (Sun) Division Six Male,Para Hills West Soccer Club,15,9,0,6,41,27,14,27,2024

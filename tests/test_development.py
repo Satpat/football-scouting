@@ -1,5 +1,6 @@
 import unittest
 import build_development as d
+from build_scouting import grade_of
 
 
 def row(pid, year, minutes, grade="RES", division="SL1", team="a"):
@@ -8,6 +9,13 @@ def row(pid, year, minutes, grade="RES", division="SL1", team="a"):
 
 
 class Development(unittest.TestCase):
+    def test_2024_division_b_teams_are_reserves(self):
+        for day in ("Saturday", "Sunday"):
+            for number in (2, 3, 4):
+                self.assertEqual(grade_of(f"{day} Division {number} B"), "RES")
+                self.assertEqual(grade_of(f"{day} Division {number} A"), "SEN")
+        self.assertEqual(grade_of("Saturday Premier B"), "SEN")
+
     def test_boundaries(self):
         self.assertTrue(d.eligible(450, 179))
         self.assertFalse(d.eligible(450, 180))

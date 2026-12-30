@@ -747,15 +747,6 @@
   "season": 2024
  },
  {
-  "league": "Saturday Division 2 B",
-  "division": "SAASL",
-  "grade": "SEN",
-  "region": "",
-  "is_finals": false,
-  "short": "Saturday Division 2 B",
-  "season": 2024
- },
- {
   "league": "Saturday Division 3 A",
   "division": "SAASL",
   "grade": "SEN",
@@ -765,30 +756,12 @@
   "season": 2024
  },
  {
-  "league": "Saturday Division 3 B",
-  "division": "SAASL",
-  "grade": "SEN",
-  "region": "",
-  "is_finals": false,
-  "short": "Saturday Division 3 B",
-  "season": 2024
- },
- {
   "league": "Saturday Division 4 A",
   "division": "SAASL",
   "grade": "SEN",
   "region": "",
   "is_finals": false,
   "short": "Saturday Division 4 A",
-  "season": 2024
- },
- {
-  "league": "Saturday Division 4 B",
-  "division": "SAASL",
-  "grade": "SEN",
-  "region": "",
-  "is_finals": false,
-  "short": "Saturday Division 4 B",
   "season": 2024
  },
  {
@@ -855,15 +828,6 @@
   "season": 2024
  },
  {
-  "league": "Sunday Division 2 B",
-  "division": "SAASL",
-  "grade": "SEN",
-  "region": "",
-  "is_finals": false,
-  "short": "Sunday Division 2 B",
-  "season": 2024
- },
- {
   "league": "Sunday Division 3 A",
   "division": "SAASL",
   "grade": "SEN",
@@ -873,30 +837,12 @@
   "season": 2024
  },
  {
-  "league": "Sunday Division 3 B",
-  "division": "SAASL",
-  "grade": "SEN",
-  "region": "",
-  "is_finals": false,
-  "short": "Sunday Division 3 B",
-  "season": 2024
- },
- {
   "league": "Sunday Division 4 A",
   "division": "SAASL",
   "grade": "SEN",
   "region": "",
   "is_finals": false,
   "short": "Sunday Division 4 A",
-  "season": 2024
- },
- {
-  "league": "Sunday Division 4 B",
-  "division": "SAASL",
-  "grade": "SEN",
-  "region": "",
-  "is_finals": false,
-  "short": "Sunday Division 4 B",
   "season": 2024
  },
  {
@@ -951,6 +897,60 @@
   "region": "",
   "is_finals": false,
   "short": "Sunday Premier C",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 2 B",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 2 B",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 3 B",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 3 B",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 4 B",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 4 B",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 2 B",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 2 B",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 3 B",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 3 B",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 4 B",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 4 B",
   "season": 2024
  },
  {

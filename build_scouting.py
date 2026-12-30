@@ -44,10 +44,14 @@ GRADE_RANK = {"U18": 0, "RES": 1, "SEN": 2}
 # helpers
 # ---------------------------------------------------------------------------
 
+# All 51 team names in these six SAASL 2024 leagues identify reserves.
+RESERVE_LEAGUES = {f"{day} Division {n} B" for day in ("Saturday", "Sunday") for n in (2, 3, 4)}
+
+
 def grade_of(league: str) -> str:
     if "Under 18" in league or "(18s)" in league:
         return "U18"
-    if "Reserve" in league:
+    if "Reserve" in league or league in RESERVE_LEAGUES:
         return "RES"
     return "SEN"
 
