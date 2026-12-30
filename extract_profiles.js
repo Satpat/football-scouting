@@ -3,20 +3,18 @@
 // headshot, club colours, per-season career rows and every match this season (including
 // cups/trials).
 //
-//   window.__p.ids = [...player ids...];       // unique user_hash_id values from players.csv
+// Paste after __v2.members() in the same tab. Re-paste after updating the lineups.
 //   await __p.profiles(); await __p.careers(); await __p.matches();
 //   __p.dump('profiles'); __p.dump('careers'); __p.dump('matches', 0, 3); ...
-// Then: python merge_dumps.py <dump files> -o output/dribl_profiles_2026.json
-//
-// TENANT/SEASON must match the source this run's ids came from — see extract_browser.js's
-// header for both sources' ids (Football SA: 3pmvvjLmvJ / 7MNGzMbmAz; SAASL: V8dnR1odwL / 7MNGzzEmAz).
+// Then: python merge_dumps.py <profile dump files>
 
 (() => {
   const B = 'https://mc-api.dribl.com/api/';
-  const TENANT = '3pmvvjLmvJ';
-  const SEASON = '7MNGzMbmAz';
+  const {run: RUN, tenant: TENANT, season: SEASON, state} = window.__v2 || {};
+  if (!RUN || RUN !== (window.DRIBL_RUN ?? 'FSA_2026')) throw new Error('Run extract_browser.js first');
+  const players = Object.values(state.members).flat().filter(p => p.role_slug === 'player');
   const BATCH = 15;
-  const st = (window.__p && window.__p.state) || { profiles: {}, careers: {}, member_matches: {}, errors: [] };
+  const st = window.__p?.run === RUN ? window.__p.state : { profiles: {}, careers: {}, member_matches: {}, errors: [] };
 
   async function get(path) {
     const r = await fetch(B + path);
@@ -36,7 +34,8 @@
 
   const api = {
     state: st,
-    ids: (window.__p && window.__p.ids) || [],
+    run: RUN,
+    ids: [...new Set(players.map(p => p.user_hash_id).filter(Boolean))],
     async profiles() {
       await batched(api.ids.filter((id) => !st.profiles[id]), async (id) => {
         st.profiles[id] = attrs((await get(`memberprofile/${id}?tenant=${TENANT}&season=${SEASON}`)).data);
@@ -56,7 +55,7 @@
       return Object.keys(st.member_matches).length;
     },
     dump(part = 'profiles', i = 0, n = 1) {
-      const head = { extracted_at: new Date().toISOString(), tenant: TENANT, season: SEASON, part };
+      const head = { extracted_at: new Date().toISOString(), run: RUN, tenant: TENANT, season: SEASON, part };
       const key = part === 'matches' ? 'member_matches' : part;
       const keys = Object.keys(st[key]).sort();
       const size = Math.ceil(keys.length / n);

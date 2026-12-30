@@ -6,28 +6,35 @@
 //   __v2.dump('meta'); __v2.dump('mc'); __v2.dump('members', 0, 3); ... (see dump())
 // Each phase stores its output on window.__v2.state so a failed phase can be re-run.
 //
-// This site now pulls from two separate DRIBL tenants, each with its own site/tenant/
-// season id — run this script separately on each origin with that source's constants:
-//
-//   Football SA (fsa.dribl.com) — SL1, SL2, NPL men's:
-//     TENANT = '3pmvvjLmvJ', SEASON = '7MNGzMbmAz'
-//     COMPS = ['vbd911WYd4', 'gld4ppz2dW', '08NOppXWKZ']
-//     (NPL Women's, 'LBdDxx9Jdb', is a separate competition, intentionally not included)
-//
-//   SAASL (saasl.dribl.com) — Home and Away only (excludes SAASL Cups and preseason
-//   trials/shields, same "no trials/cups" convention as the Football SA leagues):
-//     TENANT = 'V8dnR1odwL', SEASON = '7MNGzzEmAz'
-//     COMPS = ['1pN6ppZAd0']
+// Pick the run with RUN below. Each run is one DRIBL tenant + season. Competition ids
+// change every season, so competitions are matched by name (COMP), not hardcoded hashes.
+// Football SA (fsa.dribl.com): SL1, SL2, NPL men's (NPL Women's is excluded).
+// SAASL (saasl.dribl.com): Home and Away only (excludes Cups, trials, shields).
+// Set window.DRIBL_RUN before pasting on the matching site. Defaults to FSA_2026.
 
 (() => {
   const B = 'https://mc-api.dribl.com/api/';
-  const TENANT = '3pmvvjLmvJ';
-  const SEASON = '7MNGzMbmAz';
-  const COMPS = ['vbd911WYd4', 'gld4ppz2dW', '08NOppXWKZ']; // SL1, SL2, NPL (men's) — see header for the SAASL alternative
+  const RUNS = {
+    FSA_2023:          { tenant: '3pmvvjLmvJ', season: '8BdVz31dE5', comp: /^State League [12]$|^RAA National Premier League$/ },
+    FSA_2024:          { tenant: '3pmvvjLmvJ', season: '1pN6PP0d0g', comp: /^State League [12]$|^RAA National Premier League$/ },
+    FSA_2025:          { tenant: '3pmvvjLmvJ', season: 'gld4EkGmW5', comp: /^HPG Homes State League [12]$|^RAA National Premier League$/ },
+    FSA_2026:          { tenant: '3pmvvjLmvJ', season: '7MNGzMbmAz', comp: /^HPG Homes State League [12]$|^RAA National Premier League$/ },
+    SAASL_WINTER_2023: { tenant: 'V8dnR1odwL', season: '3vmZpklKq5', comp: /^Home and Away$/ },
+    SAASL_2024:        { tenant: 'V8dnR1odwL', season: 'R1K3llqdQ9', comp: /^Home and Away$/ },
+    SAASL_2025:        { tenant: 'V8dnR1odwL', season: 'bam17nZKwX', comp: /^Home and Away$/ },
+    SAASL_2026:        { tenant: 'V8dnR1odwL', season: '7MNGzzEmAz', comp: /^Home and Away$/ },
+  };
+  const RUN = window.DRIBL_RUN ?? 'FSA_2026';
+  if (!Object.hasOwn(RUNS, RUN)) throw new Error('Unknown DRIBL run');
+  const host = RUN.startsWith('FSA_') ? 'fsa.dribl.com' : 'saasl.dribl.com';
+  if (location.hostname !== host) throw new Error(`Open ${host} for ${RUN}`);
+  const { tenant: TENANT, season: SEASON, comp: COMP } = RUNS[RUN];
   const TZ = 'Australia/Adelaide';
   const BATCH = 15;
 
-  const st = (window.__v2 && window.__v2.state) || { leagues: [], fixtures: [], mc: {}, members: {}, ladders: {}, errors: [] };
+  const resume = window.__v2?.run === RUN;
+  if (!resume) delete window.__p;
+  const st = resume ? window.__v2.state : { leagues: [], fixtures: [], mc: {}, members: {}, ladders: {}, errors: [] };
 
   async function get(path) {
     const r = await fetch(B + path);
@@ -50,36 +57,45 @@
   }
 
   const api = {
+    run: RUN, tenant: TENANT, season: SEASON,
     state: st,
     async leagues() {
       const body = await get(`competitions?disable_paging=true&tenant=${TENANT}&season=${SEASON}`);
       st.leagues = [];
       for (const c of list(body)) {
         const ca = attrs(c);
-        if (!COMPS.includes(ca.hash_id || ca.id)) continue;
+        if (!COMP.test(ca.name)) continue;
         for (const l of (ca.leagues || [])) {
           const la = attrs(l);
           st.leagues.push({ competition_id: ca.hash_id || ca.id, competition: ca.name, league_id: la.hash_id || la.id, league: la.name });
         }
+      }
+      if (new Set(st.leagues.map(l => l.competition)).size !== (RUN.startsWith('FSA_') ? 3 : 1)) {
+        st.leagues = [];
+        throw new Error(`${RUN}: missing competitions matching ${COMP}`);
       }
       return st.leagues.length;
     },
     async results() {
       // results is cursor-paginated (30 per page); disable_paging is ignored, so follow next_cursor.
       st.fixtures = [];
+      const fixtures = [];
       for (const lg of st.leagues) {
-        let cursor = null, pages = 0;
+        let cursor = null;
+        const seen = new Set();
         do {
-          const body = await get(`results?season=${SEASON}&competition=${lg.competition_id}&league=${lg.league_id}&tenant=${TENANT}&results=1&timezone=${encodeURIComponent(TZ)}` + (cursor ? `&cursor=${cursor}` : ''));
+          const body = await get(`results?season=${SEASON}&competition=${lg.competition_id}&league=${lg.league_id}&tenant=${TENANT}&results=1&timezone=${encodeURIComponent(TZ)}` + (cursor ? `&cursor=${encodeURIComponent(cursor)}` : ''));
           for (const f of list(body)) {
             const a = attrs(f);
             if (a.status !== 'complete') continue;
-            st.fixtures.push({ ...lg, hash_id: f.hash_id || a.hash_id || a.id, match_hash_id: a.match_hash_id, home_team_hash_id: a.home_team_hash_id, away_team_hash_id: a.away_team_hash_id, date: a.date, name: a.name, round: a.round_label || a.round });
+            fixtures.push({ ...lg, hash_id: f.hash_id || a.hash_id || a.id, match_hash_id: a.match_hash_id, home_team_hash_id: a.home_team_hash_id, away_team_hash_id: a.away_team_hash_id, date: a.date, name: a.name, round: a.round_label || a.round });
           }
           cursor = body.meta && body.meta.next_cursor;
-          pages += 1;
-        } while (cursor && pages < 100);
+          if (cursor && (seen.has(cursor) || seen.size >= 99)) throw new Error(`${RUN}: invalid results cursor`);
+          seen.add(cursor);
+        } while (cursor);
       }
+      st.fixtures = fixtures;
       return st.fixtures.length;
     },
     async matchcentres() {
@@ -124,7 +140,7 @@
     //   __v2.dump('mc')        -> match centre records
     //   __v2.dump('members', i, n) -> i-th of n slices of the lineups
     dump(part = 'all', i = 0, n = 1) {
-      const head = { extracted_at: new Date().toISOString(), tenant: TENANT, season: SEASON, part };
+      const head = { extracted_at: new Date().toISOString(), run: RUN, tenant: TENANT, season: SEASON, part };
       if (part === 'meta') return JSON.stringify({ ...head, leagues: st.leagues, fixtures: st.fixtures, ladders: st.ladders, errors: st.errors });
       if (part === 'mc') return JSON.stringify({ ...head, mc: st.mc });
       if (part === 'members') {
