@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 import build_scouting
+import build_development
 
 SITE_DATA = Path("site/src/data")
 CLUBS_CSV = SITE_DATA / "clubs.csv"
@@ -737,6 +738,7 @@ def main():
             df.to_csv(SITE_DATA / name, index=False)
         print(name, len(df))
     chat_copies(SITE_DATA)
+    build_development.export(SITE_DATA)
     labels = {c: {"label": v[0], "short": v[1], "desc": v[2], "fmt": v[3], "higher_is_better": v[4], "metric": v[5]}
               for c, v in LABELS.items()}
     (SITE_DATA / "labels.json").write_text(json.dumps(labels, indent=1))
