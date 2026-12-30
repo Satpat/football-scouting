@@ -34,7 +34,7 @@ Report confirmed breakouts among the selected players, all eligible breakouts mi
 
 ## Scouting views
 
-Add Development to the existing site. Default to the 2027 watchlist for Football SA. Keep the view, association and target season in the URL. The three options in `docs/design` compare a ranked table, a list with a profile and a chart. The layout awaits selection. Use the team and grade with most minutes in the source year for the watchlist and most senior minutes in the outcome year for breakouts. Break ties by team ID. Past results shows selected and missed players with observed minutes. Link to the outcome profile when available and otherwise the source year. Start lists with ten rows and offer Show more.
+Add Development to the existing site. Default to the 2027 watchlist for Football SA. Keep the view, association and target season in the URL. Satya chose the playing-time chart in `docs/design/comparison.svg`. Give each view one main chart and make exact values available in a list. Use the team and grade with most minutes in the source year for the watchlist and most senior minutes in the outcome year for breakouts. Break ties by team ID. Past results shows selected and missed players with observed minutes. Link to the outcome profile when available and otherwise the source year. Start lists with ten rows and offer Show more.
 
 Use the existing profile comparison for season trends. Show senior minutes and the split between grades, with separate associations. Mark estimated minutes and leave gaps for missing seasons. Follow the project interface rules on shared components and their sibling views. Test keyboard use, refresh, a 14-inch laptop and narrow screens.
 
