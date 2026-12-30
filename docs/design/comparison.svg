@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="630" viewBox="0 0 1080 630">
+<rect width="1080" height="630" fill="white"/>
+<g font-family="Arial" font-size="17" fill="#192a22">
+<text x="52" y="66" font-weight="bold" font-size="36">Player development</text>
+<g fill="#1e5631"><text x="706" y="62">Football SA  ▾</text><text x="886" y="62">Season  2027  ▾</text><text x="52" y="124">Watchlist</text></g><text x="182" y="124">Breakouts</text><text x="318" y="124">Past results</text>
+<path d="M52 141H1028" stroke="#ced9d2"/><path d="M52 141H127" stroke="#1e5631" stroke-width="3"/>
+<text x="52" y="194" font-size="21" font-weight="bold">Senior minutes in 2026</text>
+<path d="M96 224H1008 M96 324H1008 M96 424H1008 M96 524H1008" stroke="#dce3dd" fill="none"/>
+<g fill="#52635a" font-size="15"><g text-anchor="end"><text x="80" y="230">180</text><text x="80" y="330">120</text><text x="80" y="430">60</text><text x="80" y="530">0</text></g><g text-anchor="middle"><text x="96" y="554">450</text><text x="400" y="554">950</text><text x="704" y="554">1,450</text><text x="1008" y="554">1,950</text></g></g>
+<g fill="#1e5631">
+<rect x="801" y="238" width="12" height="12"/><text x="824" y="250">Sam Taylor</text>
+<rect x="510" y="258" width="12" height="12"/><text x="533" y="270">Jordan Reed</text>
+<rect x="917" y="281" width="12" height="12"/><text x="940" y="293">Ali Chen</text>
+<g fill="#586960"><rect x="645" y="322" width="9" height="9"/>
+<rect x="749" y="360" width="9" height="9"/>
+<rect x="463" y="403" width="9" height="9"/></g>
+</g>
+<g fill="#586960"><rect x="322" y="302" width="9" height="9"/><rect x="232" y="355" width="9" height="9"/><rect x="588" y="380" width="9" height="9"/><rect x="618" y="469" width="9" height="9"/><rect x="767" y="443" width="9" height="9"/><rect x="267" y="410" width="9" height="9"/><rect x="173" y="492" width="9" height="9"/><rect x="194" y="422" width="9" height="9"/><rect x="291" y="480" width="9" height="9"/><rect x="399" y="453" width="9" height="9"/><rect x="952" y="473" width="9" height="9"/><rect x="348" y="392" width="9" height="9"/><rect x="526" y="500" width="9" height="9"/><rect x="416" y="338" width="9" height="9"/></g>
+<text x="552" y="598" text-anchor="middle">U18 and reserve minutes</text>
+<rect x="870" y="165" width="158" height="44" rx="6" fill="#1e5631"/><text x="949" y="193" text-anchor="middle" fill="white">Show list</text>
+</g></svg>

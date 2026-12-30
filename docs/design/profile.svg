@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="630" viewBox="0 0 1080 630">
+<rect width="1080" height="630" fill="white"/>
+<g font-family="Arial" font-size="17" fill="#192a22">
+<text x="52" y="66" font-weight="bold" font-size="36">Player development</text>
+<g fill="#1e5631"><text x="706" y="62">Football SA  ▾</text><text x="886" y="62">Season  2027  ▾</text><text x="52" y="124">Watchlist</text></g><text x="182" y="124">Breakouts</text><text x="318" y="124">Past results</text>
+<path d="M52 141H1028" stroke="#ced9d2"/><path d="M52 141H127" stroke="#1e5631" stroke-width="3"/>
+<rect x="36" y="175" width="294" height="54" rx="6" fill="#e8f1ea"/>
+<g fill="#1e5631"><text x="52" y="209">Sam Taylor</text><text x="52" y="263">Jordan Reed</text><text x="52" y="317">Ali Chen</text><text x="52" y="371">Max Wilson</text><text x="52" y="425">Leo Martin</text><text x="52" y="479">Alex King</text>
+<g text-anchor="end" font-size="23"><text x="312" y="210">›</text><text x="312" y="264">›</text><text x="312" y="318">›</text><text x="312" y="372">›</text><text x="312" y="426">›</text><text x="312" y="480">›</text></g>
+<text x="52" y="545">Show more</text></g>
+<text x="403" y="210" font-size="26" font-weight="bold">Senior minutes</text><text x="1028" y="208" text-anchor="end">Hill Park</text>
+<path d="M452 437H985" stroke="#dae3dd" fill="none"/>
+<text x="478" y="415" text-anchor="middle">0</text>
+<path d="M478 437L718 397L958 297" fill="none" stroke="#1e5631" stroke-width="3"/>
+<g fill="#1e5631"><rect x="473" y="432" width="10" height="10"/><rect x="713" y="392" width="10" height="10"/><rect x="953" y="292" width="10" height="10"/></g>
+<g text-anchor="middle"><text x="478" y="472">2024</text><text x="718" y="472">2025</text><text x="958" y="472">2026</text><text x="718" y="375">48</text><text x="958" y="275">168</text></g>
+<text x="403" y="540">1,620 reserve minutes in 2026</text>
+<rect x="856" y="511" width="172" height="44" rx="6" fill="#1e5631"/><text x="942" y="539" text-anchor="middle" fill="white">Open profile</text>
+</g></svg>

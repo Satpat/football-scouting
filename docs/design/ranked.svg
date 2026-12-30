@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="630" viewBox="0 0 1080 630">
+<rect width="1080" height="630" fill="white"/>
+<g font-family="Arial" font-size="17" fill="#192a22">
+<text x="52" y="66" font-weight="bold" font-size="36">Player development</text>
+<g fill="#1e5631"><text x="706" y="62">Football SA  ▾</text><text x="886" y="62">Season  2027  ▾</text>
+<text x="52" y="124">Watchlist</text></g><text x="182" y="124">Breakouts</text><text x="318" y="124">Past results</text>
+<path d="M52 213H1028" stroke="#ced9d2"/><path d="M52 141H127" stroke="#1e5631" stroke-width="3"/>
+<g fill="#52635a" font-size="15"><text x="52" y="196">Player</text><text x="300" y="196">Club in 2026</text><text x="535" y="196">Grade</text><g text-anchor="end"><text x="810" y="196">Senior minutes ↓</text><text x="1028" y="196">U18 and reserve minutes</text></g></g>
+<g fill="#1e5631" font-weight="bold" text-decoration="underline">
+<text x="52" y="250">Sam Taylor</text><text x="52" y="304">Jordan Reed</text><text x="52" y="358">Ali Chen</text><text x="52" y="412">Max Wilson</text><text x="52" y="466">Leo Martin</text><text x="52" y="520">Alex King</text></g>
+<text x="300" y="250">Hill Park</text><text x="300" y="304">West Vale</text><text x="300" y="358">Hill Park</text><text x="300" y="412">Port United</text><text x="300" y="466">West Vale</text><text x="300" y="520">East City</text>
+<text x="535" y="250">Reserves</text><text x="535" y="304">U18</text><text x="535" y="358">Reserves</text><text x="535" y="412">Reserves</text><text x="535" y="466">U18</text><text x="535" y="520">Reserves</text>
+<g text-anchor="end"><text x="810" y="250">168</text><text x="810" y="304">156</text><text x="810" y="358">142</text><text x="810" y="412">119</text><text x="810" y="466">96</text><text x="810" y="520">70</text>
+<text x="1028" y="250">1,620</text><text x="1028" y="304">1,140</text><text x="1028" y="358">1,810</text><text x="1028" y="412">1,360</text><text x="1028" y="466">1,530</text><text x="1028" y="520">1,060</text></g>
+<rect x="52" y="556" width="136" height="44" rx="6" fill="#1e5631"/><text x="120" y="584" text-anchor="middle" fill="white">Show more</text>
+</g></svg>
