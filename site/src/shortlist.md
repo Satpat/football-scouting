@@ -17,16 +17,16 @@ const notes = await FileAttachment("./data/notes.json").json();
 ${seasonNav()}
 
 <p class="muted">Players with at least 450 minutes and 5 appearances, ranked within role. Sofascore rankings and flags are available for 2026.</p>
-<p class="muted">Filter by scouting archetypes: <b>💎 Hidden gems</b> (unpromoted Reserves/U18), <b>⚡ Emerging seniors</b> (U21 standouts in Senior NPL), and <b>🎯 Undervalued performers</b> (efficiency on bottom-half sides). Rates are shrunk toward the league average so short bursts don't dominate — details on the <a href="./about">About</a> page.</p>
+<a href="./about">How players are ranked</a>
 
 <div class="section">
   <div>
 
 ```js
 const role = view(Inputs.radio(["Outfield", "GK"], {value: "Outfield", label: "Role"}));
-const gemsOnly = view(withTooltip(Inputs.toggle({label: "💎 Hidden gems only", value: true}), "Active in Reserves/U18 with 0 senior minutes across the season."));
-const emergingOnly = view(withTooltip(Inputs.toggle({label: "⚡ Emerging seniors only", value: false, disabled: year !== 2026}), "U21 players in Senior NPL with Sofascore rating ≥ 7.0 or (xG/90 + xA/90) ≥ 0.40."));
-const undervaluedOnly = view(withTooltip(Inputs.toggle({label: "🎯 Undervalued only", value: false, disabled: year !== 2026}), "Players on bottom-half NPL teams (min 450 minutes) with duel win rate ≥ 60% or passing accuracy ≥ 80%."));
+const gemsOnly = view(withTooltip(Inputs.toggle({label: "Hidden gems", value: true}), "Active in Reserves/U18 with 0 senior minutes across the season."));
+const emergingOnly = view(withTooltip(Inputs.toggle({label: "Emerging seniors", value: false, disabled: year !== 2026}), "U21 players in Senior NPL with Sofascore rating ≥ 7.0 or (xG/90 + xA/90) ≥ 0.40."));
+const undervaluedOnly = view(withTooltip(Inputs.toggle({label: "Undervalued players", value: false, disabled: year !== 2026}), "Players on bottom-half NPL teams (min 450 minutes) with duel win rate ≥ 60% or passing accuracy ≥ 80%."));
 ```
   </div>
   <div>
@@ -142,7 +142,7 @@ const gemScoreCell = (v, row) => {
 const ratingPill = (v) => v != null && v > 0
   ? html`<span class="rating-badge ${v >= 7.5 ? 'hi' : v >= 6.8 ? 'mid' : 'low'}">${v.toFixed(1)}</span>`
   : "–";
-const fmts = {...formats(cols), shown_rank: (v) => v, league: shortLeagueOnly, gem_score: gemScoreCell, sofascore_rating: ratingPill, minutes: (v, row) => fmt("minutes", v) + (row.minutes_est_apps > 0 ? "*" : ""), player_name: (v, row) => html`<a href=${playerLink(row)}>${v}</a>${row.emerging_senior ? html` <span title="Emerging Senior">⚡</span>` : ""}${row.undervalued_performer ? html` <span title="Undervalued Performer">🎯</span>` : ""}${row.sofascore_url ? html` <a href="${row.sofascore_url}" target="_blank" rel="noopener" title="Open Sofascore profile" style="text-decoration:none;font-size:11px;color:#0284c7;">↗</a>` : ""}`,
+const fmts = {...formats(cols), shown_rank: (v) => v, league: shortLeagueOnly, gem_score: gemScoreCell, sofascore_rating: ratingPill, minutes: (v, row) => fmt("minutes", v) + (row.minutes_est_apps > 0 ? "*" : ""), player_name: (v, row) => html`<a href=${playerLink(row)}>${v}</a>${row.emerging_senior ? " Emerging senior" : ""}${row.undervalued_performer ? " Undervalued" : ""}${row.sofascore_url ? html` <a href="${row.sofascore_url}" target="_blank" rel="noopener">Sofascore</a>` : ""}`,
 };
 const links = {
   player_name: playerLink,
@@ -159,7 +159,7 @@ const links = {
 <div class="card">
   <h2>How the scores and archetypes are built</h2>
   <div class="notes-cols">${notes.filter((n) => ["Shortlist score", "Pathway", "Emerging Senior", "Undervalued Performer", "Votes", "Borrowed", "Minutes estimated"].includes(n.topic)).map((n) => {
-    const title = n.topic === "Pathway" ? "💎 Hidden gems (Pathway)" : n.topic === "Emerging Senior" ? "⚡ Emerging Senior" : n.topic === "Undervalued Performer" ? "🎯 Undervalued Performer" : n.topic;
+    const title = n.topic === "Pathway" ? "Hidden gems" : n.topic;
     return html`<p><b>${title}.</b> ${n.note}</p>`;
   })}</div>
 </div>

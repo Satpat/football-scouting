@@ -7,11 +7,12 @@ sql:
 ---
 
 ```js
-import {label, short, describe, fmt, fmtDate, toDate, crest, clubCell, clubInfo, percentile, shortLeague, shortLeagueOnly, leagueGrade, isGradedLeague, isNumericCol, GRADE_NAME} from "./components/labels.js";
+import {label, short, describe, fmt, fmtDate, toDate, crest, clubCell, percentile, shortLeague, shortLeagueOnly, leagueGrade, isGradedLeague, isNumericCol, GRADE_NAME} from "./components/labels.js";
 import {radar} from "./components/radar.js";
 import {icon, iconHeader, gemMark} from "./components/icons.js";
 import {loadPlayers, year} from "./components/season-data.js";
 import {playerLink} from "./components/seasons.js";
+import {gradeHistory, trend} from "./components/grade-trends.js";
 const players = await loadPlayers();
 const careers = await FileAttachment("./data/careers.csv").csv({typed: true});
 const q = new URLSearchParams(location.search);
@@ -31,7 +32,7 @@ if (pid && !rowsFor.length) display(html`<h1>No record for ${year}</h1><p class=
 ```js
 const teamRows = (rowsFor.some((r) => r.apps > 0) ? rowsFor.filter((r) => r.apps > 0) : rowsFor).slice().sort((a, b) => b.minutes - a.minutes);
 const defaultTeam = teamRows.find((r) => r.team_id === tidParam)?.team_id ?? teamRows[0]?.team_id;
-const teamSel = view(Inputs.radio(new Map(teamRows.map((r) => [`${r.club} · ${GRADE_NAME[r.grade]} · ${shortLeagueOnly(r.league)} — ${r.apps} apps`, r.team_id])), {value: defaultTeam, label: rowsFor.length ? "Team" : ""}));
+const teamSel = view(Inputs.radio(new Map(teamRows.map((r) => [`${r.club} ${shortLeagueOnly(r.league)} ${GRADE_NAME[r.grade]} (${r.apps} apps)`, r.team_id])), {value: defaultTeam, label: rowsFor.length ? "Team" : ""}));
 ```
 
 ```js
@@ -39,30 +40,26 @@ const p = rowsFor.find((r) => r.team_id === teamSel) ?? teamRows[0];
 ```
 
 ```js
-const club = p ? clubInfo(p.club) : null;
 const accent = p?.club_accent || "#1e5631";
-const primary = p?.club_color || "#ffffff";
 ```
 
-<div>${p ? html`<div class="profile-head" style="background: linear-gradient(135deg, ${accent}, ${accent}cc);">
+<div>${p ? html`<div class="profile-head">
   ${p.headshot ? html`<img class="headshot" src="${p.headshot}" alt="${p.player_name}" referrerpolicy="no-referrer">` : ""}
   ${(() => { const c = crest(p.club, 56); c.loading = "eager"; return c; })()}
   <div>
     <h1>${p.player_name}</h1>
-    <div class="sub">${year} · ${p.club} · ${p.team}</div>
+    <div class="sub">${p.club} ${year}</div>
     <div class="badges">
-      <span class="badge grade">${GRADE_NAME[p.grade]} · ${p.division}</span>
       ${p.hidden_gem ? gemMark() : ""}
-      ${p.emerging_senior ? html`<span class="badge" style="background:#0284c7;color:white;" title="${describe('emerging_senior')}">⚡ Emerging Senior</span>` : ""}
-      ${p.undervalued_performer ? html`<span class="badge" style="background:#7c3aed;color:white;" title="${describe('undervalued_performer')}">🎯 Undervalued</span>` : ""}
-      ${p.u18_player ? html`<span class="badge grade">U18 player</span>` : ""}
-      ${p.role === "GK" ? html`<span class="badge grade">Goalkeeper</span>` : ""}
-      ${p.minutes_est_apps > 0 ? html`<span class="badge est" title="${describe("minutes_est_apps")}">${p.minutes_est_apps} apps est. minutes</span>` : ""}
+      ${p.emerging_senior ? html`<span title="${describe('emerging_senior')}">Emerging senior</span>` : ""}
+      ${p.undervalued_performer ? html`<span title="${describe('undervalued_performer')}">Undervalued</span>` : ""}
+      ${p.role === "GK" ? "Goalkeeper" : ""}
+      ${p.minutes_est_apps > 0 ? html`<span class="badge est" title="${describe("minutes_est_apps")}">Estimated minutes in ${p.minutes_est_apps} matches</span>` : ""}
     </div>
   </div>
   <div class="actions">
-    ${p.sofascore_url ? html`<a href="${p.sofascore_url}" target="_blank" rel="noopener" class="sofa-action">Sofascore profile ↗</a>` : ""}
-    <a href="${p.dribl_url}" target="_blank" rel="noopener">View on DRIBL ↗</a>
+    ${p.sofascore_url ? html`<a href="${p.sofascore_url}" target="_blank" rel="noopener">Sofascore profile</a>` : ""}
+    <a href="${p.dribl_url}" target="_blank" rel="noopener">View on DRIBL</a>
     <a href="./?player=${p.player_id}&team=${p.team_id}&season=${year}">Open in Explorer</a>
   </div>
 </div>` : ""}</div>
@@ -76,6 +73,7 @@ const comparison = pid ? (await sql`
   FROM appearances WHERE player_id = ${pid}
   GROUP BY season ORDER BY season DESC
 `).toArray().map(r => r.toJSON()) : [];
+const gradeSeasons = await gradeHistory(sql,pid);
 ```
 
 <div>${comparison.length ? html`<div class="card">
@@ -86,7 +84,12 @@ const comparison = pid ? (await sql`
     <th>${r.year === year ? html`<strong aria-current="page">${r.year}</strong>` : html`<a href=${playerLink({player_id:pid, season:r.year})}>${r.year}</a>`}</th>
     ${["apps","minutes","goals","goals_per90","votes"].map(c => html`<td>${fmt(c, r[c])}</td>`)}
   </tr>`)}</tbody></table></div>
-  <p class="muted">Recorded appearances across all teams and grades, including finals. Select a year to open that season. <a href="./about">Coverage and gaps</a></p>
+  ${[...d3.group(gradeSeasons,d=>d.association)].map(([association,history])=>html`<section class="dev-focus">
+    <h3>${association} minutes by grade</h3>
+    ${resize(w=>trend(Plot,w,history))}
+    ${history.some(d=>d.estimated)?html`<small>Includes estimated minutes</small>`:""}
+  </section>`)}
+  <a href="./about">Coverage and gaps</a>
 </div>` : ""}</div>
 
 ```js
@@ -121,7 +124,7 @@ const profileCard = () => p ? html`<div class="card">
     </div>
     </div>
     <div class="col">
-    <h2><span class="h2-crest">${crest(p.club, 22)}</span> ${shortLeague(p.league)} ${year} <span class="muted">— ${p.club ?? ""}</span></h2>
+    <h2>${shortLeague(p.league)}</h2>
     <div class="tiles2">
       ${tile("apps", p.apps)}${tile("starts", p.starts)}${tile("minutes", p.minutes)}${tile("goals", p.goals)}
       ${p.assists > 0 ? tile("assists", p.assists) : ""}
@@ -139,7 +142,7 @@ const profileCard = () => p ? html`<div class="card">
       ${p.role === "GK" ? tile("ga_on_pitch_per90", p.ga_on_pitch_per90) : tile("ppg_start_diff", p.ppg_start_diff)}
     </div>
     ${(p.sofascore_rating != null || p.passes_total > 0 || p.duels_total > 0) ? html`
-    <h3 style="margin-top:1.25rem; margin-bottom: 0.5rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--theme-foreground-muted);">Sofascore Advanced Metrics</h3>
+    <h3>Sofascore statistics</h3>
     <div class="tiles2">
       ${p.xg_p90 > 0 ? tile("xg_p90", p.xg_p90) : ""}
       ${p.xa_p90 > 0 ? tile("xa_p90", p.xa_p90) : ""}
@@ -346,8 +349,8 @@ const seasonChartCard = () => {
         let g = 0, m = 0;
         const cum = seasonRows.map((r, i) => ({i: i + 1, date: r.date, goals: (g += r.goals ?? 0), minutes: (m += r.minutes ?? 0), opp: r.side === "home" ? r.away_team : r.home_team, result: r.result, comp: r.league}));
         return Plot.plot({width, height: 280, marginLeft: 50, marginBottom: 40, x: {label: "Appearance (all competitions) →", labelAnchor: "center", labelOffset: 28}, y: {label: "Cumulative goals →", grid: true, labelAnchor: "center", labelOffset: 38},
-          marks: [Plot.lineY(cum, {x: "i", y: "goals", stroke: accent, curve: "step-after", strokeWidth: 2}),
-                  Plot.dot(cum, {x: "i", y: "goals", fill: (d) => d.result === "W" ? "#2ca02c" : d.result === "D" ? "#999" : "#d62728", r: 4,
+          marks: [Plot.lineY(cum, {x: "i", y: "goals", stroke: accent, strokeWidth: 2}),
+                  Plot.dot(cum, {x: "i", y: "goals", symbol:"square", fill: (d) => d.result === "W" ? "#2ca02c" : d.result === "D" ? "#999" : "#d62728", r: 4,
                     channels: {Date: (d) => fmtDate(d.date), Opponent: "opp", Result: "result", Competition: "comp", Minutes: "minutes"}, tip: {format: {x: false, y: true}}})]});
       })}</div>` : html`<p class="muted">No matches recorded.</p>`}
       <p class="muted">Dot colour shows the match result.</p>
@@ -366,16 +369,17 @@ const careerCard = () => p ? html`<div class="card">
 ```
 
 ```js
-const tab = Mutable("Overview");
-const setTab = (t) => (tab.value = t);
+const tab = ["Matches","Career"].includes(q.get("tab")) ? q.get("tab") : "Overview";
+const tabLink = t => {
+  const params = new URLSearchParams(q);
+  if (teamSel) params.set("team",teamSel);
+  params.set("tab",t);
+  return `?${params}`;
+};
 ```
 
 <div>${p ? html`
-  <div class="tabbar" role="tablist">
-    <button class="tab-btn ${tab === "Overview" ? "active" : ""}" onclick=${() => setTab("Overview")}>Overview</button>
-    <button class="tab-btn ${tab === "Matches" ? "active" : ""}" onclick=${() => setTab("Matches")}>Matches</button>
-    <button class="tab-btn ${tab === "Career" ? "active" : ""}" onclick=${() => setTab("Career")}>Career</button>
-  </div>
+  <nav class="dev-nav" aria-label="Profile">${["Overview","Matches","Career"].map(t=>html`<a aria-current=${tab===t?"page":"false"} href=${tabLink(t)}>${t}</a>`)}</nav>
   ${tab === "Overview" ? html`${profileCard()}${traitsCard()}` : ""}
   ${tab === "Matches" ? allMatches.length ? html`${seasonChartCard()}${matchesCard()}` : html`<p>DRIBL did not return a match history for ${year}. The overview uses team lineups.</p>` : ""}
   ${tab === "Career" ? careerCard() : ""}

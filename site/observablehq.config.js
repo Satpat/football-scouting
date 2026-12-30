@@ -5,6 +5,7 @@ export default {
   pages: [
     {name: "Explorer", path: "/"},
     {name: "Player shortlist", path: "/shortlist"},
+    {name: "Player development", path: "/development"},
     {name: "Teams & ladders", path: "/teams"},
     {name: "Ask the data", path: "/chat"},
     {name: "Stat glossary", path: "/glossary"},

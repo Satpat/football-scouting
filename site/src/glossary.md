@@ -240,9 +240,9 @@ A few conventions that apply throughout:
 <div class="card">
 <p class="muted">These are this site's own derived tags and scores, not raw match data — they exist to help surface interesting players. Full methodology is on the <a href="./about">About the data</a> page; this is the short version.</p>
 <ul>
-<li><b>Hidden gem 💎</b> — a Reserves or U18 player who has played zero senior minutes all season, flagged so strong junior/reserve performers who haven't been given a senior look don't get overlooked.</li>
-<li><b>Emerging senior ⚡</b> — an Under-21 player who's already performing well at Senior NPL level (Sofascore rating of 7.0+, or a combined xG+xA per 90 of 0.40+) — young players punching above their grade.</li>
-<li><b>Undervalued performer 🎯</b> — a player on a bottom-half NPL team (with at least 450 minutes played) who still posts strong underlying numbers — 60%+ duel win rate or 80%+ pass accuracy — despite their team's results, i.e. a good player whose output might be masked by a struggling team around them.</li>
+<li><b>Hidden gems:</b> U18 or reserve players with no senior minutes that season.</li>
+<li><b>Emerging seniors:</b> young NPL players who meet the rating or expected goals and assists threshold.</li>
+<li><b>Undervalued players:</b> players on bottom-half NPL teams who meet the playing time and passing or duel thresholds. <a href="./about#scouting-filters">See selection criteria</a></li>
 <li><b>Gem score</b> — the shortlist's overall ranking score: a blend of performance metrics with bonus weighting added for the "no senior minutes" and "U18" flags above, so promising unproven players rank alongside established performers rather than being buried under raw stat totals. Hover or tap a gem score in the shortlist to see exactly which factors contributed for that player.</li>
 <li><b>Market value (€)</b> — an estimated transfer/market value in Euros, sourced from Sofascore, shown only where Sofascore provides one.</li>
 <li><b>Borrowed</b> — DRIBL's own flag that this player was borrowed from their usual team for this specific match (see "Borrowed appearances" above).</li>

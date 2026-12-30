@@ -10,7 +10,7 @@ sql:
 ```js
 import {labels, label, short, describe, fmt, iconHeaders, formats, metricOptions, groupMetricSelect, crest, clubCell, shortLeague, shortLeagueOnly, GRADES, GRADE_NAME, GRADE_COLORS, withTooltip} from "./components/labels.js";
 import {gemMark} from "./components/icons.js";
-import {loadPlayers, year, meta, leagues, seasonNav} from "./components/season-data.js";
+import {loadPlayers, year, leagues, seasonNav} from "./components/season-data.js";
 import {playerLink} from "./components/seasons.js";
 const players = await loadPlayers();
 const playerCols = Object.keys(players[0]).filter(c => players.some(d => d[c] != null));
@@ -18,16 +18,15 @@ const playerCols = Object.keys(players[0]).filter(c => players.some(d => d[c] !=
 
 ${seasonNav()}
 
-<p class="muted">${meta.matches.toLocaleString()} matches · ${meta.players.toLocaleString()} players · ${meta.appearances.toLocaleString()} appearances · State League 1 &amp; 2, the NPL and SAASL, all grades.</p>
 
 <div class="section">
   <div>
 
 ```js
 const role = view(Inputs.radio(["All", "Outfield", "GK"], {value: "All", label: "Role"}));
-const gemsOnly = view(withTooltip(Inputs.toggle({label: "💎 Hidden gems only", value: false}), "Active in Reserves/U18 with 0 senior minutes across the season."));
-const emergingOnly = view(withTooltip(Inputs.toggle({label: "⚡ Emerging seniors only", value: false, disabled: year !== 2026}), "U21 players in Senior NPL with Sofascore rating ≥ 7.0 or (xG/90 + xA/90) ≥ 0.40."));
-const undervaluedOnly = view(withTooltip(Inputs.toggle({label: "🎯 Undervalued only", value: false, disabled: year !== 2026}), "Players on bottom-half NPL teams (min 450 minutes) with duel win rate ≥ 60% or passing accuracy ≥ 80%."));
+const gemsOnly = view(withTooltip(Inputs.toggle({label: "Hidden gems", value: false}), "Active in Reserves/U18 with 0 senior minutes across the season."));
+const emergingOnly = view(withTooltip(Inputs.toggle({label: "Emerging seniors", value: false, disabled: year !== 2026}), "U21 players in Senior NPL with Sofascore rating ≥ 7.0 or (xG/90 + xA/90) ≥ 0.40."));
+const undervaluedOnly = view(withTooltip(Inputs.toggle({label: "Undervalued players", value: false, disabled: year !== 2026}), "Players on bottom-half NPL teams (min 450 minutes) with duel win rate ≥ 60% or passing accuracy ≥ 80%."));
 ```
   </div>
   <div class="preset-stack">
@@ -142,14 +141,14 @@ function chart(width) {
       Plot.ruleX([d3.median(withXY, (d) => d[xs])], {stroke: "#bbb", strokeDasharray: "3,3"}),
       Plot.ruleY([d3.median(withXY, (d) => d[ys])], {stroke: "#bbb", strokeDasharray: "3,3"}),
       Plot.dot(withXY, {
-        x: xs, y: ys, fill: "grade", r: 4.5, fillOpacity: 0.65,
+        x: xs, y: ys, symbol: "square", fill: "grade", r: 4.5, fillOpacity: 0.65,
         stroke: (d) => (d.hidden_gem ? "#b8860b" : "white"), strokeWidth: (d) => (d.hidden_gem ? 1.5 : 0.5),
         channels: tipChannels,
         tip: {format: tipFormat},
       }),
-      club === "(none)" ? null : Plot.dot(withXY.filter((d) => d.club === club), {x: xs, y: ys, r: 8, stroke: "red", strokeWidth: 2, fill: "none"}),
+      club === "(none)" ? null : Plot.dot(withXY.filter((d) => d.club === club), {x: xs, y: ys, symbol:"square", r: 8, stroke: "red", strokeWidth: 2, fill: "none"}),
       Plot.text(topN, {x: xs, y: ys, text: "player_name", dy: -9, fontSize: 10, fill: "currentColor", stroke: "var(--theme-background)", strokeWidth: 3}),
-      selected ? Plot.dot([selected], {x: xs, y: ys, r: 10, stroke: "black", strokeWidth: 2, fill: "none"}) : null,
+      selected ? Plot.dot([selected], {x: xs, y: ys, symbol:"square", r: 10, stroke: "currentColor", strokeWidth: 2, fill: "none"}) : null,
     ],
   });
   p.addEventListener("click", () => { if (p.value) setSelected(p.value); });
@@ -195,27 +194,24 @@ function detail(d) {
     </div>
 
     <div class="badges">
-      <span class="badge grade">${GRADE_NAME[d.grade]} · ${d.division}</span>
+      <span>${d.division} ${GRADE_NAME[d.grade]}</span>
       ${d.hidden_gem ? gemMark() : ""}
       ${d.emerging_senior ? html`
         <span class="badge emerging"
           title="${describe('emerging_senior')}">
-          ⚡ Emerging Senior
+          Emerging senior
         </span>
       ` : ""}
       ${d.undervalued_performer ? html`
         <span class="badge undervalued"
           title="${describe('undervalued_performer')}">
-          🎯 Undervalued
+          Undervalued
         </span>
-      ` : ""}
-      ${d.u18_player ? html`
-        <span class="badge grade">U18 player</span>
       ` : ""}
       ${d.minutes_est_apps > 0 ? html`
         <span class="badge est"
           title="${describe("minutes_est_apps")}">
-          ${d.minutes_est_apps} apps est. minutes
+          Estimated minutes in ${d.minutes_est_apps} matches
         </span>
       ` : ""}
     </div>

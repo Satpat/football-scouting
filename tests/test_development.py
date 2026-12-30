@@ -24,6 +24,12 @@ class Development(unittest.TestCase):
         self.assertFalse(d.breakout(450, 4))
         self.assertFalse(d.breakout(449, 5))
 
+    def test_senior_estimates_do_not_include_reserves(self):
+        report = d.build([row("p", 2025, 500), row("p", 2026, 900),
+                          row("p", 2026, 450, "SEN", team="b") | {"minutes_est_apps":0}])
+        outcome = report["Football SA"]["2026"]["selected"][0]["outcome"]
+        self.assertEqual((outcome["club"], outcome["estimates"]), ("b", 0))
+
     def test_two_clubs_and_separate_associations(self):
         data = d.build([row("p", 2025, 200), row("p", 2025, 250, "U18", team="b"),
                         row("p", 2025, 600, division="SAASL"), row("p", 2026, 450, "SEN")])
@@ -33,6 +39,8 @@ class Development(unittest.TestCase):
         self.assertEqual(f["selected"][0]["estimates"], 2)
         self.assertEqual(f["found"], 1)
         self.assertEqual(f["withoutSenior"], [1, 1])
+        self.assertEqual(f["selected"][0]["history"][0]["U18"],250)
+        self.assertEqual([r["year"] for r in f["selected"][0]["history"]],[2025])
         self.assertEqual(data["SAASL"]["2026"]["unknown"], 1)
 
     def test_future_results_do_not_change_list_or_rule(self):

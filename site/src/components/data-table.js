@@ -21,6 +21,7 @@ export function dataTable(rows, {
   links = {},
   numeric,
   pageSize = null,
+  showMore = null,
   sort = null,
   sortDesc = true,
   enableMultiSort = true,
@@ -85,6 +86,18 @@ export function dataTable(rows, {
   tableEl.append(colgroup, thead, tbody);
   scroll.append(tableEl);
   root.append(scroll);
+  let limit = showMore || rows.length;
+  if (limit < rows.length) {
+    const more = document.createElement("button");
+    more.className = "dev-more";
+    more.textContent = "Show more";
+    more.onclick = () => {
+      limit += showMore;
+      render();
+      if (limit >= rows.length) more.remove();
+    };
+    root.append(more);
+  }
 
   let toolbar = null;
   let colMenu = null;
@@ -182,13 +195,20 @@ export function dataTable(rows, {
     }
 
     tbody.replaceChildren();
-    for (const row of table.getRowModel().rows) {
+    for (const row of table.getRowModel().rows.slice(0, limit)) {
       const tr = document.createElement("tr");
       for (const cell of row.getVisibleCells()) {
         const td = document.createElement("td");
         setCellContent(td, cell.column.columnDef.cell(cell.getContext()));
         applyColumnStyles(td, cell.column);
         tr.append(td);
+      }
+      const player = tr.querySelector('a[href*="player?"]');
+      if (player) {
+        tr.classList.add("player-row");
+        tr.onclick = event => {
+          if (!event.target.closest("a,button,input,select,summary") && !window.getSelection()?.toString()) player.click();
+        };
       }
       tbody.append(tr);
     }

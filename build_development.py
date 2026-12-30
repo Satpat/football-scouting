@@ -38,7 +38,8 @@ def aggregate(rows):
     return {**{k: main[k] for k in ("player_id", "player_name", "team_id", "club", "division", "grade")},
             "development": total(juniors, "minutes"), "starts": total(juniors, "starts"),
             "senior": total(seniors, "minutes"), "seniorApps": total(seniors, "apps"),
-            "estimates": total(rows, "minutes_est_apps"), "seniorTeam": senior["team_id"],
+            "estimates": total(rows, "minutes_est_apps"), "seniorEstimates": total(seniors, "minutes_est_apps"),
+            "seniorTeam": senior["team_id"],
             "seniorClub": senior["club"], "seniorDivision": senior["division"]}
 
 
@@ -75,6 +76,17 @@ def build(players):
         for year, pool in pools.items():
             selected = rank(pool, winner)
             report = reports[str(year)] = dict(selected=selected, rule=winner, excluded=excluded[year])
+            for p in selected:
+                p["history"] = []
+                for prior in range(2023, year):
+                    rows = groups.get((association, prior, p["player_id"]))
+                    if rows and all(r["minutes"] not in ("", None) for r in rows):
+                        item = dict(year=prior, SEN=0, RES=0, U18=0,
+                                    leagues=sorted({r.get("league", r["division"]) for r in rows}),
+                                    estimated=bool(seasons[association, prior][p["player_id"]]["estimates"]))
+                        for row in rows:
+                            item[row["grade"]] += int(row["minutes"])
+                        p["history"].append(item)
             if year == 2027:
                 continue
             picked = {p["player_id"] for p in selected}
@@ -85,7 +97,7 @@ def build(players):
                 if outcome and None not in (outcome["senior"], outcome["seniorApps"]):
                     p["outcome"] = dict(minutes=outcome["senior"], apps=outcome["seniorApps"],
                                         team_id=outcome["seniorTeam"], club=outcome["seniorClub"],
-                                        division=outcome["seniorDivision"], estimates=outcome["estimates"],
+                                        division=outcome["seniorDivision"], estimates=outcome["seniorEstimates"],
                                         confirmed=p["player_id"] in hits[year])
             report.update(missed=missed, found=len(confirmed) - len(missed),
                           unknown=sum("outcome" not in p for p in selected),
