@@ -1,0 +1,9 @@
+[
+  {"name":"NPL","path":"australia/npl-south-australia/1258","ratings":true,"years":{"2023":48609,"2024":57897,"2025":70667}},
+  {"name":"State League 1","path":"australia/south-australia-state-league-1/26016","years":{"2025":74471}},
+  {"name":"State League 2","path":"australia/south-australia-state-league-2/32070","years":{}},
+  {"name":"State League 2 Reserves","path":"australia/south-australia-state-league-2-reserves/32103","years":{}},
+  {"name":"State League 2 South","path":"australia-amateur/south-australia-state-league-2-south/27357","years":{"2025":76898}},
+  {"name":"Saturday Division 2","path":"australia-amateur/south-australia-saturday-division-2/34182","years":{}},
+  {"name":"Saturday Premier A","path":"australia-amateur/south-australia-saturday-premier-a/32825","years":{}}
+]

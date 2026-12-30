@@ -7,6 +7,7 @@ toc: true
 
 ```js
 const notes = await FileAttachment("./data/notes.json").json();
+const coverage = await FileAttachment("./data/coverage.json").json();
 const {seasons} = await FileAttachment("./data/meta.json").json();
 ```
 
@@ -46,20 +47,13 @@ The platform combines two distinct data streams to provide both broad competitio
   </div>
 
   <div class="card">
-    <h3>2. Sofascore advanced event tracking</h3>
-    <p class="muted"><b>Elite tiers &amp; Senior NPL</b></p>
-    <p>To capture on-ball actions unavailable in standard administrative scorecards, matches across 7 South Australian tournaments (including Senior NPL and State League 1) are enriched with detailed event data:</p>
-    <ul>
-      <li><b>Expected metrics:</b> Expected Goals ($xG$), Expected Assists ($xA$), and $xG$ per shot.</li>
-      <li><b>Passing &amp; Creativity:</b> Accurate passes, passing accuracy %, key passes, big chances created, and long ball completion %.</li>
-      <li><b>Duels &amp; Defending:</b> Ground duels, aerial duels, duel win rate %, tackles, interceptions, recoveries, and clearances.</li>
-      <li><b>Goalkeeping:</b> Saves, saves from inside the box, and save success rate.</li>
-      <li><b>Algorithmic match ratings:</b> Objective 0–10 performance ratings calculated from match events.</li>
-      <li><b>Physical profiles:</b> Verified dates of birth, age, height (cm), player tactical positions, and official player headshots.</li>
-    </ul>
-    <p class="muted" style="margin-top: 8px; font-size: 12px; border-top: 1px solid var(--theme-foreground-faintest); padding-top: 6px;">
-      <b>Coverage across leagues:</b> Advanced optical tracking covers Senior NPL and tracked leagues. Unmeasured divisions (SL2, SAASL) cleanly retain null (–) rather than zero so league rankings and scatter plots remain unbiased.
-    </p>
+    <h3>Sofascore archives</h3>
+    <p>Historical NPL ratings include <a href="https://www.sofascore.com/football/match/north-eastern-metrostars-croydon-fc/DrLsJrL#id:14640979">match lineups</a>. We haven’t verified player matches across those seasons.</p>
+    <div class="table-scroll">${html`<table class="stats"><thead><tr><th>Competition</th>${[2023,2024,2025].map(y=>html`<th>${y}</th>`)}</tr></thead>
+    <tbody>${coverage.map(c=>{
+      const url = "https://www.sofascore.com/football/tournament/" + c.path;
+      return html`<tr><th scope="row"><a href=${url}>${c.name}</a></th>${[2023,2024,2025].map(y=>html`<td>${c.years[y] ? html`<a href=${url+"#id:"+c.years[y]}>${c.ratings ? "Ratings" : "Season"}</a>` : "Unlisted"}</td>`)}</tr>`;
+    })}</tbody></table>`}</div>
   </div>
 </div>
 

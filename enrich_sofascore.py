@@ -116,6 +116,14 @@ CANONICAL_CLUBS = {
 }
 
 
+def verified(record: dict) -> bool:
+    """Admission rule for historical ratings after fixture and side matching."""
+    return (record.get("fixtures") == record.get("same_side_players") == 1
+            and record.get("conflicting_ids") is False
+            and (record.get("verified_id") is True or record.get("exact_name") is True)
+            and record.get("rated_appearances", 0) > 0)
+
+
 def normalize_text(text: Optional[str]) -> str:
     """Strip accents, lower-case, remove special characters and extra spaces."""
     if not text:
