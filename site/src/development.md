@@ -15,7 +15,7 @@ const results = section === "results";
 const watch = section === "watchlist";
 const reports = await FileAttachment("./data/development.json").json();
 const report = reports[association][season];
-const {selected,missed=[],found,unknown} = report;
+const {selected,missed=[],found} = report;
 const confirmed = [...selected.filter(d=>d.outcome?.confirmed),...missed].sort((a,b)=>b.outcome.minutes-a.outcome.minutes);
 const groups = {selected,missed,unknown:selected.filter(p=>!p.outcome)};
 const group = results && groups[state.group].length ? state.group : "selected";
@@ -111,13 +111,12 @@ const options = focus && watch ? [...groupAtPoint(rows,focus),...rows.filter(p=>
     ${!results ? html`<a class="dev-action" href=${link(state,{mode:showList?"chart":"list"})}>${showList?"Show chart":"Show list"}</a>` : ""}
   </div>
   ${!showList || results ? resize(width=>results?resultChart(width):watch?watchChart(width):breakoutChart(width,visible)) : ""}
-  ${results ? html`<p>${season===2026?"Retrospective test":"Rule selection"}. The watchlist found ${found} of ${confirmed.length} breakouts.</p>
+  ${results ? html`<p>${season===2026?"Retrospective test":"Rule selection"} for ${confirmed.length} confirmed breakouts.</p>
     <div class="dev-split">${[["withSenior","Prior senior appearances"],["withoutSenior","No prior senior appearances"]].map(([key,name])=>{
       const [n,total]=report[key];
       return total ? html`<div><span>${name}</span><b>${n} of ${total}</b></div>`:"";
     })}</div>
-    <p>Some lineups are incomplete. <a href="./about">Check coverage</a></p>
-    <nav class="dev-nav" aria-label="Results">${Object.entries({selected:"Watchlist",missed:"Missed",unknown:"Unknown"}).map(([k,v])=>groups[k].length?html`<a aria-current=${k===group?"page":"false"} href=${link(state,{group:k,player:""})}>${v} (${groups[k].length})</a>`:"")}</nav>` : ""}
+    <nav class="dev-nav" aria-label="Results">${Object.entries({selected:"Watchlist",missed:"Missed",unknown:"Unknown"}).map(([k,v])=>groups[k].length?html`<a aria-current=${k===group?"page":"false"} href=${link(state,{group:k,player:""})}>${v}${k==="selected"?"":` (${groups[k].length})`}</a>`:"")}<a href="./about">Coverage gaps</a></nav>` : ""}
   ${showList ? table() : html`<div class="dev-controls">
     <label>Player<select onchange=${e=>location.assign(link(state,{player:e.target.value}))}>
       <option value="">Select player</option>${options.map(p=>html`<option value=${p.player_id} selected=${p===focus}>${p.player_name} (${watch?p.club:p.outcome.club})</option>`)}
@@ -133,7 +132,7 @@ const options = focus && watch ? [...groupAtPoint(rows,focus),...rows.filter(p=>
   ${!showList&&!watch&&visible.length<rows.length ? html`<button class="dev-more" onclick=${more}>Show more</button>` : ""}
   <details><summary>Selection criteria</summary>
     <p>In ${season-1}, players needed at least 450 ${reserve.toLowerCase()} and fewer than 180 senior minutes. A breakout requires 450 senior minutes over at least five appearances in ${season}.</p>
-    <p>Ranking: ${association==="SAASL"?rule.replaceAll("U18 and reserve","reserve"):rule}. We chose the rule using 2024 and 2025 results.</p>
+    ${section!=="breakouts"?html`<p>Ranking: ${association==="SAASL"?rule.replaceAll("U18 and reserve","reserve"):rule}. We chose the rule using 2024 and 2025 results.</p>`:""}
     ${report.excluded?html`<p>${report.excluded} incomplete records excluded.</p>`:""}
     <p>Totals include all clubs in ${association}. Missing records count as unknown. ${results?"":html`<a href="./about">Check coverage</a>`}</p>
   </details>

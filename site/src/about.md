@@ -53,15 +53,7 @@ Team sheets record starters, substitutes, captaincy and players borrowed from ot
 
 ## Method notes
 
-<div class="notes-cols">${notes.map((n) => html`<p><b>${n.topic}.</b> ${n.note}</p>`)}</div>
+The shortlist requires at least 450 minutes and five appearances. Rates based on fewer minutes are less reliable.
 
----
-
-## Reading the numbers responsibly
-
-- **Sample size matters**: A regular season consists of at most 22 rounds. Per-90 rates built on small samples are naturally volatile; the shortlist shrinks them toward the league average, but treat anything under ~900 minutes as a scouting lead rather than a final verdict.
-- **League context is paramount**: Competition difficulty varies significantly between grades. A goal in State League 2 Reserves is not equivalent to an NPL Senior goal. Scores and percentiles are adjusted strictly within each individual league, never pooled across grades.
-- **Process vs outcome ($xG$ & $xA$)**: Finishing streaks fluctuate with variance. Expected goals ($xG$) and expected assists ($xA$) reflect the underlying quality of chances created and conceded, offering a more stable indicator of future performance.
-- **Data origins**: Administrative match records are entered by club volunteers; optical event metrics are tracked algorithmically. Expect occasional volunteer attribution errors in sub minutes or card assignments.
-- **Data informs, the eye decides**: Statistical indicators are designed to help scouts and clubs identify *who* to go watch in person and where to focus attention. They complement scouting workflows rather than replacing match evaluation.
+<div>${notes.filter(n=>!["Pathway","Emerging Senior","Undervalued Performer"].includes(n.topic)).map(n=>html`<details><summary>${n.topic}</summary><p>${n.note}</p></details>`)}</div>
 

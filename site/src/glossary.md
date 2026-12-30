@@ -5,14 +5,7 @@ toc: true
 
 # Stat glossary
 
-Every number shown anywhere on this site — in the Explorer table and chart, the shortlist, team ladders, match-by-match lists, and player profiles — is explained here in plain English, grouped the same way the app itself groups them (e.g. in the Explorer's axis dropdowns).
-
-A few conventions that apply throughout:
-
-- **"Per 90"** means the number is scaled to a full 90-minute match. A substitute who plays 30 minutes and a starter who plays the full 90 can't be compared fairly on raw totals, so per-90 numbers divide out the minutes and let you compare "if they'd played a whole match."
-- **"–"** in any table means the data isn't available for that row, not that the value is zero. Most commonly this is because advanced Sofascore tracking (xG, passing, duels, etc.) only covers Senior NPL and a handful of other leagues — see [About the data](./about) for exactly which competitions are covered.
-- **Percentages and rates** are always calculated over the relevant total for that row (e.g. pass accuracy is completed passes ÷ attempted passes for that player), not against the whole league.
-- For the full story on where this data comes from and how it's collected, see [About the data](./about). This page only explains what each number *means*.
+**Per 90** scales a player’s total to 90 minutes. A dash means the figure is unavailable. [Check coverage](./about)
 
 ## Playing time & availability
 
@@ -58,7 +51,6 @@ A few conventions that apply throughout:
 ## Advanced attacking metrics (Sofascore & xG)
 
 <div class="card">
-<p class="muted">Everything in this section comes from Sofascore's optical/event tracking, which only covers Senior NPL and a handful of other tracked leagues — see <a href="./about">About the data</a>. Rows outside those leagues show "–" rather than a misleading zero.</p>
 <ul>
 <li><b>Sofascore rating</b> — Sofascore's own algorithmic match rating (roughly 0–10), averaged across the player's matches. It blends many on-ball actions into one overall performance score.</li>
 <li><b>Expected goals (xG)</b> — a single number representing how many goals a player "should" have scored, based on the quality (location, angle, pressure) of every shot they took. A player scoring well above their xG is finishing better than the average player would from the same chances; well below suggests they're missing gilt-edged opportunities or having bad luck.</li>
@@ -133,7 +125,7 @@ A few conventions that apply throughout:
 ## On-pitch defensive impact
 
 <div class="card">
-<p class="muted">These compare what happens for the whole team while a specific player is on the field — they capture team-level effect, not just individual actions, so they work for every position, not just defenders and goalkeepers.</p>
+<p>Team results while the player was on the pitch.</p>
 <ul>
 <li><b>Team goals while on pitch</b> — goals the team scored in matches/minutes this player was on the field for.</li>
 <li><b>Goals conceded while on pitch</b> — goals the team conceded while this player was on the field.</li>
@@ -170,7 +162,6 @@ A few conventions that apply throughout:
 ## Recognition & votes
 
 <div class="card">
-<p class="muted">DRIBL records an official 3-2-1 best-on-ground vote after every match, similar to league MVP voting elsewhere.</p>
 <ul>
 <li><b>Best-on-ground votes</b> — total 3-2-1 votes earned across the season (3 votes for best afield, 2 for second-best, 1 for third).</li>
 <li><b>Best-on-ground (3 votes)</b> — how many matches the player was awarded the maximum 3 votes (i.e. named best afield).</li>
@@ -183,7 +174,6 @@ A few conventions that apply throughout:
 ## Team context
 
 <div class="card">
-<p class="muted">These describe the team the player plays for, not the player individually — useful for judging a player's numbers in context (e.g. a striker's stats mean something different on a title-winning team vs a bottom-of-the-table one).</p>
 <ul>
 <li><b>Team points per game when playing</b> — the team's average points-per-game in matches this specific player took part in.</li>
 <li><b>Team PPG: starts vs not</b> — the team's points-per-game when this player starts, minus their points-per-game when he doesn't (minimum 3 matches each way to qualify) — a rough signal of how much the team's results depend on this player starting.</li>
@@ -196,10 +186,9 @@ A few conventions that apply throughout:
 </ul>
 </div>
 
-## Career totals (all teams, all grades)
+## Season totals across teams and grades
 
 <div class="card">
-<p class="muted">Unlike the stats above, which are usually shown per player-per-team-per-season, these add up everything a player has done <i>this season across every grade and every team</i> they played for (e.g. a player borrowed between Seniors and Reserves).</p>
 <ul>
 <li><b>Senior minutes (all teams)</b> — total minutes played at Senior grade, combined across every team the player turned out for.</li>
 <li><b>Reserves minutes (all teams)</b> — total minutes played at Reserves grade, combined across every team.</li>
@@ -217,7 +206,6 @@ A few conventions that apply throughout:
 ## Match & ladder basics
 
 <div class="card">
-<p class="muted">Simple, self-explanatory fields that appear on the match-by-match list and the team ladders.</p>
 <ul>
 <li><b>Date</b> — the match's kick-off date, in Adelaide local time.</li>
 <li><b>Round</b> — the round label for that match (e.g. "R5").</li>
@@ -238,7 +226,6 @@ A few conventions that apply throughout:
 ## Scouting flags & shortlist scoring
 
 <div class="card">
-<p class="muted">These are this site's own derived tags and scores, not raw match data — they exist to help surface interesting players. Full methodology is on the <a href="./about">About the data</a> page; this is the short version.</p>
 <ul>
 <li><b>Hidden gems:</b> U18 or reserve players with no senior minutes that season.</li>
 <li><b>Emerging seniors:</b> young NPL players who meet the rating or expected goals and assists threshold.</li>

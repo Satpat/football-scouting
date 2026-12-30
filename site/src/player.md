@@ -13,6 +13,8 @@ import {icon, iconHeader, gemMark} from "./components/icons.js";
 import {loadPlayers, year} from "./components/season-data.js";
 import {playerLink} from "./components/seasons.js";
 import {gradeHistory, trend} from "./components/grade-trends.js";
+import {controls, saveFilter} from "./components/filters.js";
+const input = controls(Inputs);
 const players = await loadPlayers();
 const careers = await FileAttachment("./data/careers.csv").csv({typed: true});
 const q = new URLSearchParams(location.search);
@@ -32,7 +34,7 @@ if (pid && !rowsFor.length) display(html`<h1>No record for ${year}</h1><p class=
 ```js
 const teamRows = (rowsFor.some((r) => r.apps > 0) ? rowsFor.filter((r) => r.apps > 0) : rowsFor).slice().sort((a, b) => b.minutes - a.minutes);
 const defaultTeam = teamRows.find((r) => r.team_id === tidParam)?.team_id ?? teamRows[0]?.team_id;
-const teamSel = view(Inputs.radio(new Map(teamRows.map((r) => [`${r.club} ${shortLeagueOnly(r.league)} ${GRADE_NAME[r.grade]} (${r.apps} apps)`, r.team_id])), {value: defaultTeam, label: rowsFor.length ? "Team" : ""}));
+const teamSel = teamRows.length>1 ? view(input("team","select","Team",new Map(teamRows.map(r=>[`${r.club} ${shortLeagueOnly(r.league)} ${GRADE_NAME[r.grade]}`,r.team_id])),teamRows[0].team_id)) : defaultTeam;
 ```
 
 ```js
@@ -40,7 +42,7 @@ const p = rowsFor.find((r) => r.team_id === teamSel) ?? teamRows[0];
 ```
 
 ```js
-const accent = p?.club_accent || "#1e5631";
+const accent = "var(--accent)";
 ```
 
 <div>${p ? html`<div class="profile-head">
@@ -80,8 +82,8 @@ const gradeSeasons = await gradeHistory(sql,pid);
   <h2>Season comparison</h2>
   <div class="table-scroll"><table class="stats"><thead><tr>
     <th>Season</th><th>Apps</th><th>Minutes</th><th>Goals</th><th>Goals/90</th><th>Votes</th>
-  </tr></thead><tbody>${comparison.map(r => html`<tr class=${r.year === year ? "sel" : ""}>
-    <th>${r.year === year ? html`<strong aria-current="page">${r.year}</strong>` : html`<a href=${playerLink({player_id:pid, season:r.year})}>${r.year}</a>`}</th>
+  </tr></thead><tbody>${comparison.map(r => html`<tr class=${r.year === year ? "sel" : "player-row"} onclick=${e=>{if (!e.target.closest("a") && !window.getSelection()?.toString()) e.currentTarget.querySelector("a")?.click();}}>
+    <th>${r.year === year ? html`<span aria-current="page">${r.year}</span>` : html`<a href=${playerLink({player_id:pid, season:r.year})}>${r.year}</a>`}</th>
     ${["apps","minutes","goals","goals_per90","votes"].map(c => html`<td>${fmt(c, r[c])}</td>`)}
   </tr>`)}</tbody></table></div>
   ${[...d3.group(gradeSeasons,d=>d.association)].map(([association,history])=>html`<section class="dev-focus">
@@ -104,23 +106,16 @@ const profileCard = () => p ? html`<div class="card">
     <div class="col">
     <h2>Profile</h2>
     <div class="facts2">
-      ${fact("Age", p.age, true)}
+      ${p.age ? fact("Age", p.age, true) : ""}
       ${p.date_of_birth ? fact("Born", fmtDate(p.date_of_birth)) : ""}
       ${p.height_cm ? fact("Height", `${p.height_cm} cm`, true) : ""}
       ${p.position_sofa ? fact("Position", p.position_sofa) : ""}
       ${p.market_value_eur ? fact("Market value", fmt("market_value_eur", p.market_value_eur), true) : ""}
-      ${fact("Nationality", p.flag ? html`<span class="flag" title="${p.nationality}">${p.flag}</span> ${p.nationality}` : p.nationality)}
-      ${p.sofascore_url ? fact("Sofascore", html`<a href="${p.sofascore_url}" target="_blank" rel="noopener" style="color:#0284c7;font-weight:600;">Profile ↗</a>`) : ""}
-      ${fact("Shirt", p.jersey, true)}
-      ${fact("Role", p.role)}
-      ${fact("Grade", GRADE_NAME[p.grade])}
-      ${fact("League", shortLeagueOnly(p.league))}
-      ${fact("Grades played", p.grades_played, true)}
-      ${fact("Highest grade", GRADE_NAME[p.highest_grade])}
-      ${fact("Senior minutes", fmt("sen_minutes", p.sen_minutes), true)}
-      ${fact("Team finished", p.team_ladder_pos ? `${p.team_ladder_pos} of ${p.ladder_teams}` : "–", true)}
+      ${p.nationality ? fact("Nationality",p.nationality) : ""}
+      ${p.jersey ? fact("Shirt", p.jersey, true) : ""}
+      ${p.highest_grade!==p.grade ? fact("Highest grade", GRADE_NAME[p.highest_grade]) : ""}
+      ${p.team_ladder_pos ? fact("Team finished",`${p.team_ladder_pos} of ${p.ladder_teams}`,true) : ""}
       ${fact("Team points per game", fmt("team_ppg", p.team_ppg), true)}
-      ${fact("Teams this season", p.n_teams, true)}
     </div>
     </div>
     <div class="col">
@@ -131,6 +126,9 @@ const profileCard = () => p ? html`<div class="card">
       ${p.sofascore_rating ? tile("sofascore_rating", p.sofascore_rating) : ""}
       ${p.xg > 0 ? tile("xg", p.xg) : ""}
       ${p.xa > 0 ? tile("xa", p.xa) : ""}
+    </div>
+    <details><summary>Show more</summary>
+    <div class="tiles2">
       ${tile("goals_open_play", p.goals_open_play)}${tile("goals_penalty", p.goals_penalty)}${tile("votes", p.votes)}
       ${tile("yellow_cards", p.yellow_cards, cardGlyph("y"))}${tile("red_cards", p.red_cards, cardGlyph("r"))}
       ${p.role === "GK" ? tile("clean_sheets", p.clean_sheets) : tile("goals_go_ahead", p.goals_go_ahead)}
@@ -168,7 +166,7 @@ const profileCard = () => p ? html`<div class="card">
       ${p.role === "GK" && p.saves_p90 > 0 ? tile("saves_p90", p.saves_p90) : ""}
       ${p.role === "GK" && p.saves_inside_box > 0 ? tile("saves_inside_box", p.saves_inside_box) : ""}
     </div>` : ""}
-    ${p.minutes_est_apps > 0 ? html`<p class="muted">${p.minutes_est_apps} of ${p.apps} appearances have estimated minutes (subs not recorded).</p>` : ""}
+    </details>
     ${rowsFor.filter((r) => r.apps > 0).length > 1 ? html`<details><summary class="muted">All teams this season</summary><div class="table-scroll">${seasonTable(rowsFor.filter((r) => r.apps > 0).sort((a, b) => b.minutes - a.minutes))}</div></details>` : ""}
     </div>
   </div>
@@ -176,8 +174,8 @@ const profileCard = () => p ? html`<div class="card">
 ```
 
 ```js
-const radarMode = Mutable("Standard");
-const setRadarMode = (m) => (radarMode.value = m);
+const radarMode = Mutable(q.get("traits")==="Advanced" ? "Advanced" : "Standard");
+const setRadarMode = m => {saveFilter("traits",m,"Standard");radarMode.value=m;};
 ```
 
 ```js
@@ -229,7 +227,7 @@ const compChoices = ["All competitions", ...new Set(allMatches.map((r) => shortL
 ```
 
 ```js
-const compInput = Inputs.select(compChoices, {value: "All competitions", label: ""});
+const compInput = input("competition","select","Competition",compChoices,"All competitions");
 const compSel = Generators.input(compInput);
 ```
 
@@ -244,17 +242,13 @@ const PAGE = 10;
 ```
 
 ```js
-const page = Mutable(0);
-const setPage = (n) => (page.value = Math.max(0, Math.min(n, Math.ceil(matchRows.length / PAGE) - 1)));
+const shown = Mutable(PAGE);
+const showMore = () => shown.value += PAGE;
 ```
 
 ```js
-const pageRows = matchRows.slice(page * PAGE, page * PAGE + PAGE);
+const pageRows = matchRows.slice(0,shown);
 const shortDate = (v) => { const d = toDate(v); return d ? d3.timeFormat("%-d %b")(d) : "–"; };
-const voteBadge = (v) => v > 0 ? html`<span class="vote v${v}">${v}</span>` : html`<span class="muted">–</span>`;
-const ratingPill = (v) => v != null && v > 0
-  ? html`<span class="rating-badge ${v >= 7.5 ? 'hi' : v >= 6.8 ? 'mid' : 'low'}">${v.toFixed(1)}</span>`
-  : html`<span class="muted">–</span>`;
 const hasAnySofaMatches = matchRows.some((r) => r.sofascore_rating != null || r.xg != null);
 
 const matchList = html`<div class="mlist">
@@ -272,17 +266,13 @@ const matchList = html`<div class="mlist">
     <span class="mres">${r.result ? html`<span class="pill ${r.result}">${r.result}</span>` : ""} <span class="score"><b class="${r.own >= r.opp ? "hi" : ""}">${r.own ?? "–"}</b> - <b class="${r.opp >= r.own ? "hi" : ""}">${r.opp ?? "–"}</b></span>${r.borrowed_side ? html`<span class="brw-slot" title="Borrowed for this match">${icon("handshake", {size: 12})}</span>` : ""}</span>
     <span>${fmt("minutes", r.minutes)}</span>
     <span>${r.goals || "0"}</span>
-    <span>${voteBadge(r.votes ?? 0)}</span>
-    ${hasAnySofaMatches ? html`<span>${ratingPill(r.sofascore_rating)}</span>` : ""}
+    <span>${r.votes ?? "–"}</span>
+    ${hasAnySofaMatches ? html`<span>${r.sofascore_rating>0?r.sofascore_rating.toFixed(1):"–"}</span>` : ""}
     ${hasAnySofaMatches ? html`<span>${r.xg != null ? r.xg.toFixed(2) : "–"}</span>` : ""}
     <span>${r.yellow_cards ? html`${cardGlyph("y")} ${r.yellow_cards}` : "0"}</span>
     <span>${r.red_cards ? html`${cardGlyph("r")} ${r.red_cards}` : "0"}</span>
   </div>`)}
-  <div class="mnav">
-    <button class="mbtn" disabled=${page === 0 ? true : null} onclick=${() => setPage(page - 1)}>‹ Previous</button>
-    <span class="muted">${matchRows.length ? `${page * PAGE + 1}–${Math.min((page + 1) * PAGE, matchRows.length)} of ${matchRows.length}` : "No matches"}</span>
-    <button class="mbtn" disabled=${(page + 1) * PAGE >= matchRows.length ? true : null} onclick=${() => setPage(page + 1)}>Next ›</button>
-  </div>
+  ${shown<matchRows.length ? html`<button class="dev-more" onclick=${showMore}>Show more</button>` : ""}
 </div>`;
 ```
 
@@ -293,11 +283,13 @@ const leaguesOf = (c) => String(c.leagues ?? "").split("; ").filter(Boolean);
 const careerTable = html`<table class="stats career-table"><thead><tr><th>Season</th><th>Club</th>${careerStatCols.map((c) => html`<th>${isNumericCol(c) ? iconHeader(c, label(c)) : label(c)}</th>`)}</tr></thead>
   <tbody>${careerRows.flatMap((c) => [
     html`<tr class="season-row"><td>${c.season}</td><td>${clubCell(String(c.clubs).split("; ")[0], 18)}</td>${careerStatCols.map((col) => html`<td>${fmt(col, c[col])}</td>`)}</tr>`,
-    ...leaguesOf(c).map((l) => html`<tr class="league-row"><td></td><td class="league-name">${GRADE_NAME[leagueGrade(l)] ?? "–"} · ${shortLeagueOnly(l)}</td><td colspan="${careerStatCols.length}"></td></tr>`),
+    ...leaguesOf(c).map((l) => html`<tr class="league-row"><td></td><td class="league-name">${shortLeagueOnly(l)} ${GRADE_NAME[leagueGrade(l)] ?? ""}</td><td colspan="${careerStatCols.length}"></td></tr>`),
   ])}</tbody></table>`;
-const chartMode = Mutable("goals");
-const setChartMode = (m) => (chartMode.value = m);
+const chartMode = Mutable(q.get("chart")==="sofa"?"sofa":"goals");
+const setChartMode = m => {saveFilter("chart",m,"goals");chartMode.value=m;};
+```
 
+```js
 const seasonChartCard = () => {
   if (!p) return null;
   const sofaMatches = seasonRows.filter((r) => r.sofascore_rating != null && r.sofascore_rating > 0);
@@ -305,8 +297,8 @@ const seasonChartCard = () => {
   const activeMode = showSofaOption ? chartMode : "goals";
 
   return html`<div class="card">
-    <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-      <h2 style="margin:0;">${activeMode === "sofa" ? "Sofascore rating trend" : "Season so far"}</h2>
+    <div class="dev-controls">
+      <h2>Match trends</h2>
       ${showSofaOption ? html`<div style="display:flex; gap:4px;">
         <button class="mbtn ${activeMode === 'goals' ? 'active' : ''}" onclick=${() => setChartMode("goals")}>Cumulative goals</button>
         <button class="mbtn ${activeMode === 'sofa' ? 'active' : ''}" onclick=${() => setChartMode("sofa")}>Sofascore ratings</button>
@@ -327,23 +319,24 @@ const seasonChartCard = () => {
         const avg = d3.mean(rated, (d) => d.rating) || 7.0;
         return Plot.plot({
           width, height: 280, marginLeft: 50, marginBottom: 40,
-          y: {domain: [5.0, 9.5], label: "Match rating →", grid: true, labelAnchor: "center", labelOffset: 38},
-          x: {label: "Rated match →", labelAnchor: "center", labelOffset: 28},
+          y: {domain: [Math.min(5,...rated.map(d=>d.rating)),10], label: "Match rating", grid: true, labelAnchor: "center", labelOffset: 38},
+          x: {type:"point",label: "Rated match", labelAnchor: "center", labelOffset: 28},
           marks: [
             Plot.ruleY([7.0], {stroke: "#22c55e", strokeDasharray: "3,3"}),
             Plot.ruleY([avg], {stroke: "#3b82f6", strokeDasharray: "2,2"}),
-            Plot.barY(rated, {
+            Plot.lineY(rated,{x:"i",y:"rating",stroke:"currentColor"}),
+            Plot.dot(rated, {
               x: "i",
               y: "rating",
-              fill: (d) => d.rating >= 7.5 ? "#16a34a" : d.rating >= 7.0 ? "#22c55e" : d.rating >= 6.5 ? "#eab308" : "#ef4444",
+              symbol:"square",fill:accent,r:4,
               channels: {Date: "date", Opponent: "opp", Rating: (d) => d.rating.toFixed(2), Minutes: "minutes", Goals: "goals", xG: "xg", xA: "xa"},
               tip: {format: {x: false}}
             }),
-            Plot.text(rated, {x: "i", y: "rating", text: (d) => d.rating.toFixed(1), dy: -8, fontSize: 10, fill: "currentColor"})
+            width>rated.length*32 ? Plot.text(rated, {x: "i", y: "rating", text: (d) => d.rating.toFixed(1), dy: -12, fontSize: 12, fill: "currentColor"}) : null
           ]
         });
       })}</div>
-      <p class="muted">Green = 7.0+ · Yellow = 6.5–6.9 · Red = &lt;6.5. Dashed green line = 7.0 benchmark; dashed blue = season average.</p>
+      <small>Green line: 7.0. Blue line: season average.</small>
     ` : html`
       ${seasonRows.length ? html`<div style="min-height: 280px">${resize((width) => {
         let g = 0, m = 0;
@@ -353,17 +346,14 @@ const seasonChartCard = () => {
                   Plot.dot(cum, {x: "i", y: "goals", symbol:"square", fill: (d) => d.result === "W" ? "#2ca02c" : d.result === "D" ? "#999" : "#d62728", r: 4,
                     channels: {Date: (d) => fmtDate(d.date), Opponent: "opp", Result: "result", Competition: "comp", Minutes: "minutes"}, tip: {format: {x: false, y: true}}})]});
       })}</div>` : html`<p class="muted">No matches recorded.</p>`}
-      <p class="muted">Dot colour shows the match result.</p>
     `}
   </div>`;
 };
 const matchesCard = () => p ? html`<div class="card">
   <div class="mtitle"><h2>Match stats</h2>${compInput}</div>
   ${matchList}
-  <p class="muted">Includes cups and trials. Minutes are DRIBL's own; votes are 3-2-1 best-on-ground.</p>
 </div>` : null;
 const careerCard = () => p ? html`<div class="card">
-  <h2>Career <span class="muted">— seasons recorded in DRIBL</span></h2>
   ${careerRows.length ? html`<div class="table-scroll">${careerTable}</div>` : html`<p>DRIBL did not return a career summary for this player.</p>`}
 </div>` : null;
 ```
@@ -371,7 +361,7 @@ const careerCard = () => p ? html`<div class="card">
 ```js
 const tab = ["Matches","Career"].includes(q.get("tab")) ? q.get("tab") : "Overview";
 const tabLink = t => {
-  const params = new URLSearchParams(q);
+  const params = new URLSearchParams(location.search);
   if (teamSel) params.set("team",teamSel);
   params.set("tab",t);
   return `?${params}`;
@@ -379,7 +369,7 @@ const tabLink = t => {
 ```
 
 <div>${p ? html`
-  <nav class="dev-nav" aria-label="Profile">${["Overview","Matches","Career"].map(t=>html`<a aria-current=${tab===t?"page":"false"} href=${tabLink(t)}>${t}</a>`)}</nav>
+  <nav class="dev-nav" aria-label="Profile">${["Overview","Matches","Career"].map(t=>html`<a aria-current=${tab===t?"page":"false"} href=${tabLink(t)} onclick=${e=>e.currentTarget.href=tabLink(t)}>${t}</a>`)}</nav>
   ${tab === "Overview" ? html`${profileCard()}${traitsCard()}` : ""}
   ${tab === "Matches" ? allMatches.length ? html`${seasonChartCard()}${matchesCard()}` : html`<p>DRIBL did not return a match history for ${year}. The overview uses team lineups.</p>` : ""}
   ${tab === "Career" ? careerCard() : ""}

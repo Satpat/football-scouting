@@ -23,7 +23,7 @@ import {buildSchemaPrompt} from "./components/schema-prompt.js";
 import {ask} from "./components/chat-agent.js";
 import {renderMarkdown} from "./components/markdown.js";
 import {playerLink} from "./components/seasons.js";
-const {seasons} = await FileAttachment("./data/meta.json").json();
+import {controls} from "./components/filters.js";
 ```
 
 ```js
@@ -46,17 +46,13 @@ const ENDPOINT = ["localhost", "127.0.0.1"].includes(location.hostname)
   <div>
 
 ```js
-const modelSel = Inputs.select(
-  new Map([["Fast (default)", "gpt-5.6-luna"], ["Balanced", "gpt-5.6-terra"], ["Thorough", "gpt-5.6-sol"]]),
-  {label: "Model", value: "gpt-5.6-luna"}
-);
+const modelSel = controls(Inputs)("model","select","Answer style",
+  new Map([["Fast", "gpt-5.6-luna"], ["Balanced", "gpt-5.6-terra"], ["Thorough", "gpt-5.6-sol"]]),"gpt-5.6-luna");
 display(modelSel);
 ```
-  <p class="muted">Every answer is produced by a real SQL query, shown under it. Fast is right for almost everything; escalate if an answer looks wrong.</p>
   </div>
   <div>
-  <p class="muted"><b>2023–2026</b> · ${seasons.reduce((sum,s) => sum+s.matches,0).toLocaleString()} matches. Questions default to 2026. <a href="./about">Coverage and gaps</a></p>
-  <p class="muted">Try: “Who scored the most SL1 Senior goals each season from 2023 to 2026?”</p>
+  <a href="./about">Coverage for 2023–2026</a>
   </div>
 </div>
 
@@ -76,8 +72,8 @@ const EXAMPLES = [
   "Which teams concede the fewest goals per match?",
 ];
 
-const box = html`<textarea class="chat-input" rows="1" placeholder="Ask about players, teams or form…"></textarea>`;
-const sendBtn = html`<button class="mbtn" type="button">Ask</button>`;
+const box = html`<textarea class="chat-input" aria-label="Question" rows="1" placeholder="Ask about players or teams. Defaults to 2026."></textarea>`;
+const sendBtn = html`<button class="mbtn active" type="button">Ask question</button>`;
 const cancelBtn = html`<button class="mbtn" type="button" hidden>Cancel</button>`;
 
 const autoresize = () => {
@@ -110,7 +106,7 @@ async function send(text) {
       {role: "assistant", content: t.answer},
     ]).slice(-6);
 
-    const {answer, steps, usage} = await ask({
+    const {answer, steps} = await ask({
       question, history, system, model: modelSel.value, query, endpoint: ENDPOINT, signal: controller.signal,
       onStep: (s) => {
         turn.pending = s.phase === "running" ? `Running query ${s.attempt}…`
@@ -120,7 +116,7 @@ async function send(text) {
         bump();
       },
     });
-    Object.assign(turn, {answer, steps, usage, pending: null});
+    Object.assign(turn, {answer, steps, pending: null});
   } catch (e) {
     Object.assign(turn, {error: e.name === "AbortError" ? "Cancelled." : String(e.message ?? e), pending: null});
   } finally {
@@ -176,7 +172,7 @@ function resultTable(step) {
   return dataTable(step.rows, {
     ...stepTableOptions(step),
     width: {player_name: 170, club: 150, league: 150},
-    pageSize: 12,
+    showMore: 12,
     columnVisibility: step.columns.length > 6,
     exportFilename: "chat-query-result",
   });
@@ -245,10 +241,6 @@ function turnEl(turn) {
     wrap.append(exportBar("answer", () => turnBlocks(turn), "chat-answer.pdf"));
   }
   if (turn.pending) wrap.append(html`<p class="chat-pending">${turn.pending}</p>`);
-  const u = turn.usage;
-  if (u && (u.input_tokens || u.output_tokens)) {
-    wrap.append(html`<p class="chat-usage">${u.input_tokens.toLocaleString()} in · ${u.output_tokens.toLocaleString()} out tokens</p>`);
-  }
   return wrap;
 }
 ```
@@ -269,7 +261,7 @@ function turnEl(turn) {
       c.onclick = () => send(q);
       chips.append(c);
     }
-    out.append(html`<p class="muted">Ask a question in plain English. Every answer shows the SQL it came from, so you can check it.</p>`, chips);
+    out.append(chips);
   } else {
     const finished = log.filter((t) => t.answer && !t.pending);
     if (finished.length) {

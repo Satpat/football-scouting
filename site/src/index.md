@@ -1,14 +1,14 @@
 ---
 title: Explorer
 toc: false
-sql:
-  appearances: ./data/appearances.parquet
 ---
 
 # Player explorer
 
 ```js
-import {labels, label, short, describe, fmt, iconHeaders, formats, metricOptions, groupMetricSelect, crest, clubCell, shortLeague, shortLeagueOnly, GRADES, GRADE_NAME, GRADE_COLORS, withTooltip} from "./components/labels.js";
+import {labels, label, short, describe, fmt, metricOptions, groupMetricSelect, crest, shortLeague, GRADES, GRADE_NAME, GRADE_COLORS, withTooltip} from "./components/labels.js";
+import {controls,saveFilter} from "./components/filters.js";
+const input = controls(Inputs);
 import {gemMark} from "./components/icons.js";
 import {loadPlayers, year, leagues, seasonNav} from "./components/season-data.js";
 import {playerLink} from "./components/seasons.js";
@@ -23,13 +23,13 @@ ${seasonNav()}
   <div>
 
 ```js
-const role = view(Inputs.radio(["All", "Outfield", "GK"], {value: "All", label: "Role"}));
-const gemsOnly = view(withTooltip(Inputs.toggle({label: "Hidden gems", value: false}), "Active in Reserves/U18 with 0 senior minutes across the season."));
-const emergingOnly = view(withTooltip(Inputs.toggle({label: "Emerging seniors", value: false, disabled: year !== 2026}), "U21 players in Senior NPL with Sofascore rating ≥ 7.0 or (xG/90 + xA/90) ≥ 0.40."));
-const undervaluedOnly = view(withTooltip(Inputs.toggle({label: "Undervalued players", value: false, disabled: year !== 2026}), "Players on bottom-half NPL teams (min 450 minutes) with duel win rate ≥ 60% or passing accuracy ≥ 80%."));
+const role = view(input("role","radio","Role",["All","Outfield","GK"],"All"));
+const gemsOnly = view(withTooltip(input("gems","toggle","Hidden gems",[],false),"Reserve or U18 players with no senior minutes."));
+const emergingOnly = year===2026 && view(withTooltip(input("emerging","toggle","Emerging seniors",[],false),"Young senior NPL players with a rating of 7 or at least 0.4 expected goals and assists per 90 minutes."));
+const undervaluedOnly = year===2026 && view(withTooltip(input("undervalued","toggle","Undervalued players",[],false),"Bottom-half NPL teams, at least 450 minutes and 60% duels won or 80% pass completion."));
 ```
   </div>
-  <div class="preset-stack">
+  <div>
 
 ```js
 const PRESETS = {
@@ -40,14 +40,15 @@ const PRESETS = {
   duels: {label: "Duels (Duels/90 vs Win %)", x: "duels_p90", y: "duel_win_pct"},
   retention: {label: "Retention (Passes/90 vs Pass %)", x: "passes_p90", y: "pass_acc_pct"},
 };
-const preset = view(Inputs.radio(new Map(Object.entries(PRESETS).filter(([k,v]) => k === "custom" || playerCols.includes(v.x) && playerCols.includes(v.y)).map(([k, v]) => [v.label, k])), {value: "custom", label: "Preset", disabled: year !== 2026}));
+const presets = new Map(Object.entries(PRESETS).filter(([k,v])=>k==="custom" || playerCols.includes(v.x) && playerCols.includes(v.y)).map(([k,v])=>[v.label,k]));
+const preset = presets.size>1 ? view(input("preset","select","Compare",presets,"custom")) : "custom";
 ```
   </div>
   <div>
 
 ```js
-const xMetric = view(groupMetricSelect(Inputs.select(metricOptions(playerCols), {value: "minutes", label: "X axis", disabled: preset !== "custom"})));
-const yMetric = view(groupMetricSelect(Inputs.select(metricOptions(playerCols), {value: "goals", label: "Y axis", disabled: preset !== "custom"})));
+const xMetric = preset==="custom" && !defenseView && view(groupMetricSelect(input("x","select","Horizontal axis",metricOptions(playerCols),"minutes")));
+const yMetric = preset==="custom" && !defenseView && view(groupMetricSelect(input("y","select","Vertical axis",metricOptions(playerCols),"goals")));
 ```
   </div>
 </div>
@@ -58,38 +59,38 @@ const yMetric = view(groupMetricSelect(Inputs.select(metricOptions(playerCols), 
   <div>
 
 ```js
-const division = view(Inputs.checkbox(["SL1", "SL2", "NPL", "SAASL"], {value: ["SL1", "SL2", "NPL", "SAASL"], label: "Division"}));
-const gradeSel = view(Inputs.checkbox(GRADES, {value: [...GRADES.values()], label: "Grade"}));
+const divisions = ["SL1","SL2","NPL","SAASL"];
+const division = view(input("division","checkbox","Division",divisions,divisions));
+const gradeSel = view(input("grade","checkbox","Grade",GRADES,[...GRADES.values()]));
 ```
   </div>
   <div>
 
 ```js
 const leagueChoices = new Map(leagues.filter((l) => division.includes(l.division) && gradeSel.includes(l.grade)).map((l) => [l.short, l.league]));
-const leagueSel = view(Inputs.select(leagueChoices, {multiple: true, size: Math.min(leagueChoices.size, 12) || 1, value: [...leagueChoices.values()], label: "Leagues (⌘/ctrl-click to pick several)"}));
+const leagueSel = view(input("league","select","Leagues",leagueChoices,[...leagueChoices.values()],{multiple:true,size:Math.min(leagueChoices.size,8)||1}));
 ```
   </div>
   <div>
 
 ```js
-const minMinutes = view(Inputs.range([0, 2000], {value: 450, step: 10, label: "Minimum minutes"}));
-const minApps = view(Inputs.range([0, 25], {value: 3, step: 1, label: "Minimum appearances"}));
+const minMinutes = view(input("minutes","range","Minimum minutes",[0,2000,10],450,{step:10}));
+const minApps = view(input("apps","range","Minimum appearances",[0,25,1],3,{step:1}));
 ```
   </div>
   <div>
 
 ```js
-const defenseView = view(Inputs.toggle({label: "Defensive impact view", value: role === "GK"}));
-const defenseMetric = view(Inputs.radio(new Map([["Clean sheets", "clean_sheets"], ["Goals conceded on pitch", "ga_on_pitch"]]), {value: "clean_sheets", label: ""}));
+const defenseView = preset==="custom" && view(input("defence","toggle","Defensive impact",[],role==="GK"));
+const defenseMetric = defenseView && view(input("measure","radio","Measure",new Map([["Clean sheets","clean_sheets"],["Goals conceded on pitch","ga_on_pitch"]]),"clean_sheets"));
 ```
-  <span class="muted">Defensive view plots minutes played vs clean sheets or goals conceded on pitch — on for GK by default, or switch it on for any role.</span>
   </div>
   <div>
 
 ```js
 const clubs = ["(none)", ...new Set(players.map((d) => d.club).sort())];
-const club = view(Inputs.select(clubs, {value: "(none)", label: "Highlight club"}));
-const labelTop = view(Inputs.range([0, 30], {value: 8, step: 1, label: "Label top N on Y"}));
+const club = view(input("club","select","Highlight club",clubs,"(none)"));
+const labelTop = view(input("labels","range","Player labels",[0,30,1],3,{step:1}));
 ```
   </div>
 </div>
@@ -119,7 +120,11 @@ const topN = [...withXY].sort((a, b) => rankY(a[ys], b[ys]) || d3.descending(a[x
 
 ```js
 const selected = Mutable(null);
-const setSelected = (d) => (selected.value = d);
+const setSelected = d => {
+  selected.value = d;
+  saveFilter("player",d.player_id);
+  saveFilter("team",d.team_id);
+};
 ```
 
 ```js
@@ -132,7 +137,7 @@ const tipFormat = {x: (v) => fmt(xs, v), y: (v) => fmt(ys, v), fill: (g) => GRAD
   Rating: (v) => fmt("sofascore_rating", v), xG: (v) => fmt("xg", v), xA: (v) => fmt("xa", v)};
 function chart(width) {
   const p = Plot.plot({
-    width, height: 560, grid: true, inset: 12, marginLeft: 60, marginBottom: 50,
+    width, height: width<600?350:430, grid: true, inset: 12, marginLeft: 60, marginBottom: 50,
     style: {fontSize: "12px"},
     x: {label: `${label(xs)} →`, nice: true, labelAnchor: "center", labelOffset: 32},
     y: {label: `${label(ys)} ${yReversed ? "←" : "→"}`, nice: true, reverse: yReversed, labelAnchor: "center", labelOffset: 42},
@@ -147,25 +152,30 @@ function chart(width) {
         tip: {format: tipFormat},
       }),
       club === "(none)" ? null : Plot.dot(withXY.filter((d) => d.club === club), {x: xs, y: ys, symbol:"square", r: 8, stroke: "red", strokeWidth: 2, fill: "none"}),
-      Plot.text(topN, {x: xs, y: ys, text: "player_name", dy: -9, fontSize: 10, fill: "currentColor", stroke: "var(--theme-background)", strokeWidth: 3}),
+      Plot.text(topN.slice(0,width<520?1:labelTop), {x: xs, y: ys, text: "player_name", dy: -10, fontSize: 12, fill: "currentColor", stroke: "var(--theme-background)", strokeWidth: 3}),
       selected ? Plot.dot([selected], {x: xs, y: ys, symbol:"square", r: 10, stroke: "currentColor", strokeWidth: 2, fill: "none"}) : null,
     ],
   });
   p.addEventListener("click", () => { if (p.value) setSelected(p.value); });
+  requestAnimationFrame(()=>{
+    const placed = [];
+    for (const text of p.querySelectorAll('g[aria-label="text"] text')) {
+      const box = text.getBoundingClientRect();
+      if (placed.some(b=>b.left<box.right && b.right>box.left && b.top<box.bottom && b.bottom>box.top)) text.remove();
+      else placed.push(box);
+    }
+  });
   return p;
 }
 ```
 
 <div class="grid explorer-main" style="grid-auto-rows: auto;">
   <div class="card">
-    <h2>${label(ys)} vs ${label(xs)} <span class="muted">— ${withXY.length.toLocaleString()} players shown${gemsOnly ? " (hidden gems only)" : ""}</span></h2>
-    <p class="muted">${describe(ys)}. ${describe(xs)}.</p>
-    <p class="muted">Dashed lines are medians of the players shown. Gold outline = hidden gem (no senior minutes).${yReversed ? " Axis flipped so the top shows the best performers." : ""}</p>
-    <p class="muted">Each point is one player-season (a player who played for two teams appears twice). Tap or click a point to see details.</p>
-    <div style="min-height: 560px">${resize(chart)}</div>
+    <div class="chart-area">${withXY.length ? resize(chart) : html`<a href="?season=${year}">Reset filters</a>`}</div>
+    ${withXY.length ? withTooltip(html`<div><label>Chart key</label></div>`,`${describe(ys)}. ${describe(xs)}. Each square represents a player for one team. Dashed lines show medians. Gold outlines mark hidden gems.`) : ""}
   </div>
-  <div class="card">
-    ${selected ? detail(selected) : html`<h2>Pick a player</h2><p class="muted">Tap a point on the chart or a row in the table below.</p>`}
+  <div>
+    ${selected ? detail(selected) : ""}
   </div>
 </div>
 
@@ -197,13 +207,13 @@ function detail(d) {
       <span>${d.division} ${GRADE_NAME[d.grade]}</span>
       ${d.hidden_gem ? gemMark() : ""}
       ${d.emerging_senior ? html`
-        <span class="badge emerging"
+        <span
           title="${describe('emerging_senior')}">
           Emerging senior
         </span>
       ` : ""}
       ${d.undervalued_performer ? html`
-        <span class="badge undervalued"
+        <span
           title="${describe('undervalued_performer')}">
           Undervalued
         </span>
@@ -217,39 +227,27 @@ function detail(d) {
     </div>
 
     <div class="player-links">
-      <a href=${playerLink(d)}>
-        <b>Open full profile →</b>
-      </a>
-      ·
       <a href="${d.dribl_url}" target="_blank" rel="noopener">
-        DRIBL ↗
+        DRIBL
       </a>
       ${d.sofascore_url ? html`
-        ·
         <a href="${d.sofascore_url}"
            target="_blank"
-           rel="noopener"
-           class="sofascore-link">
-          Sofascore ↗
+           rel="noopener">
+          Sofascore
         </a>
       ` : ""}
     </div>
 
-    <!--primary stats-->
     <div class="stat-section">
-      <div class="stat-grid primary">
-        ${k("age")}
+        ${d.age ? k("age") : ""}
         ${k("apps")}
         ${k("starts")}
         ${k("minutes")}
         ${gk ? k("clean_sheets") : k("goals")}
         ${gk ? k("ga_on_pitch_per90") : k("npg_per90")}
-      </div>
     </div>
-
-    <!--secondary stats-->
-    <div class="stat-section secondary-section">
-      <div class="stat-grid secondary">
+    <details><summary>Show more</summary>
         ${k("votes")}
         ${k("team_goal_share_pct")}
         ${k("gd_on_pitch_vs_team")}
@@ -257,15 +255,8 @@ function detail(d) {
         ${k("captain_apps")}
         ${k("borrowed_apps")}
         ${k("sen_minutes")}
-      </div>
-    </div>
-
-    <!--advanced stats-->
     ${hasSofa ? html`
-      <div class="advanced-section">
-        <div class="section-label">Advanced</div>
-
-        <div class="stat-grid advanced">
+        <h3>Sofascore statistics</h3>
           ${d.sofascore_rating ? k("sofascore_rating") : ""}
           ${d.market_value_eur ? k("market_value_eur") : ""}
           ${d.xg > 0 ? k("xg_p90") : ""}
@@ -273,30 +264,10 @@ function detail(d) {
           ${d.key_passes_p90 > 0 ? k("key_passes_p90") : ""}
           ${d.pass_acc_pct > 0 ? k("pass_acc_pct") : ""}
           ${d.duel_win_pct > 0 ? k("duel_win_pct") : ""}
-        </div>
-      </div>
     ` : ""}
 
-    <!--context-->
-    <div class="player-context">
-      <div class="context-row">
-        <span>Grades played</span>
-        <strong>${d.grades_played}</strong>
-      </div>
-
-      <div class="muted" style="margin-top:0.75rem">
-        <div>${d.goals_go_ahead} go-ahead</div>
-        <div>${d.goals_winner} winners</div>
-        <div>${d.goals_equaliser} equalisers</div>
-        <div>${d.goals_late} late goals</div>
-        <div>${d.goals_penalty} pens</div>
-      </div>
-
-      <div class="ppg-stat">
-        Team PPG when starting vs not:
-        <strong>${fmt("ppg_start_diff", d.ppg_start_diff)}</strong>
-      </div>
-    </div>
+    ${["grades_played","goals_go_ahead","goals_winner","goals_equaliser","goals_late","goals_penalty","ppg_start_diff"].filter(c=>d[c]!=null).map(k)}
+    </details>
   `;
 }
 ```

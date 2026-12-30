@@ -17,7 +17,7 @@ export function seasonNav() {
   return html`<div class="season-picker">
     <nav aria-label="Season"><strong>Season</strong>${years.map(y =>
       html`<a href=${`?season=${y}`} aria-current=${y === year ? "page" : "false"}>${y}</a>`)}</nav>
-    <span class="muted">${year === 2026 ? "Includes Sofascore where available" : "DRIBL only"}${gaps.length ? ` · ${gaps.join(" · ")}` : ""} · <a href="./about">Coverage</a></span>
+    <a href="./about" title=${gaps.join(", ")}>${gaps.length ? "Coverage gaps" : "Coverage"}</a>
   </div>`;
 }
 

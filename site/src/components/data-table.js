@@ -7,7 +7,7 @@
 // change. Call sites keep passing the same shapes Inputs.table already took — an array
 // of column keys plus header/format maps from labels.js — instead of hand-written
 // TanStack ColumnDef[] objects.
-import {createTable, getCoreRowModel, getSortedRowModel, getPaginationRowModel} from "npm:@tanstack/table-core@8";
+import {createTable, getCoreRowModel, getSortedRowModel} from "npm:@tanstack/table-core@8";
 import {isNumericCol} from "./labels.js";
 import {downloadExcel, copyTable} from "./export.js";
 
@@ -20,7 +20,6 @@ export function dataTable(rows, {
   width = {},
   links = {},
   numeric,
-  pageSize = null,
   showMore = null,
   sort = null,
   sortDesc = true,
@@ -54,7 +53,6 @@ export function dataTable(rows, {
     // Only exercised once 2+ columns are pinned — getStart() sums preceding pinned columns'
     // getSize(), which reads state.columnSizing internally and throws if it's undefined.
     columnSizing: {},
-    ...(pageSize ? {pagination: {pageIndex: 0, pageSize}} : {}),
   };
 
   const table = createTable({
@@ -68,7 +66,6 @@ export function dataTable(rows, {
     },
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
-    ...(pageSize ? {getPaginationRowModel: getPaginationRowModel()} : {}),
     enableMultiSort,
     enableSortingRemoval: false,
     renderFallbackValue: null,
@@ -102,7 +99,6 @@ export function dataTable(rows, {
   let toolbar = null;
   let colMenu = null;
   let exportMenu = null;
-  let pager = null;
 
   // Full label for the column-visibility menu: header[col] is either plain text or (for
   // icon headers) a DOM node that already carries the full name in its aria-label.
@@ -177,8 +173,12 @@ export function dataTable(rows, {
         setCellContent(th, column.columnDef.header());
         if (column.getCanSort()) {
           th.classList.add("dt-sortable");
+          th.tabIndex = 0;
           const sorted = column.getIsSorted(); // false | "asc" | "desc"
-          if (sorted) th.dataset.sort = sorted;
+          if (sorted) {
+            th.dataset.sort = sorted;
+            th.setAttribute("aria-sort",sorted==="asc"?"ascending":"descending");
+          }
           const caret = document.createElement("span");
           caret.className = "dt-caret";
           if (state.sorting.length > 1) {
@@ -187,6 +187,13 @@ export function dataTable(rows, {
           }
           th.append(caret);
           th.addEventListener("click", column.getToggleSortingHandler());
+          th.onkeydown = event => {
+            if (event.key !== "Enter" && event.key !== " ") return;
+            event.preventDefault();
+            const index = th.cellIndex;
+            th.click();
+            thead.rows[0].cells[index]?.focus();
+          };
         }
         applyColumnStyles(th, column);
         tr.append(th);
@@ -207,14 +214,13 @@ export function dataTable(rows, {
       if (player) {
         tr.classList.add("player-row");
         tr.onclick = event => {
-          if (!event.target.closest("a,button,input,select,summary") && !window.getSelection()?.toString()) player.click();
+          if (!event.target.closest("a,button,input,select,summary,.gem-tip") && !window.getSelection()?.toString()) player.click();
         };
       }
       tbody.append(tr);
     }
 
     if (pin.length) applyPinnedOffsets();
-    if (pageSize) renderPager();
     if (showColumnMenu) renderColMenu();
     if (exportable) renderExportMenu();
   }
@@ -248,31 +254,9 @@ export function dataTable(rows, {
     return {wrap, btn, pop};
   }
 
-  function renderPager() {
-    if (!pager) {
-      pager = document.createElement("div");
-      pager.className = "dt-pager";
-      root.append(pager);
-    }
-    pager.replaceChildren();
-    const prevBtn = document.createElement("button");
-    prevBtn.type = "button"; prevBtn.className = "mbtn"; prevBtn.textContent = "Prev";
-    prevBtn.disabled = !table.getCanPreviousPage();
-    prevBtn.addEventListener("click", () => table.previousPage());
-    const nextBtn = document.createElement("button");
-    nextBtn.type = "button"; nextBtn.className = "mbtn"; nextBtn.textContent = "Next";
-    nextBtn.disabled = !table.getCanNextPage();
-    nextBtn.addEventListener("click", () => table.nextPage());
-    const info = document.createElement("span");
-    info.className = "dt-pager-info";
-    const {pageIndex} = table.getState().pagination;
-    info.textContent = `Page ${pageIndex + 1} of ${Math.max(1, table.getPageCount())}`;
-    pager.append(prevBtn, info, nextBtn);
-  }
-
   function renderColMenu() {
     if (!colMenu) {
-      colMenu = makeMenu("dt-colmenu", "dt-colmenu-btn", "Columns ▾");
+      colMenu = makeMenu("dt-colmenu", "dt-colmenu-btn", "Choose columns");
       ensureToolbar().append(colMenu.wrap);
     }
     colMenu.pop.replaceChildren();
@@ -287,23 +271,16 @@ export function dataTable(rows, {
     }
   }
 
-  // "All rows" is table.getSortedRowModel() — the full filtered/sorted set the pagination
-  // model itself slices from — vs table.getRowModel(), which is that same set narrowed to
-  // whatever page is currently showing. Only offer the this-page/all-rows choice when the
-  // table is actually paginated; otherwise they're the same rows and the choice is noise.
   function visibleColumns() {
     return table.getVisibleLeafColumns().map((c) => c.id);
   }
   function allRows() {
     return table.getSortedRowModel().rows.map((r) => r.original);
   }
-  function pageRows() {
-    return table.getRowModel().rows.map((r) => r.original);
-  }
 
   function renderExportMenu() {
     if (!exportMenu) {
-      exportMenu = makeMenu("dt-exportmenu", "dt-exportmenu-btn", "Export ▾");
+      exportMenu = makeMenu("dt-exportmenu", "dt-exportmenu-btn", "Export");
       ensureToolbar().append(exportMenu.wrap);
     }
     const pop = exportMenu.pop;
@@ -318,31 +295,31 @@ export function dataTable(rows, {
         const original = btn.textContent;
         try {
           await onClick();
-          btn.textContent = "Done ✓";
+          btn.textContent = "Done";
         } catch (err) {
           console.error("Table export failed:", err);
-          btn.textContent = "Couldn't copy — try again";
+          btn.textContent = "Export failed. Try again";
         }
         setTimeout(() => { btn.textContent = original; }, 1600);
       });
       pop.append(btn);
     }
 
-    const paginated = Boolean(pageSize);
-    item(paginated ? `Download Excel — all rows` : "Download Excel", async () => {
+    const capped = limit < rows.length;
+    item(capped ? "Download all rows in Excel" : "Download Excel", async () => {
       downloadExcel(allRows(), cols, {...exportOpts, filename: `${exportFilename}.xlsx`});
     });
-    if (paginated) {
-      item("Download Excel — this page", async () => {
-        downloadExcel(pageRows(), cols, {...exportOpts, filename: `${exportFilename}-page.xlsx`});
+    if (capped) {
+      item("Download visible rows in Excel", async () => {
+        downloadExcel(allRows().slice(0,limit), cols, {...exportOpts, filename: `${exportFilename}-visible.xlsx`});
       });
     }
-    item(paginated ? "Copy table — all rows" : "Copy table", async () => {
+    item(capped ? "Copy all rows" : "Copy table", async () => {
       await copyTable(allRows(), cols, exportOpts);
     });
-    if (paginated) {
-      item("Copy table — this page", async () => {
-        await copyTable(pageRows(), cols, exportOpts);
+    if (capped) {
+      item("Copy visible rows", async () => {
+        await copyTable(allRows().slice(0,limit), cols, exportOpts);
       });
     }
   }

@@ -6,27 +6,26 @@ toc: false
 # Player shortlist
 
 ```js
-import {fmt, iconHeaders, formats, shortLeagueOnly, GRADES, withTooltip} from "./components/labels.js";
+import {fmt, shortHeaders, formats, shortLeagueOnly, GRADES, withTooltip} from "./components/labels.js";
+import {controls} from "./components/filters.js";
+const input = controls(Inputs);
 import {dataTable} from "./components/data-table.js";
 import {loadShortlist, year, leagues, seasonNav} from "./components/season-data.js";
 import {playerLink} from "./components/seasons.js";
 const shortlist = await loadShortlist();
-const notes = await FileAttachment("./data/notes.json").json();
 ```
 
 ${seasonNav()}
 
-<p class="muted">Players with at least 450 minutes and 5 appearances, ranked within role. Sofascore rankings and flags are available for 2026.</p>
-<a href="./about">How players are ranked</a>
 
 <div class="section">
   <div>
 
 ```js
-const role = view(Inputs.radio(["Outfield", "GK"], {value: "Outfield", label: "Role"}));
-const gemsOnly = view(withTooltip(Inputs.toggle({label: "Hidden gems", value: true}), "Active in Reserves/U18 with 0 senior minutes across the season."));
-const emergingOnly = view(withTooltip(Inputs.toggle({label: "Emerging seniors", value: false, disabled: year !== 2026}), "U21 players in Senior NPL with Sofascore rating ≥ 7.0 or (xG/90 + xA/90) ≥ 0.40."));
-const undervaluedOnly = view(withTooltip(Inputs.toggle({label: "Undervalued players", value: false, disabled: year !== 2026}), "Players on bottom-half NPL teams (min 450 minutes) with duel win rate ≥ 60% or passing accuracy ≥ 80%."));
+const role = view(input("role","radio","Role",["Outfield","GK"],"Outfield"));
+const gemsOnly = view(withTooltip(input("gems","toggle","Hidden gems",[],true),"Reserve or U18 players with no senior minutes."));
+const emergingOnly = year===2026 && view(withTooltip(input("emerging","toggle","Emerging seniors",[],false),"Young senior NPL players with a rating of 7 or at least 0.4 expected goals and assists per 90 minutes."));
+const undervaluedOnly = year===2026 && view(withTooltip(input("undervalued","toggle","Undervalued players",[],false),"Bottom-half NPL teams, at least 450 minutes and 60% duels won or 80% pass completion."));
 ```
   </div>
   <div>
@@ -34,8 +33,7 @@ const undervaluedOnly = view(withTooltip(Inputs.toggle({label: "Undervalued play
 ```js
 const allowSofaRank = year === 2026 && (!gemsOnly || emergingOnly || undervaluedOnly);
 const sortOptions = allowSofaRank ? ["Gem score", "Sofascore rating", "xG / 90"] : ["Gem score"];
-const sortBy = view(Inputs.radio(sortOptions, {value: "Gem score", label: "Rank by"}));
-const topN = view(Inputs.range([10, 400], {value: 50, step: 10, label: "Show top N"}));
+const sortBy = allowSofaRank ? view(input("rank","select","Rank by",sortOptions,"Gem score")) : "Gem score";
 ```
   </div>
 </div>
@@ -46,22 +44,23 @@ const topN = view(Inputs.range([10, 400], {value: 50, step: 10, label: "Show top
   <div>
 
 ```js
-const division = view(Inputs.checkbox(["SL1", "SL2", "NPL", "SAASL"], {value: ["SL1", "SL2", "NPL", "SAASL"], label: "Division"}));
-const gradeSel = view(Inputs.checkbox(GRADES, {value: [...GRADES.values()], label: "Grade"}));
+const divisions = ["SL1","SL2","NPL","SAASL"];
+const division = view(input("division","checkbox","Division",divisions,divisions));
+const gradeSel = view(input("grade","checkbox","Grade",GRADES,[...GRADES.values()]));
 ```
   </div>
   <div>
 
 ```js
 const leagueChoices = new Map(leagues.filter((l) => !l.is_finals && division.includes(l.division) && gradeSel.includes(l.grade)).map((l) => [l.short, l.league]));
-const leagueSel = view(Inputs.select(leagueChoices, {multiple: true, size: Math.min(leagueChoices.size, 9) || 1, value: [...leagueChoices.values()], label: "Leagues"}));
+const leagueSel = view(input("league","select","Leagues",leagueChoices,[...leagueChoices.values()],{multiple:true,size:Math.min(leagueChoices.size,8)||1}));
 ```
   </div>
   <div>
 
 ```js
 const clubs = ["(all)", ...new Set(shortlist.map((d) => d.club).sort())];
-const club = view(Inputs.select(clubs, {value: "(all)", label: "Club"}));
+const club = view(input("club","select","Club",clubs,"(all)"));
 ```
   </div>
 </div>
@@ -80,7 +79,7 @@ const sortKey = sortBy === "Sofascore rating" ? "sofascore_rating" : sortBy === 
 const rows = shortlist.filter((d) => d.role === role && division.includes(d.division) && gradeSel.includes(d.grade) && leagueSel.includes(d.league) &&
   matchesArchetype(d) && (club === "(all)" || d.club === club) &&
   (sortKey === "gem_score" || (d[sortKey] != null && d[sortKey] > 0)))
-  .sort((a, b) => d3.descending(a[sortKey] ?? -999, b[sortKey] ?? -999)).slice(0, topN).map((d, i) => ({...d, shown_rank: i + 1}));
+  .sort((a, b) => d3.descending(a[sortKey] ?? -999, b[sortKey] ?? -999)).map((d, i) => ({...d, shown_rank: i + 1}));
 ```
 
 ```js
@@ -106,25 +105,13 @@ const gkCols = [
   "votes_per_app",
   "borrowed_apps", "team_ladder_pos"
 ];
-const cols = role === "GK" ? gkCols : outfieldCols;
-const hdr = {...iconHeaders(cols), shown_rank: "#"};
-// Bar width scales to the best score among the rows currently shown, so the column reads as
-// a mini leaderboard chart (top of the list = full bar) rather than a fixed, list-independent scale.
-const maxGemScore = d3.max(rows, (d) => d.gem_score) || 1;
+const cols = (role === "GK" ? gkCols : outfieldCols).filter(c=>rows.some(d=>d[c]!=null));
+const hdr = {...shortHeaders(cols), shown_rank: "Rank"};
 const gemScoreCell = (v, row) => {
   const wrap = document.createElement("span");
   wrap.className = "gem-tip";
   wrap.tabIndex = 0;
-  const bar = document.createElement("span");
-  bar.className = "gem-bar";
-  const fill = document.createElement("span");
-  fill.className = "gem-bar-fill";
-  fill.style.width = `${Math.max(0, Math.min(100, ((v ?? 0) / maxGemScore) * 100))}%`;
-  const val = document.createElement("span");
-  val.className = "gem-bar-val";
-  val.append(fmt("gem_score", v));
-  bar.append(fill, val);
-  wrap.append(bar);
+  wrap.append(fmt("gem_score",v));
   const clauses = String(row.why_flagged ?? "").split("; ").filter(Boolean);
   if (clauses.length) {
     const pop = document.createElement("div");
@@ -139,10 +126,10 @@ const gemScoreCell = (v, row) => {
   }
   return wrap;
 };
-const ratingPill = (v) => v != null && v > 0
-  ? html`<span class="rating-badge ${v >= 7.5 ? 'hi' : v >= 6.8 ? 'mid' : 'low'}">${v.toFixed(1)}</span>`
-  : "–";
-const fmts = {...formats(cols), shown_rank: (v) => v, league: shortLeagueOnly, gem_score: gemScoreCell, sofascore_rating: ratingPill, minutes: (v, row) => fmt("minutes", v) + (row.minutes_est_apps > 0 ? "*" : ""), player_name: (v, row) => html`<a href=${playerLink(row)}>${v}</a>${row.emerging_senior ? " Emerging senior" : ""}${row.undervalued_performer ? " Undervalued" : ""}${row.sofascore_url ? html` <a href="${row.sofascore_url}" target="_blank" rel="noopener">Sofascore</a>` : ""}`,
+const fmts = {...formats(cols), shown_rank: (v) => v, league: shortLeagueOnly, gem_score: gemScoreCell,
+  minutes:(v,row)=>fmt("minutes",v)+(row.minutes_est_apps>0?" (est.)":""),
+  player_name:(v,row)=>html`<a href=${playerLink(row)}>${v}</a>`,
+  sofascore_rating:(v,row)=>row.sofascore_url && v ? html`<a href=${row.sofascore_url} target="_blank" rel="noopener">${v.toFixed(1)}</a>` : fmt("sofascore_rating",v)
 };
 const links = {
   player_name: playerLink,
@@ -150,16 +137,7 @@ const links = {
 };
 ```
 
-<div class="card">
-  <h2>${role === "GK" ? "Goalkeepers" : "Outfield players"} <span class="muted">— ${rows.length} shown</span></h2>
-  ${dataTable(rows, {columns: cols, header: hdr, format: fmts, links, width: {player_name: 140, club: 120}, pin: ["shown_rank", "player_name"], columnVisibility: true, exportFilename: `${role === "GK" ? "goalkeeper" : "outfield"}-shortlist-${year}`})}
-  <p class="muted">Tap or click a name to open the player's profile. Tap or hover the gem score for why they're flagged. * marks estimated minutes — sub minutes weren't recorded for that player, mostly U18.</p>
-</div>
-
-<div class="card">
-  <h2>How the scores and archetypes are built</h2>
-  <div class="notes-cols">${notes.filter((n) => ["Shortlist score", "Pathway", "Emerging Senior", "Undervalued Performer", "Votes", "Borrowed", "Minutes estimated"].includes(n.topic)).map((n) => {
-    const title = n.topic === "Pathway" ? "Hidden gems" : n.topic;
-    return html`<p><b>${title}.</b> ${n.note}</p>`;
-  })}</div>
+<div class="results-area">
+  ${rows.length ? dataTable(rows, {columns: cols, header: hdr, format: fmts, links, showMore:20, pin: ["shown_rank", "player_name"], columnVisibility: true, exportFilename: `${role === "GK" ? "goalkeeper" : "outfield"}-shortlist-${year}`}) : html`<a href="?season=${year}">Reset filters</a>`}
+  <a href="./about#method-notes">How players are ranked</a>
 </div>

@@ -15,6 +15,6 @@ export default {
   toc: false,
   pager: false,
   sidebar: true,
-  footer: "Data: Football SA and SAASL DRIBL match centres (SL1, SL2, NPL, SAASL), enriched with Sofascore advanced event metrics and ratings for Senior NPL.",
+  footer: false,
   style: "style.css",
 };

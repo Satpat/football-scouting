@@ -66,7 +66,7 @@ export function radar(traits, {size = 320, accent = "#1e5631", levels = 4, margi
   const pts = traits.map((t, i) => pt(i, t.pct ?? 0));
   svg.append("polygon").attr("points", pts.map((p) => p.join(",")).join(" ")).attr("fill", accent).attr("fill-opacity", 0.55).attr("stroke", accent).attr("stroke-width", 1.5);
   pts.forEach(([x, y]) => {
-    svg.append("circle").attr("cx", x).attr("cy", y).attr("r", 3.5).attr("fill", accent).attr("stroke", "var(--theme-background)").attr("stroke-width", 1.5);
+    svg.append("rect").attr("x", x-3.5).attr("y", y-3.5).attr("width",7).attr("height",7).attr("fill", accent).attr("stroke", "var(--theme-background)").attr("stroke-width", 1.5);
   });
 
   return svg.node();

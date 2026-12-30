@@ -11,33 +11,36 @@
    a tabular face distinct from body text, so digits align in columns. */
 @import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Text:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;600&display=swap");
 
-/* Pitch green replaces the theme's stock blue-purple accent everywhere Observable's own CSS
-   drives it from --theme-foreground-focus (links, active sidebar item, search highlight), so
-   the whole chrome reads as one identity instead of a generic dashboard. Gold stays reserved
-   for the hidden-gem mark only — it never becomes the general-purpose accent. Magenta is a
-   second, narrower-scoped accent (leaderboard-style bar-fills) — it never touches the
-   green-owned chrome (links, focus, active tabs, sidebar). */
 :root {
   --gem: #b8860b;
   --accent: #1e5631;
-  --accent-2: #fd4890;
   --theme-foreground-focus: var(--accent);
   --display: "Big Shoulders Text", var(--sans-serif);
   --mono: "IBM Plex Mono", monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --accent: #4caf7d; }
+  :root { --accent: #78d39e; }
 }
 input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color: var(--accent); }
 
-/* Filter/control groups are one connected panel, not separate content, so they get no card
-   chrome — just a shared hairline separating them from the page intro above and results below. */
-.section { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem 2.5rem; margin: 1.25rem 0; padding: 1.1rem 0; border-top: 1px solid var(--theme-foreground-faintest); border-bottom: 1px solid var(--theme-foreground-faintest); }
+.section { display:flex; flex-wrap:wrap; align-items:flex-start; gap:.75rem 1.5rem; margin:1rem 0; }
+.section > div:not(:has(form,a,observablehq-loading)) { display:none; }
+.chart-area { min-height:430px; }
+.results-area { min-height:480px; }
+:is(.chart-area,.results-area,.dev-body):has(observablehq-loading) { background:var(--theme-background-alt); }
+.chart-area:has(svg),.results-area:has(table) { background:none; }
+@media (max-width:620px) { .chart-area { min-height:350px; } }
 /* wide enough that an Inputs.range group (label + number box + slider, ~360px natural width)
    never has its number input squeezed into an ellipsis */
 .season-picker, .season-picker nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
 .season-picker { gap: .5rem 1.25rem; margin: .75rem 0; }
-.season-picker nav a { padding: .55rem .45rem; border-bottom: 3px solid transparent; font-variant-numeric: tabular-nums; }
+.season-picker nav a { padding: .55rem .35rem; border-bottom: 3px solid transparent; font-variant-numeric: tabular-nums; }
+@media(max-width:620px){
+  .season-picker nav { gap:.3rem; font-size:.92rem; }
+  .season-picker nav a { padding-inline:.22rem; }
+  .season-picker nav strong { display:none; }
+  .season-picker { gap:.45rem; font-size:.9rem; }
+}
 .season-picker nav a[aria-current=page] { border-color: var(--accent); color: var(--theme-foreground); }
 .development, .dev-focus { min-width: 0; font-variant-numeric: tabular-nums; }
 .dev-controls, .dev-nav, .dev-split, .dev-focus h3 { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.25rem; }
@@ -59,7 +62,6 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 .player-row a[href*="player?"] { text-decoration: underline; text-underline-offset: 3px; }
 select, option { font-family: var(--sans-serif); }
 .dev-body .dev-controls:has(select) { margin-top:1rem; }
-.dev-body:has(observablehq-loading) { background:var(--theme-background-alt); }
 @media (max-width: 620px) {
   .dev-controls { gap:.55rem; }
   .dev-controls h1 { flex-basis:100%; }
@@ -114,7 +116,7 @@ table.stats th { text-align: right; font-weight: 500; color: var(--theme-foregro
 table.stats th:first-child, table.stats td:first-child { text-align: left; }
 table.stats td { text-align: right; padding: 6px 6px; border-bottom: 1px solid var(--theme-foreground-faintest); font-variant-numeric: tabular-nums; white-space: nowrap; }
 table.stats td:first-child { font-family: inherit; }
-table.stats tr.sel td { background: var(--theme-background-alt); font-weight: 600; }
+table.stats tr.sel td { background: var(--theme-background-alt); }
 /* block, not flex: the child is an Observable resize() div that needs a definite width to measure via ResizeObserver */
 .radar-wrap svg { display: block; margin: 0 auto; max-width: 100%; }
 .ico { vertical-align: -3px; }
@@ -141,25 +143,14 @@ h2 { font-size: 1.3rem; font-weight: 600; }
 /* wide enough for the busiest tables (ladder, shortlist) but never wider than the viewport can spare */
 #observablehq-main { max-width: min(1800px, 100%); }
 h1, h2, h3, h4, h5, h6 { max-width: none; }
-/* Framework caps p/table/figure/lists at a 640px reading measure. Right for the long-form prose
-   on /about, wrong everywhere text is a caption for something full-width: the heading spans the
-   card (above) while the sentence under it stops halfway, which reads as a broken layout. Uncap
-   the component containers — .muted is only ever used for captions and subtitles here, and
-   .notes-cols already gets its measure from the column width — and leave unclassed page-level
-   prose capped so /about still reads like prose. */
-p.muted, .notes-cols p,
-.card p, .card table, .card ul, .card ol, .card figcaption { max-width: none; }
+main :is(p,table,ul,ol,figcaption) { max-width:none; }
+main .card > ul > li { margin-block:.55rem; line-height:1.45; }
 .grid { grid-auto-rows: auto !important; align-items: start; }
 .grid .card { height: auto; min-height: 0; }
-.card { padding: 1rem 1.25rem; }
+main .card { padding: .75rem 0; border:0; background:none; }
 /* a dropdown/checkbox control sitting directly above a table needs room to breathe */
 form[class*="inputs"] { max-width: 100%; margin-bottom: 1rem; }
 
-/* Preset radio: one option per line instead of wrapping into a ragged flow whose line
-   breaks land mid-thought (e.g. "Ball Winning (Int vs" / "Tackles/90)"). Inputs.radio's
-   own class is "-checkbox" (radio and checkbox share it), not "-radio". */
-.preset-stack form[class*="-checkbox"] > div { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.preset-stack form[class*="-checkbox"] label { margin-right: 0; }
 
 /* hidden-gem mark: a diamond, not a word */
 .gem-mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #b8860b; color: #fff; vertical-align: middle; cursor: help; }
@@ -202,26 +193,16 @@ h3 { margin-bottom: 0.5rem; }
 .card h2 + p.muted { margin-top: 0; }
 
 /* FotMob-inspired profile: facts grid, tiles, match list. Stat values are always centred; section headers (h2/h3) stay left-aligned. */
-.facts2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; text-align: center; }
-.fact { padding: 0.7rem 0; border-bottom: 1px solid var(--theme-foreground-faintest); }
-.fact .fv { font-size: 1.05rem; font-weight: 600; line-height: 1.2; }
-.fact .fv.fv-num { font-variant-numeric: tabular-nums; }
-.fact .fl { font-size: 12px; color: var(--theme-foreground-muted); margin-top: 2px; display: flex; align-items: center; justify-content: center; gap: 4px; }
-.fact .flag { font-size: 1.1em; }
-.tiles2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 1rem 0.5rem; padding: 0.5rem 0; }
-.tiles2.rates { border-top: 1px solid var(--theme-foreground-faintest); margin-top: 0.25rem; }
-.tile { text-align: center; }
-.tile .tv { font-variant-numeric: tabular-nums; font-size: 1.1rem; font-weight: 600; line-height: 1.2; display: inline-flex; align-items: center; gap: 6px; }
-.tile .tl { font-size: 12px; color: var(--theme-foreground-muted); margin-top: 2px; }
+.tiles2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); column-gap:2rem; }
+.tile,.fact,.stat { display:flex; flex-direction:row-reverse; justify-content:space-between; gap:1rem; align-items:baseline; padding:.3rem 0; font-size:.9rem; font-variant-numeric:tabular-nums; }
+.tile .tl,.fact .fl,.stat .l { color:var(--theme-foreground-muted); }
+.tile .tv,.fact .fv,.stat .v { text-align:right; }
 .card-glyph { display: inline-block; width: 10px; height: 14px; border-radius: 2px; vertical-align: -1px; }
 .card-glyph.y { background: #f2c200; } .card-glyph.r { background: #e5484d; }
 details summary { cursor: pointer; margin: 0.5rem 0; }
 
 /* method-note paragraphs are short and self-contained — flow them into columns instead of one
    narrow block of text with the rest of a wide card sitting empty */
-.notes-cols { columns: 2; column-gap: 2rem; }
-.notes-cols p { break-inside: avoid; margin: 0 0 1rem; }
-@media (max-width: 720px) { .notes-cols { columns: 1; } }
 
 /* Two related modules sharing one card instead of two adjacent boxes: a divider between
    columns does the separating, not a second border+background. */
@@ -298,9 +279,6 @@ details summary { cursor: pointer; margin: 0.5rem 0; }
 .dt-exportmenu-item { display: block; width: 100%; text-align: left; background: none; border: none; border-radius: 4px; padding: 7px 8px; font: inherit; font-size: 13px; color: var(--theme-foreground); cursor: pointer; white-space: nowrap; }
 .dt-exportmenu-item:hover { background: var(--theme-background); }
 
-/* Pagination bar: same button styling as .mbtn elsewhere on the site. */
-.dt-pager { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.5rem; font-size: 13px; color: var(--theme-foreground-muted); }
-.dt-pager-info { font-variant-numeric: tabular-nums; }
 
 /* career table: each season is a rule-topped group; its league/grade rows are indented under it with no stats of their own */
 .career-table td:first-child { white-space: nowrap; }
@@ -326,29 +304,16 @@ details summary { cursor: pointer; margin: 0.5rem 0; }
 .score { text-align: center; font-variant-numeric: tabular-nums; color: var(--theme-foreground-muted); }
 .score b { font-weight: 500; color: var(--theme-foreground-muted); } .score b.hi { font-weight: 700; color: var(--theme-foreground); }
 .brw-slot { display: inline-flex; color: var(--theme-foreground-muted); }
-.vote { display: inline-block; min-width: 26px; padding: 2px 6px; border-radius: 6px; font-weight: 700; font-size: 12px; color: #111; }
-.vote.v3 { background: #f2c200; } .vote.v2 { background: #c0c6cc; } .vote.v1 { background: #d99a5b; }
 .mbtn { background: var(--theme-background-alt); color: var(--theme-foreground); border: 1px solid var(--theme-foreground-faintest); border-radius: 999px; padding: 6px 14px; font: inherit; cursor: pointer; }
 .mbtn:disabled { opacity: 0.4; cursor: default; }
 .mbtn:focus-visible { outline: 2px solid var(--theme-foreground); outline-offset: 2px; }
 .mbtn.active { background: var(--theme-foreground); color: var(--theme-background); }
 .mrow.has-sofa { display: grid; grid-template-columns: 74px minmax(130px, 190px) 52px 80px 90px repeat(7, 44px); align-items: center; gap: 4px; padding: 7px 0; border-bottom: 1px solid var(--theme-foreground-faintest); }
-.rating-badge { display: inline-block; min-width: 28px; padding: 2px 5px; border-radius: 4px; font-family: var(--mono); font-weight: 700; font-size: 11px; text-align: center; }
-.rating-badge.hi { background: #16a34a; color: #fff; }
-.rating-badge.mid { background: #2563eb; color: #fff; }
-.rating-badge.low { background: #ea580c; color: #fff; }
 @media (max-width: 720px) {
   .mrow { grid-template-columns: 64px minmax(110px, 170px) 42px 70px 80px repeat(5, 34px); font-size: 12px; }
   .mrow.has-sofa { grid-template-columns: 64px minmax(100px, 150px) 42px 60px 70px repeat(7, 34px); font-size: 12px; }
 }
 
-/* gem score bar-fill: the value is reinforced with a horizontal fill behind it, scaled to the
-   highest score in the currently-shown rows — same idea as a leaderboard widget, so scanning
-   the column reads as a mini bar chart with no separate chart underneath it. Magenta only
-   appears here: it's the one place on the site this pattern didn't already have a color. */
-.gem-bar { position: relative; display: inline-block; min-width: 2.6em; padding: 1px 5px; border-radius: 3px; font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; overflow: hidden; }
-.gem-bar-fill { position: absolute; inset: 0; right: auto; background: var(--accent-2); opacity: 0.22; border-radius: 3px; z-index: 0; }
-.gem-bar-val { position: relative; z-index: 1; }
 
 /* gem score: hover/focus reveals why the player was flagged, instead of a permanent text column */
 .gem-tip { position: relative; display: inline-block; cursor: help; border-bottom: 1px dotted var(--theme-foreground-faint); }
@@ -407,7 +372,6 @@ details summary { cursor: pointer; margin: 0.5rem 0; }
 .chat-step { margin-top: 0.25rem; }
 .chat-err { color: var(--theme-foreground-muted); font-size: 13px; }
 .chat-pending { color: var(--theme-foreground-muted); font-size: 13px; font-style: italic; }
-.chat-usage { color: var(--theme-foreground-muted); font-size: 12px; margin-top: -0.25rem; }
 .chat-export-bar { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
 .chat-export-bar .mbtn { font-size: 12px; padding: 4px 12px; }
 
@@ -494,13 +458,9 @@ details summary { cursor: pointer; margin: 0.5rem 0; }
 /* Explorer page: 3-column grid → stacked on narrow viewports.
    Observable's grid uses container queries internally; we override the
    grid-template-columns for the Explorer-specific layout. */
-.grid.explorer-main { grid-template-columns: 1fr; grid-auto-rows: auto; }
+.grid.explorer-main { grid-template-columns: minmax(0,1fr); grid-auto-rows: auto; }
 @container (min-width: 840px) {
-  .grid.explorer-main { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
-}
-.grid.explorer-detail { grid-template-columns: 1fr; grid-auto-rows: auto; }
-@container (min-width: 840px) {
-  .grid.explorer-detail { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .grid.explorer-main:has(.player-header) { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 }
 
 /* ── Profile hero: compact layout on narrow screens ────────────────────────── */
@@ -576,13 +536,7 @@ details summary { cursor: pointer; margin: 0.5rem 0; }
   .section { gap: 1rem; padding: 0.75rem 0; }
   .section > div { flex: 1 1 100%; min-width: 0; }
   /* Facts grid: single column on very narrow screens */
-  .facts2 { grid-template-columns: 1fr; }
   /* Tiles: 3 per row instead of auto-fit */
-  .tiles2 { grid-template-columns: repeat(3, 1fr); gap: 0.75rem 0.25rem; }
-  .tile .tv { font-size: 1.15rem; }
-  .tile .tl { font-size: 11px; }
-  /* Match navigation */
-  .mnav { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
 }
 
 .player-header {
@@ -597,6 +551,8 @@ details summary { cursor: pointer; margin: 0.5rem 0; }
 }
 
 .player-links {
+  display:flex;
+  gap:1rem;
   margin: 10px 0 14px;
 }
 
@@ -604,137 +560,5 @@ details summary { cursor: pointer; margin: 0.5rem 0; }
   margin-top: 10px;
 }
 
-.stat-grid {
-  display: grid;
-  gap: 4px;
-}
 
-.stat-grid.primary {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.stat-grid.secondary {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.stat-grid.advanced {
-  grid-template-columns: repeat(4, 1fr);
-}
-
-.stat {
-  text-align: center;
-  padding: 7px 3px;
-}
-
-.stat .v {
-  font-variant-numeric: tabular-nums;
-  font-size: 1.45rem;
-  font-weight: 600;
-  line-height: 1.05;
-}
-
-.stat .l {
-  margin-top: 3px;
-  font-size: 0.68rem;
-  opacity: 0.6;
-}
-
-.primary .stat {
-  padding: 8px 3px;
-}
-
-.primary .stat .v {
-  font-size: 1.55rem;
-}
-
-.secondary-section {
-  border-top: 1px solid var(--theme-foreground-faintest);
-}
-
-.secondary .stat {
-  padding: 5px 2px;
-}
-
-.secondary .stat .v {
-  font-size: 1.05rem;
-}
-
-.secondary .stat .l {
-  font-size: 0.62rem;
-}
-
-.advanced-section {
-  margin-top: 10px;
-  padding: 8px 8px 5px;
-  background: color-mix(in srgb, #0284c7 6%, transparent);
-  border: 1px solid color-mix(in srgb, #0284c7 20%, transparent);
-  border-radius: 6px;
-}
-
-.section-label {
-  font-size: 0.68rem;
-  opacity: 0.55;
-  margin-bottom: 2px;
-}
-
-.advanced .stat .v {
-  font-size: 1rem;
-}
-
-.advanced .stat .l {
-  font-size: 0.6rem;
-}
-
-.player-context {
-  margin-top: 12px;
-  font-size: 0.75rem;
-  color: var(--theme-foreground-muted);
-}
-
-.context-row {
-  display: flex;
-  justify-content: space-between;
-  padding-bottom: 5px;
-}
-
-.event-stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  line-height: 1.4;
-}
-
-.ppg-stat {
-  margin-top: 6px;
-}
-
-.ppg-stat strong {
-  color: var(--theme-foreground);
-}
-
-.event-stats span {
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--theme-background-alt);
-}
-
-.badge.emerging { background: #0284c7; color: white; }
-.badge.undervalued { background: #7c3aed; color: white; }
-/* a.sofascore-link, not .sofascore-link: Observable's own default.css sets a link color via
-   `a[href]` (element + attribute selector), which outranks a bare class selector — same
-   specificity fight as the .ico-hdr one elsewhere in this file. Matching its element+selector
-   specificity here, combined with this rule loading later, is enough to win without !important. */
-a.sofascore-link { color: #0284c7; font-weight: 600; }
-
-@container (max-width: 500px) {
-  .stat-grid.secondary,
-  .stat-grid.advanced {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@container (max-width: 360px) {
-  .stat-grid.primary {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+.dev-nav a:focus-visible, .dt-sortable:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
