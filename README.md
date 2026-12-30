@@ -28,11 +28,20 @@ New here? [ARCHITECTURE.md](ARCHITECTURE.md) explains how the pieces fit, what i
 ## Refresh the data
 
 ```bash
-# 1. In a browser tab on https://fsa.dribl.com, paste extract_browser.js and run the phases,
-#    then save each __v2.dump(...) result to a file. Do the same with extract_profiles.js
-#    (set window.__p.ids to the unique player_id values from site/src/data/players.csv).
-# 2. Merge, build, export:
+# In the console at fsa.dribl.com or saasl.dribl.com, set window.DRIBL_RUN = 'FSA_2026'
+# for the relevant association and year. Use SAASL_WINTER_2023 for SAASL in 2023.
+# Paste extract_browser.js, run its phases and save the dumps before switching runs.
+# Paste extract_profiles.js in the same tab. It takes player IDs from the lineups.
 source .venv/bin/activate
+python merge_dumps.py <match dump files...>
+python merge_dumps.py <profile dump files...>
+```
+
+The merger checks the match files first, then checks the profiles against the saved lineups. It writes `output/<run>/raw.json` and `output/<run>/profiles.json`. Check the error and empty response counts before using a run.
+
+The existing scouting build still reads the combined 2026 files. Only use the following commands with the original untagged dumps:
+
+```bash
 python merge_dumps.py <match dump files...>
 python merge_dumps.py <profile dump files...> -o output/dribl_profiles_2026.json
 python build_scouting.py --check
