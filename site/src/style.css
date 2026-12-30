@@ -35,6 +35,10 @@ input[type="checkbox"], input[type="radio"], input[type="range"] { accent-color:
 .section { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem 2.5rem; margin: 1.25rem 0; padding: 1.1rem 0; border-top: 1px solid var(--theme-foreground-faintest); border-bottom: 1px solid var(--theme-foreground-faintest); }
 /* wide enough that an Inputs.range group (label + number box + slider, ~360px natural width)
    never has its number input squeezed into an ellipsis */
+.season-picker, .season-picker nav { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.season-picker { gap: .5rem 1.25rem; margin: .75rem 0; }
+.season-picker nav a { padding: .55rem .45rem; border-bottom: 3px solid transparent; font-variant-numeric: tabular-nums; }
+.season-picker nav a[aria-current=page] { border-color: var(--accent); color: var(--theme-foreground); font-weight: bold; }
 .section > div { flex: 1 1 290px; min-width: 270px; }
 .section form { margin: 0; }
 /* Prevent toggle/checkbox labels from wrapping onto multiple lines */

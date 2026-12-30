@@ -1,6 +1,6 @@
 // See https://observablehq.com/framework/config for documentation.
 export default {
-  title: "SA State League Scouting 2026",
+  title: "SA State League Scouting",
   root: "src",
   pages: [
     {name: "Explorer", path: "/"},

@@ -10,7 +10,9 @@ sql:
 import {label, short, describe, fmt, fmtDate, toDate, crest, clubCell, clubInfo, percentile, shortLeague, shortLeagueOnly, leagueGrade, isGradedLeague, isNumericCol, GRADE_NAME} from "./components/labels.js";
 import {radar} from "./components/radar.js";
 import {icon, iconHeader, gemMark} from "./components/icons.js";
-const players = await FileAttachment("./data/players.csv").csv({typed: true});
+import {loadPlayers, year} from "./components/season-data.js";
+import {playerLink} from "./components/seasons.js";
+const players = await loadPlayers();
 const careers = await FileAttachment("./data/careers.csv").csv({typed: true});
 const q = new URLSearchParams(location.search);
 const pid = q.get("id");
@@ -23,7 +25,7 @@ const rowsFor = players.filter((d) => d.player_id === pid);
 // It used to answer that with a searchable table of every player-season, which duplicated the
 // Explorer; point people at the two pages that link here instead.
 if (!pid) display(html`<h1>Player profile</h1><p class="muted">Open a player from the <a href="./">Explorer</a> or the <a href="./shortlist">Player shortlist</a>.</p>`);
-if (pid && !rowsFor.length) display(html`<h1>Player not found</h1><p class="muted">No player with id <code>${pid}</code>. Open a player from the <a href="./">Explorer</a> or the <a href="./shortlist">Player shortlist</a>.</p>`);
+if (pid && !rowsFor.length) display(html`<h1>No record for ${year}</h1><p class="muted">Check another season below or open the <a href="./?season=${year}">Explorer</a>.</p>`);
 ```
 
 ```js
@@ -47,7 +49,7 @@ const primary = p?.club_color || "#ffffff";
   ${(() => { const c = crest(p.club, 56); c.loading = "eager"; return c; })()}
   <div>
     <h1>${p.player_name}</h1>
-    <div class="sub">${p.club} · ${p.team}</div>
+    <div class="sub">${year} · ${p.club} · ${p.team}</div>
     <div class="badges">
       <span class="badge grade">${GRADE_NAME[p.grade]} · ${p.division}</span>
       ${p.hidden_gem ? gemMark() : ""}
@@ -61,8 +63,30 @@ const primary = p?.club_color || "#ffffff";
   <div class="actions">
     ${p.sofascore_url ? html`<a href="${p.sofascore_url}" target="_blank" rel="noopener" class="sofa-action">Sofascore profile ↗</a>` : ""}
     <a href="${p.dribl_url}" target="_blank" rel="noopener">View on DRIBL ↗</a>
-    <a href="./?player=${p.player_id}&team=${p.team_id}">Open in Explorer</a>
+    <a href="./?player=${p.player_id}&team=${p.team_id}&season=${year}">Open in Explorer</a>
   </div>
+</div>` : ""}</div>
+
+```js
+const comparison = pid ? (await sql`
+  SELECT season::INTEGER AS year, count(*)::INTEGER AS apps,
+    sum(minutes)::INTEGER AS minutes, sum(goals)::INTEGER AS goals,
+    round(90.0 * sum(goals) / nullif(sum(minutes), 0), 2) AS goals_per90,
+    sum(votes)::INTEGER AS votes
+  FROM appearances WHERE player_id = ${pid}
+  GROUP BY season ORDER BY season DESC
+`).toArray().map(r => r.toJSON()) : [];
+```
+
+<div>${comparison.length ? html`<div class="card">
+  <h2>Season comparison</h2>
+  <div class="table-scroll"><table class="stats"><thead><tr>
+    <th>Season</th><th>Apps</th><th>Minutes</th><th>Goals</th><th>Goals/90</th><th>Votes</th>
+  </tr></thead><tbody>${comparison.map(r => html`<tr class=${r.year === year ? "sel" : ""}>
+    <th>${r.year === year ? html`<strong aria-current="page">${r.year}</strong>` : html`<a href=${playerLink({player_id:pid, season:r.year})}>${r.year}</a>`}</th>
+    ${["apps","minutes","goals","goals_per90","votes"].map(c => html`<td>${fmt(c, r[c])}</td>`)}
+  </tr>`)}</tbody></table></div>
+  <p class="muted">Recorded appearances across all teams and grades, including finals. Select a year to open that season. <a href="./about">Coverage and gaps</a></p>
 </div>` : ""}</div>
 
 ```js
@@ -97,7 +121,7 @@ const profileCard = () => p ? html`<div class="card">
     </div>
     </div>
     <div class="col">
-    <h2><span class="h2-crest">${crest(p.club, 22)}</span> ${shortLeague(p.league)} 2026 <span class="muted">— ${p.club ?? ""}</span></h2>
+    <h2><span class="h2-crest">${crest(p.club, 22)}</span> ${shortLeague(p.league)} ${year} <span class="muted">— ${p.club ?? ""}</span></h2>
     <div class="tiles2">
       ${tile("apps", p.apps)}${tile("starts", p.starts)}${tile("minutes", p.minutes)}${tile("goals", p.goals)}
       ${p.assists > 0 ? tile("assists", p.assists) : ""}
@@ -191,7 +215,7 @@ const traitsCard = () => p ? html`<div class="card">
 
 ```js
 const allMatches = p
-  ? (await sql`SELECT * FROM member_matches WHERE player_id = ${p.player_id} ORDER BY date`).toArray().map((r) => r.toJSON())
+  ? (await sql`SELECT * FROM member_matches WHERE player_id = ${p.player_id} AND season = ${year} ORDER BY date`).toArray().map((r) => r.toJSON())
   : [];
 const seasonRows = allMatches.filter((r) => r.did_play);
 // Keyed on the short label, not the raw league: the same competition appears under several raw
@@ -260,7 +284,7 @@ const matchList = html`<div class="mlist">
 ```
 
 ```js
-const careerRows = p ? careers.filter((c) => c.player_id === p.player_id).sort((a, b) => d3.descending(a.season, b.season)) : [];
+const careerRows = p ? careers.filter((c) => c.player_id === p.player_id).sort((a, b) => d3.descending(String(a.season).slice(-4), String(b.season).slice(-4))) : [];
 const careerStatCols = ["played", "started", "minutes", "goals", "votes", "yellow_cards", "red_cards", "clean_sheets"];
 const leaguesOf = (c) => String(c.leagues ?? "").split("; ").filter(Boolean);
 const careerTable = html`<table class="stats career-table"><thead><tr><th>Season</th><th>Club</th>${careerStatCols.map((c) => html`<th>${isNumericCol(c) ? iconHeader(c, label(c)) : label(c)}</th>`)}</tr></thead>
@@ -337,8 +361,7 @@ const matchesCard = () => p ? html`<div class="card">
 </div>` : null;
 const careerCard = () => p ? html`<div class="card">
   <h2>Career <span class="muted">— seasons recorded in DRIBL</span></h2>
-  <div class="table-scroll">${careerTable}</div>
-  <p class="muted">Leagues/grades played that season are listed under it.</p>
+  ${careerRows.length ? html`<div class="table-scroll">${careerTable}</div>` : html`<p>DRIBL did not return a career summary for this player.</p>`}
 </div>` : null;
 ```
 
@@ -354,6 +377,6 @@ const setTab = (t) => (tab.value = t);
     <button class="tab-btn ${tab === "Career" ? "active" : ""}" onclick=${() => setTab("Career")}>Career</button>
   </div>
   ${tab === "Overview" ? html`${profileCard()}${traitsCard()}` : ""}
-  ${tab === "Matches" ? html`${seasonChartCard()}${matchesCard()}` : ""}
+  ${tab === "Matches" ? allMatches.length ? html`${seasonChartCard()}${matchesCard()}` : html`<p>DRIBL did not return a match history for ${year}. The overview uses team lineups.</p>` : ""}
   ${tab === "Career" ? careerCard() : ""}
 ` : ""}</div>

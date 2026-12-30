@@ -22,7 +22,8 @@ import {htmlToBlocks, dataTableBlock, copyBlocks, blocksToPdf} from "./component
 import {buildSchemaPrompt} from "./components/schema-prompt.js";
 import {ask} from "./components/chat-agent.js";
 import {renderMarkdown} from "./components/markdown.js";
-const meta = await FileAttachment("./data/meta.json").json();
+import {playerLink} from "./components/seasons.js";
+const {seasons} = await FileAttachment("./data/meta.json").json();
 ```
 
 ```js
@@ -54,8 +55,8 @@ display(modelSel);
   <p class="muted">Every answer is produced by a real SQL query, shown under it. Fast is right for almost everything; escalate if an answer looks wrong.</p>
   </div>
   <div>
-  <p class="muted"><b>${meta.players.toLocaleString()}</b> players · <b>${meta.matches.toLocaleString()}</b> matches · <b>${meta.appearances.toLocaleString()}</b> appearances · State League 1 &amp; 2, the NPL and SAASL, all grades, ${meta.season}.</p>
-  <p class="muted">Try: “top 10 scorers in SL1 Seniors”, “which U18s have senior minutes?”, “best goals per 90 over 600 minutes”, “compare the top two goalkeepers by clean sheet rate”.</p>
+  <p class="muted"><b>2023–2026</b> · ${seasons.reduce((sum,s) => sum+s.matches,0).toLocaleString()} matches. Questions default to 2026. <a href="./about">Coverage and gaps</a></p>
+  <p class="muted">Try: “Who scored the most SL1 Senior goals each season from 2023 to 2026?”</p>
   </div>
 </div>
 
@@ -161,8 +162,8 @@ function stepTableOptions(step) {
   const f = cellFormats(cols);
   const links = {};
   if (cols.includes("player_name") && step.columns.includes("player_id")) {
-    f.player_name = (v, row) => html`<a href="./player?id=${row.player_id}&team=${row.team_id ?? ""}">${v}</a>`;
-    links.player_name = (row) => `./player?id=${row.player_id}&team=${row.team_id ?? ""}`;
+    f.player_name = (v, row) => html`<a href=${playerLink(row)}>${v}</a>`;
+    links.player_name = playerLink;
   }
   if (cols.includes("club")) f.club = (v) => clubCell(v, 16);
   if (cols.includes("league")) f.league = shortLeagueOnly;

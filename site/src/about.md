@@ -7,15 +7,25 @@ toc: true
 
 ```js
 const notes = await FileAttachment("./data/notes.json").json();
-const meta = await FileAttachment("./data/meta.json").json();
+const {seasons} = await FileAttachment("./data/meta.json").json();
 ```
 
 <p class="muted">
 Source: DRIBL match centres for two SA governing bodies — Football SA (fsa.dribl.com: State League 1, State League 2, and the RAA National Premier League, across Seniors, Reserves, U18s and finals) and SAASL (saasl.dribl.com: Home and Away regular season across all Saturday and Sunday grades) — enriched with optical and event-level match tracking from Sofascore.
 </p>
 <p class="muted">
-Extracted ${meta.extracted_at?.slice(0, 10)}: ${meta.matches.toLocaleString()} completed matches, ${meta.appearances.toLocaleString()} appearances, ${meta.players.toLocaleString()} unique players across ${meta.teams} teams.
+DRIBL match data as at ${new Date(seasons[0].extracted_at).toLocaleDateString("en-AU",{timeZone:"Australia/Adelaide"})}. Age and Sofascore metrics are available for 2026 only.
 </p>
+
+<div class="table-scroll">${html`<table class="stats"><thead><tr><th>Season</th><th>Matches</th><th>Players</th><th>Appearances</th><th>Without player ID</th><th>Missing profiles</th><th>Missing lineups</th><th>Empty lineups</th></tr></thead>
+<tbody>${seasons.map(s => html`<tr><th><a href="./?season=${s.season}">${s.season}</a></th>${["matches","players","appearances","unidentified_appearances","missing_profiles","missing_lineups","empty_lineups"].map(k => html`<td>${s[k].toLocaleString()}</td>`)}</tr>`)}</tbody></table>`}</div>
+
+SAASL recorded 21 matches in 2024 without a team ID for one side. These matches count in results, but neither side has player statistics. Some completed SAASL fixtures also fall outside the published ladders. Player comparisons use recorded league appearances and finals across all teams. DRIBL career totals and match histories can include other competitions.
+
+An appearance without a player ID counts towards the season total but cannot be linked to a player. Where DRIBL marked the same player as playing more than once in a match, the site excludes that player’s records for that match. The two sources have different coverage:
+
+<div class="table-scroll">${html`<table class="stats"><thead><tr><th>Season</th><th>Excluded from scouting totals</th><th>Excluded from match histories</th></tr></thead>
+<tbody>${seasons.map(s => html`<tr><th>${s.season}</th><td>${s.conflicts}</td><td>${s.history_conflicts}</td></tr>`)}</tbody></table>`}</div>
 
 ## The data layers
 
@@ -25,7 +35,7 @@ The platform combines two distinct data streams to provide both broad competitio
   <div class="card">
     <h3>1. DRIBL administrative match data</h3>
     <p class="muted"><b>Universal baseline across all 39 leagues</b></p>
-    <p>DRIBL is the official competition management platform used by Football SA and SAASL. Across all four divisions and 39 leagues, DRIBL records:</p>
+    <p>DRIBL is the official competition management platform used by Football SA and SAASL. Across all four divisions, DRIBL records:</p>
     <ul>
       <li><b>Match participation:</b> Official team sheets, starters, substitutes, and exact substitution minutes.</li>
       <li><b>Scoring &amp; Discipline:</b> Goals (with penalty and own-goal flags), yellow and red cards, and captaincy.</li>

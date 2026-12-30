@@ -39,15 +39,17 @@ python merge_dumps.py <profile dump files...>
 
 The merger checks the match files first, then checks the profiles against the saved lineups. It writes `output/<run>/raw.json` and `output/<run>/profiles.json`. Check the error and empty response counts before using a run.
 
-The existing scouting build still reads the combined 2026 files. Only use the following commands with the original untagged dumps:
+Run `python build_site_data.py` after collecting all eight runs. The site loads one year of players and shortlist rows at a time. Chat uses separate Parquet files covering 2023–2026. Only 2026 has Sofascore data.
+
+The December extract includes reviewed `profiles.partial.json` files for Football SA 2023–2025 and both `raw.partial.json` and `profiles.partial.json` for SAASL 2024. Complete files take precedence. Check the gaps on the About page before publishing.
+
+The workbook still reads the combined 2026 files. Only use the following commands with the original untagged dumps:
 
 ```bash
 python merge_dumps.py <match dump files...>
 python merge_dumps.py <profile dump files...> -o output/dribl_profiles_2026.json
 python build_scouting.py --check
 python download_crests.py
-python build_site_data.py
-# 3. Commit site/src/data and push — GitHub Actions rebuilds the site.
 ```
 
 Python deps: `pip install pandas openpyxl requests pyarrow duckdb`.

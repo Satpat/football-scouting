@@ -5,7 +5,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "NPL"
+  "short": "NPL",
+  "season": 2026
  },
  {
   "league": "RAA NPL Reserves",
@@ -13,7 +14,8 @@
   "grade": "RES",
   "region": "",
   "is_finals": false,
-  "short": "NPL Res"
+  "short": "NPL Res",
+  "season": 2026
  },
  {
   "league": "RAA NPL Under 18's",
@@ -21,7 +23,8 @@
   "grade": "U18",
   "region": "",
   "is_finals": false,
-  "short": "NPL U18"
+  "short": "NPL U18",
+  "season": 2026
  },
  {
   "league": "Guardian Insurance Over 35's Blue",
@@ -29,7 +32,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Over 35's Blue"
+  "short": "Over 35's Blue",
+  "season": 2026
  },
  {
   "league": "Guardian Insurance Over 35's Red",
@@ -37,7 +41,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Over 35's Red"
+  "short": "Over 35's Red",
+  "season": 2026
  },
  {
   "league": "Saturday Div 3 - Red & Blue Play Off",
@@ -45,7 +50,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Div 3 Red & Blue Play Off"
+  "short": "Saturday Div 3 Red & Blue Play Off",
+  "season": 2026
  },
  {
   "league": "Saturday Division Eight",
@@ -53,7 +59,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Division Eight"
+  "short": "Saturday Division Eight",
+  "season": 2026
  },
  {
   "league": "Saturday Division Seven",
@@ -61,7 +68,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Division Seven"
+  "short": "Saturday Division Seven",
+  "season": 2026
  },
  {
   "league": "Saturday Division Six",
@@ -69,7 +77,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Division Six"
+  "short": "Saturday Division Six",
+  "season": 2026
  },
  {
   "league": "Saturday Division Three Blue",
@@ -77,7 +86,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Division Three Blue"
+  "short": "Saturday Division Three Blue",
+  "season": 2026
  },
  {
   "league": "Saturday Division Three Red",
@@ -85,7 +95,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Division Three Red"
+  "short": "Saturday Division Three Red",
+  "season": 2026
  },
  {
   "league": "Sportal Saturday Division Two",
@@ -93,7 +104,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Division Two"
+  "short": "Saturday Division Two",
+  "season": 2026
  },
  {
   "league": "Sportal Saturday Premier A",
@@ -101,7 +113,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Premier A"
+  "short": "Saturday Premier A",
+  "season": 2026
  },
  {
   "league": "Sportal Saturday Premier B",
@@ -109,7 +122,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Premier B"
+  "short": "Saturday Premier B",
+  "season": 2026
  },
  {
   "league": "Sportal Saturday Premier C",
@@ -117,7 +131,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Premier C"
+  "short": "Saturday Premier C",
+  "season": 2026
  },
  {
   "league": "Sportal Sunday Division Two",
@@ -125,7 +140,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Sunday Division Two"
+  "short": "Sunday Division Two",
+  "season": 2026
  },
  {
   "league": "Sportal Sunday Premier A",
@@ -133,7 +149,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Sunday Premier A"
+  "short": "Sunday Premier A",
+  "season": 2026
  },
  {
   "league": "Sportal Sunday Premier B",
@@ -141,7 +158,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Sunday Premier B"
+  "short": "Sunday Premier B",
+  "season": 2026
  },
  {
   "league": "Sportal Sunday Premier C",
@@ -149,7 +167,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Sunday Premier C"
+  "short": "Sunday Premier C",
+  "season": 2026
  },
  {
   "league": "Sunday Division Seven",
@@ -157,7 +176,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Sunday Division Seven"
+  "short": "Sunday Division Seven",
+  "season": 2026
  },
  {
   "league": "Sunday Division Six",
@@ -165,7 +185,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Sunday Division Six"
+  "short": "Sunday Division Six",
+  "season": 2026
  },
  {
   "league": "Sunday Division Three",
@@ -173,7 +194,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "Sunday Division Three"
+  "short": "Sunday Division Three",
+  "season": 2026
  },
  {
   "league": "Saturday Division Three Reserves Blue",
@@ -181,7 +203,8 @@
   "grade": "RES",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Division Three Res Blue"
+  "short": "Saturday Division Three Res Blue",
+  "season": 2026
  },
  {
   "league": "Saturday Division Three Reserves Red",
@@ -189,7 +212,8 @@
   "grade": "RES",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Division Three Res Red"
+  "short": "Saturday Division Three Res Red",
+  "season": 2026
  },
  {
   "league": "Saturday Division Two Reserves",
@@ -197,7 +221,8 @@
   "grade": "RES",
   "region": "",
   "is_finals": false,
-  "short": "Saturday Division Two Res"
+  "short": "Saturday Division Two Res",
+  "season": 2026
  },
  {
   "league": "Sunday Division Three Reserves",
@@ -205,7 +230,8 @@
   "grade": "RES",
   "region": "",
   "is_finals": false,
-  "short": "Sunday Division Three Res"
+  "short": "Sunday Division Three Res",
+  "season": 2026
  },
  {
   "league": "Sunday Division Two Reserves",
@@ -213,7 +239,8 @@
   "grade": "RES",
   "region": "",
   "is_finals": false,
-  "short": "Sunday Division Two Res"
+  "short": "Sunday Division Two Res",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 1",
@@ -221,7 +248,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": false,
-  "short": "SL1"
+  "short": "SL1",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 1 Reserves",
@@ -229,7 +257,8 @@
   "grade": "RES",
   "region": "",
   "is_finals": false,
-  "short": "SL1 Res"
+  "short": "SL1 Res",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 1 Under 18's",
@@ -237,7 +266,8 @@
   "grade": "U18",
   "region": "",
   "is_finals": false,
-  "short": "SL1 U18"
+  "short": "SL1 U18",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 2 North",
@@ -245,7 +275,8 @@
   "grade": "SEN",
   "region": "North",
   "is_finals": false,
-  "short": "SL2 North"
+  "short": "SL2 North",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 2 North - Reserves",
@@ -253,7 +284,8 @@
   "grade": "RES",
   "region": "North",
   "is_finals": false,
-  "short": "SL2 North Res"
+  "short": "SL2 North Res",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 2 North - Under 18's",
@@ -261,7 +293,8 @@
   "grade": "U18",
   "region": "North",
   "is_finals": false,
-  "short": "SL2 North U18"
+  "short": "SL2 North U18",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 2 South",
@@ -269,7 +302,8 @@
   "grade": "SEN",
   "region": "South",
   "is_finals": false,
-  "short": "SL2 South"
+  "short": "SL2 South",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 2 South - Reserves",
@@ -277,7 +311,8 @@
   "grade": "RES",
   "region": "South",
   "is_finals": false,
-  "short": "SL2 South Res"
+  "short": "SL2 South Res",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 2 South - Under 18's",
@@ -285,7 +320,8 @@
   "grade": "U18",
   "region": "South",
   "is_finals": false,
-  "short": "SL2 South U18"
+  "short": "SL2 South U18",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 2 (Seniors) Finals Series",
@@ -293,7 +329,8 @@
   "grade": "SEN",
   "region": "",
   "is_finals": true,
-  "short": "SL2 Finals"
+  "short": "SL2 Finals",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 2 (Reserves) Final Series",
@@ -301,7 +338,8 @@
   "grade": "RES",
   "region": "",
   "is_finals": true,
-  "short": "SL2 Res Finals"
+  "short": "SL2 Res Finals",
+  "season": 2026
  },
  {
   "league": "HPG Homes State League 2 (18s) Final Series",
@@ -309,6 +347,970 @@
   "grade": "U18",
   "region": "",
   "is_finals": true,
-  "short": "SL2 U18 Finals"
+  "short": "SL2 U18 Finals",
+  "season": 2026
+ },
+ {
+  "league": "RAA NPL",
+  "division": "NPL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "NPL",
+  "season": 2025
+ },
+ {
+  "league": "RAA NPL Reserves",
+  "division": "NPL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "NPL Res",
+  "season": 2025
+ },
+ {
+  "league": "RAA NPL Under 18's",
+  "division": "NPL",
+  "grade": "U18",
+  "region": "",
+  "is_finals": false,
+  "short": "NPL U18",
+  "season": 2025
+ },
+ {
+  "league": "Guardian Insurance Brokers Over 35's",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Brokers Over 35's",
+  "season": 2025
+ },
+ {
+  "league": "Saturday Div 3 - Red & Blue Play off",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Div 3 Red & Blue Play off",
+  "season": 2025
+ },
+ {
+  "league": "Saturday Division Eight",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division Eight",
+  "season": 2025
+ },
+ {
+  "league": "Saturday Division Seven",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division Seven",
+  "season": 2025
+ },
+ {
+  "league": "Saturday Division Six",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division Six",
+  "season": 2025
+ },
+ {
+  "league": "Saturday Division Three Blue",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division Three Blue",
+  "season": 2025
+ },
+ {
+  "league": "Saturday Division Three Red",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division Three Red",
+  "season": 2025
+ },
+ {
+  "league": "Sportal Saturday Division Two",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division Two",
+  "season": 2025
+ },
+ {
+  "league": "Sportal Saturday Premier A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Premier A",
+  "season": 2025
+ },
+ {
+  "league": "Sportal Saturday Premier B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Premier B",
+  "season": 2025
+ },
+ {
+  "league": "Sportal Saturday Premier C",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Premier C",
+  "season": 2025
+ },
+ {
+  "league": "Sportal Sunday Division Two",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division Two",
+  "season": 2025
+ },
+ {
+  "league": "Sportal Sunday Premier A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Premier A",
+  "season": 2025
+ },
+ {
+  "league": "Sportal Sunday Premier B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Premier B",
+  "season": 2025
+ },
+ {
+  "league": "Sportal Sunday Premier C",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Premier C",
+  "season": 2025
+ },
+ {
+  "league": "Sunday Division Eight",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division Eight",
+  "season": 2025
+ },
+ {
+  "league": "Sunday Division Seven",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division Seven",
+  "season": 2025
+ },
+ {
+  "league": "Sunday Division Six",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division Six",
+  "season": 2025
+ },
+ {
+  "league": "Sunday Division Three",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division Three",
+  "season": 2025
+ },
+ {
+  "league": "Saturday Division Three Reserves Blue",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division Three Res Blue",
+  "season": 2025
+ },
+ {
+  "league": "Saturday Division Three Reserves Red",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division Three Res Red",
+  "season": 2025
+ },
+ {
+  "league": "Saturday Division Two Reserves",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division Two Res",
+  "season": 2025
+ },
+ {
+  "league": "Sunday Division Three Reserves",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division Three Res",
+  "season": 2025
+ },
+ {
+  "league": "Sunday Division Two Reserves",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division Two Res",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 1",
+  "division": "SL1",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "SL1",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 1 Reserves",
+  "division": "SL1",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "SL1 Res",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 1 Under 18's",
+  "division": "SL1",
+  "grade": "U18",
+  "region": "",
+  "is_finals": false,
+  "short": "SL1 U18",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 2 North",
+  "division": "SL2",
+  "grade": "SEN",
+  "region": "North",
+  "is_finals": false,
+  "short": "SL2 North",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 2 North - Reserves",
+  "division": "SL2",
+  "grade": "RES",
+  "region": "North",
+  "is_finals": false,
+  "short": "SL2 North Res",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 2 North - Under 18's",
+  "division": "SL2",
+  "grade": "U18",
+  "region": "North",
+  "is_finals": false,
+  "short": "SL2 North U18",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 2 South",
+  "division": "SL2",
+  "grade": "SEN",
+  "region": "South",
+  "is_finals": false,
+  "short": "SL2 South",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 2 South - Reserves",
+  "division": "SL2",
+  "grade": "RES",
+  "region": "South",
+  "is_finals": false,
+  "short": "SL2 South Res",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 2 South - Under 18's",
+  "division": "SL2",
+  "grade": "U18",
+  "region": "South",
+  "is_finals": false,
+  "short": "SL2 South U18",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 2 (Seniors) Final Series",
+  "division": "SL2",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": true,
+  "short": "SL2 Finals",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 2 (Reserves) Final Series",
+  "division": "SL2",
+  "grade": "RES",
+  "region": "",
+  "is_finals": true,
+  "short": "SL2 Res Finals",
+  "season": 2025
+ },
+ {
+  "league": "HPG Homes State League 2 (18s) Final Series",
+  "division": "SL2",
+  "grade": "U18",
+  "region": "",
+  "is_finals": true,
+  "short": "SL2 U18 Finals",
+  "season": 2025
+ },
+ {
+  "league": "RAA NPL",
+  "division": "NPL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "NPL",
+  "season": 2024
+ },
+ {
+  "league": "RAA NPL Reserves",
+  "division": "NPL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "NPL Res",
+  "season": 2024
+ },
+ {
+  "league": "RAA NPL Under 18's",
+  "division": "NPL",
+  "grade": "U18",
+  "region": "",
+  "is_finals": false,
+  "short": "NPL U18",
+  "season": 2024
+ },
+ {
+  "league": "Over 35's",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Over 35's",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 2 A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 2 A",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 2 B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 2 B",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 3 A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 3 A",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 3 B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 3 B",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 4 A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 4 A",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 4 B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 4 B",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 6",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 6",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 7",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 7",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Division 8",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 8",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Premier A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Premier A",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Premier B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Premier B",
+  "season": 2024
+ },
+ {
+  "league": "Saturday Premier C",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Premier C",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 2 A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 2 A",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 2 B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 2 B",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 3 A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 3 A",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 3 B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 3 B",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 4 A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 4 A",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 4 B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 4 B",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 6",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 6",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 7",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 7",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Division 8",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 8",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Premier A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Premier A",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Premier B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Premier B",
+  "season": 2024
+ },
+ {
+  "league": "Sunday Premier C",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Premier C",
+  "season": 2024
+ },
+ {
+  "league": "State League 1",
+  "division": "SL1",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "SL1",
+  "season": 2024
+ },
+ {
+  "league": "State League 1 Reserves",
+  "division": "SL1",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "SL1 Res",
+  "season": 2024
+ },
+ {
+  "league": "State League 1 Under 18's",
+  "division": "SL1",
+  "grade": "U18",
+  "region": "",
+  "is_finals": false,
+  "short": "SL1 U18",
+  "season": 2024
+ },
+ {
+  "league": "State League 2",
+  "division": "SL2",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "SL2",
+  "season": 2024
+ },
+ {
+  "league": "State League 2 Reserves",
+  "division": "SL2",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "SL2 Res",
+  "season": 2024
+ },
+ {
+  "league": "State League 2 Under 18's",
+  "division": "SL2",
+  "grade": "U18",
+  "region": "",
+  "is_finals": false,
+  "short": "SL2 U18",
+  "season": 2024
+ },
+ {
+  "league": "RAA NPL",
+  "division": "NPL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "NPL",
+  "season": 2023
+ },
+ {
+  "league": "RAA NPL Reserves",
+  "division": "NPL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "NPL Res",
+  "season": 2023
+ },
+ {
+  "league": "RAA NPL Under 18's",
+  "division": "NPL",
+  "grade": "U18",
+  "region": "",
+  "is_finals": false,
+  "short": "NPL U18",
+  "season": 2023
+ },
+ {
+  "league": "Over 35s Division 1",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Over 35s Division 1",
+  "season": 2023
+ },
+ {
+  "league": "Over 35s Division 2",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Over 35s Division 2",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Division 2",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 2",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Division 3",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 3",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Division 4",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 4",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Division 6",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 6",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Division 7",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 7",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Premier A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Premier A",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Premier B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Premier B",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Premier C",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Premier C",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Division 2",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 2",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Division 3",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 3",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Division 4",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 4",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Division 6",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 6",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Division 7",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 7",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Division 8",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 8",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Premier A",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Premier A",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Premier B",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Premier B",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Premier C",
+  "division": "SAASL",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Premier C",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Division 2 Reserves",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 2 Res",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Division 3 Reserves",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 3 Res",
+  "season": 2023
+ },
+ {
+  "league": "Saturday Division 4 Reserves",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Saturday Division 4 Res",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Division 2 Reserves",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 2 Res",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Division 3 Reserves",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 3 Res",
+  "season": 2023
+ },
+ {
+  "league": "Sunday Division 4 Reserves",
+  "division": "SAASL",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "Sunday Division 4 Res",
+  "season": 2023
+ },
+ {
+  "league": "State League 1",
+  "division": "SL1",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "SL1",
+  "season": 2023
+ },
+ {
+  "league": "State League 1 Reserves",
+  "division": "SL1",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "SL1 Res",
+  "season": 2023
+ },
+ {
+  "league": "State League 1 Under 18's",
+  "division": "SL1",
+  "grade": "U18",
+  "region": "",
+  "is_finals": false,
+  "short": "SL1 U18",
+  "season": 2023
+ },
+ {
+  "league": "State League 2",
+  "division": "SL2",
+  "grade": "SEN",
+  "region": "",
+  "is_finals": false,
+  "short": "SL2",
+  "season": 2023
+ },
+ {
+  "league": "State League 2 Reserves",
+  "division": "SL2",
+  "grade": "RES",
+  "region": "",
+  "is_finals": false,
+  "short": "SL2 Res",
+  "season": 2023
+ },
+ {
+  "league": "State League 2 Under 18's",
+  "division": "SL2",
+  "grade": "U18",
+  "region": "",
+  "is_finals": false,
+  "short": "SL2 U18",
+  "season": 2023
  }
 ]

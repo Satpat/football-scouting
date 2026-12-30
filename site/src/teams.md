@@ -10,19 +10,25 @@ import {shortHeaders, formats, clubCell, clubInfo, GRADES, GRADE_NAME} from "./c
 import {crestHref} from "./components/crests.js";
 import {dataTable} from "./components/data-table.js";
 const teamFmt = (v, row) => clubCell(row.club, 18);
-const teams = await FileAttachment("./data/teams.csv").csv({typed: true});
-const ladders = await FileAttachment("./data/ladders.csv").csv({typed: true});
-const leagues = await FileAttachment("./data/leagues.json").json();
+import {year, leagues, seasonNav} from "./components/season-data.js";
+const teams = (await FileAttachment("./data/teams.csv").csv({typed: true})).filter(d => d.season === year);
+const ladders = (await FileAttachment("./data/ladders.csv").csv({typed: true})).filter(d => d.season === year);
 ```
+
+${seasonNav()}
 
 ```js
 // The ladders are a complete grid of competition x grade, so a single dropdown listing all
 // twelve combinations made readers scan a flat list for something they could pick on two axes.
 // Finals are their own competition rather than a grade — they have all three grades of their own.
-const compOf = (l) => l.is_finals ? `${l.division} Finals` : l.region ? `${l.division} ${l.region}` : l.division;
+const compOf = (l) => l.division === "SAASL" ? l.short : l.is_finals ? `${l.division} Finals` : l.region ? `${l.division} ${l.region}` : l.division;
 const comps = [...new Set(leagues.map(compOf))];
 const comp = view(Inputs.select(comps, {value: comps[0], label: "League"}));
-const grade = view(Inputs.select(GRADES, {value: "SEN", label: "Grade"}));
+```
+
+```js
+const grades = new Map([...GRADES].filter(([,g]) => leagues.some(l => compOf(l) === comp && l.grade === g)));
+const grade = view(Inputs.select(grades, {value: grades.values().next().value, label: "Grade"}));
 ```
 
 ```js
@@ -61,7 +67,7 @@ const tipChannels = useXg
   <div class="card ladder">
     <h2>${selected?.short ?? `${comp} ${GRADE_NAME[grade]}`} ladder</h2>
     ${enrichedLadder.length
-      ? dataTable(enrichedLadder, {columns: ladderCols, header: shortHeaders(ladderCols), format: {...formats(ladderCols), team: teamFmt}, exportFilename: `ladder-${selected?.short ?? comp}-${grade}`.replace(/\s+/g, "-")})
+      ? dataTable(enrichedLadder, {columns: ladderCols, header: shortHeaders(ladderCols), format: {...formats(ladderCols), team: teamFmt}, exportFilename: `ladder-${year}-${selected?.short ?? comp}-${grade}`.replace(/\s+/g, "-")})
       : html`<p class="muted">No ladder recorded for ${comp} ${GRADE_NAME[grade]}.</p>`}
   </div>
 

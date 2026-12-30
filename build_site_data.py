@@ -2,14 +2,15 @@
 """
 Export the scouting tables as compact static files for the Observable Framework site.
 
-    python build_site_data.py            # output/dribl_raw_2026_v2.json -> site/src/data/*
+    python build_site_data.py            # output/<run>/*.json -> site/src/data/*
 
-Writes players.csv, shortlist.csv, appearances.csv, matches.csv, teams.csv, ladders.csv,
+Writes players.csv, shortlist.csv, appearances.parquet, matches.csv, teams.csv, ladders.csv,
 labels.json (friendly column names), leagues.json (toggle order) and notes.json.
 Every exported column must have a LABELS entry; the script asserts it.
 """
 import json
 import re
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -18,9 +19,7 @@ import pandas as pd
 import build_scouting
 
 SITE_DATA = Path("site/src/data")
-PROFILES = Path("output/dribl_profiles_2026.json")
 CLUBS_CSV = SITE_DATA / "clubs.csv"
-DRIBL_PROFILE = "https://fsa.dribl.com/memberprofile?date_range=default&m={id}&season=7MNGzMbmAz&timezone=Australia%2FAdelaide"
 
 # column -> (label, short axis label, description, fmt, higher_is_better, offer as chart metric)
 # fmt: int | dec | pct | str | bool | date
@@ -441,12 +440,92 @@ def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", str(name).lower()).strip("-")
 
 
-def load_profiles():
-    if not PROFILES.exists():
-        print(f"WARNING: {PROFILES} not found — ages, headshots, careers and cup matches will be empty")
-        return {}, {}, {}
-    d = json.load(open(PROFILES))
-    return d.get("profiles", {}), d.get("careers", {}), d.get("member_matches", {})
+def check_source(run, raw, profile):
+    if raw.get("run") != run or any(raw.get(k) != profile.get(k) for k in ("run", "tenant", "season")):
+        raise ValueError(f"{run}: mismatched source files")
+    if any(m["season_hash_id"] != raw["season"] or m["tenant_hash_id"] != raw["tenant"]
+           for m in raw["mc"].values()):
+        raise ValueError(f"{run}: inconsistent match season")
+
+
+def unique_entries(rows, id_key, played_key):
+    """Keep one entry per ID. With two playing records we cannot attribute either."""
+    groups = defaultdict(list)
+    kept = []
+    conflicts = 0
+    for row in rows:
+        if row.get(id_key):
+            groups[row[id_key]].append(row)
+        else:
+            kept.append(row)
+    for group in groups.values():
+        played = [r for r in group if r.get(played_key)]
+        if len(played) > 1:
+            conflicts += 1
+        else:
+            kept.append((played or group)[0])
+    return kept, conflicts
+
+
+def mask_tracking(apps):
+    metrics = APPEARANCE_COLS[APPEARANCE_COLS.index("sofascore_rating"):]
+    apps.loc[~apps.has_sofascore, apps.columns.intersection(metrics)] = np.nan
+
+
+def clean_lineups(members):
+    conflicts = 0
+    for mid in {key.split(":")[0] for key in members}:
+        keys = [key for key in (f"{mid}:home", f"{mid}:away") if key in members]
+        played = Counter(r["user_hash_id"] for key in keys for r in members[key]
+                         if r.get("role_slug") == "player" and r.get("playing") and r.get("user_hash_id"))
+        conflicts += sum(n > 1 for n in played.values())
+        for key in keys:
+            # Bench listings are team-specific, but a player can only play for one side.
+            players = [r for r in members[key] if r.get("role_slug") == "player"
+                       and played[r.get("user_hash_id")] <= 1]
+            members[key], _ = unique_entries(players, "user_hash_id", "playing")
+    return conflicts
+
+
+def combine_profiles(year, sources):
+    profiles, careers, matches = {}, {}, {}
+    for source in sources:
+        profiles.update(source["profiles"])
+        for pid, rows in source["careers"].items():
+            careers.setdefault(pid, []).extend(c for c in rows if str(c["season_name"]).split()[-1] == str(year))
+        for pid, rows in source["member_matches"].items():
+            matches.setdefault(pid, []).extend(rows)
+    return profiles, careers, matches
+
+
+def source_path(root, kind):
+    complete = root / f"{kind}.json"
+    reviewed = root.name == "SAASL_2024" or (
+        kind == "profiles" and root.name in {"FSA_2023", "FSA_2024", "FSA_2025"})
+    return root / f"{kind}.partial.json" if reviewed and not complete.exists() else complete
+
+
+def load_year(year):
+    raw = {"fixtures": [], "leagues": [], "members": {}, "mc": {}, "ladders": {}}
+    sources, links, timestamps = [], {}, []
+    for run in (f"FSA_{year}", "SAASL_WINTER_2023" if year == 2023 else f"SAASL_{year}"):
+        root = Path("output") / run
+        data = build_scouting.load_raw(source_path(root, "raw"))
+        profile = build_scouting.load_raw(source_path(root, "profiles"))
+        check_source(run, data, profile)
+        timestamps.append(data["extracted_at"])
+        sources.append(profile)
+        host = run.split("_")[0].lower()
+        links[host] = f"https://{host}.dribl.com/memberprofile?date_range=default&m={{id}}&season={data['season']}&timezone=Australia%2FAdelaide"
+        for k in ("fixtures", "leagues"):
+            raw[k].extend(data[k])
+        for k in ("members", "mc", "ladders"):
+            if raw[k].keys() & data[k].keys():
+                raise ValueError(f"{run}: overlapping {k}")
+            raw[k].update(data[k])
+    raw["extracted_at"] = min(timestamps)
+    raw["conflicts"] = clean_lineups(raw["members"])
+    return raw, links, combine_profiles(year, sources)
 
 
 def profile_frame(profiles: dict) -> pd.DataFrame:
@@ -454,7 +533,6 @@ def profile_frame(profiles: dict) -> pd.DataFrame:
     for pid, p in profiles.items():
         clubs = p.get("player_clubs") or []
         rows.append({"player_id": pid, "age": p.get("age"), "nationality": p.get("nationality"), "flag": flag_of(p.get("nationality")), "headshot": p.get("image"),
-                     "dribl_url": DRIBL_PROFILE.format(id=pid),
                      "_club_colors": {c.get("name"): (c.get("color"), c.get("accent")) for c in clubs}})
     return pd.DataFrame(rows)
 
@@ -468,7 +546,7 @@ def career_frame(careers: dict) -> pd.DataFrame:
                          "played": c.get("played"), "started": c.get("started"), "minutes": c.get("minutes"), "goals": c.get("goals"),
                          "yellow_cards": c.get("yellow_cards"), "red_cards": c.get("red_cards"), "votes": c.get("votes"),
                          "clean_sheets": c.get("clean_sheets"), "was_goalkeeper": bool(c.get("was_goalkeeper"))})
-    return pd.DataFrame(rows).sort_values(["player_id", "season"])
+    return pd.DataFrame(rows, columns=CAREER_COLS).sort_values(["player_id", "season"])
 
 
 def member_match_frame(member_matches: dict, known_matches: set, player_teams: dict, player_clubs: dict, app_play: pd.DataFrame = None) -> pd.DataFrame:
@@ -502,8 +580,7 @@ def member_match_frame(member_matches: dict, known_matches: set, player_teams: d
             else:
                 own, opp = (hs, as_) if side == "home" else (as_, hs)
                 result = "W" if own > opp else "D" if own == opp else "L"
-            date = pd.to_datetime(m.get("date"), utc=True, errors="coerce")
-            rows.append({"player_id": pid, "date": date.tz_convert("Australia/Adelaide").strftime("%Y-%m-%d %H:%M") if pd.notna(date) else "",
+            rows.append({"player_id": pid, "date": m.get("date"),
                          "comp": m.get("comp_name"), "league": m.get("league_name"), "full_round": m.get("full_round") or m.get("round"),
                          "home_team": strip(m.get("home_team_name")), "away_team": strip(m.get("away_team_name")),
                          "home_club": m.get("home_club_name"), "away_club": m.get("away_club_name"),
@@ -513,7 +590,10 @@ def member_match_frame(member_matches: dict, known_matches: set, player_teams: d
                          "red_cards": m.get("red_card_count"), "votes": m.get("votes"), "is_captain": bool(m.get("is_captain")),
                          "is_goalkeeper": bool(m.get("is_goalkeeper")), "clean_sheet": bool(m.get("clean_sheet")),
                          "match_hash_id": m.get("match_hash_id"), "in_dataset": m.get("match_hash_id") in known_matches})
+    if not rows:
+        return pd.DataFrame(columns=MEMBER_MATCH_COLS)
     df = pd.DataFrame(rows)
+    df["date"] = pd.to_datetime(df.date, utc=True, errors="coerce", format="mixed").dt.tz_convert("Australia/Adelaide").dt.strftime("%Y-%m-%d %H:%M")
     if not df.empty and app_play is not None and not app_play.empty:
         sofa_cols = ["player_id", "match_hash_id", "sofascore_rating", "assists", "xg", "xa", "key_passes"]
         avail_sofa = [c for c in sofa_cols if c in app_play.columns]
@@ -537,19 +617,23 @@ def chat_copies(data_dir):
     out = data_dir / "chat"
     out.mkdir(exist_ok=True)
     for csv in sorted(data_dir.glob("*.csv")):
-        duckdb.sql(f"COPY (FROM read_csv('{csv}')) TO '{out / csv.stem}.parquet' (FORMAT parquet)")
+        files = [str(csv)]
+        if csv.stem in ("players", "shortlist"):
+            files.extend(str(data_dir / str(y) / csv.name) for y in (2023, 2024, 2025))
+        duckdb.sql(f"COPY (FROM read_csv({files}, sample_size=-1)) TO '{out / csv.stem}.parquet' (FORMAT parquet)")
 
 
-def main():
-    tables = build_scouting.compute()
-    profiles, careers, member_matches = load_profiles()
+def year_exports(year):
+    raw, links, (profiles, careers, member_matches) = load_year(year)
+    tables = build_scouting.compute_tables(raw, build_scouting.SOFA_ENRICHED if year == 2026 else None)
     season, shortlist, app = tables["Player Season"], tables["Shortlist"], tables["Appearances"]
     matches, ctx, ladders = tables["Matches"], tables["Team Context"], tables["Ladders"]
 
     season = season.copy()
     season["hidden_gem"] = (season.grade != "SEN") & (season.sen_minutes == 0)
     season["role"] = season.role.fillna("Outfield")
-    app_play = app[app.playing]
+    app_play = app[app.playing].copy()
+    mask_tracking(app_play)
 
     # profile fields: age, nationality, headshot, DRIBL link, club colours; crest key from clubs.csv
     for c in ("age", "nationality", "flag", "headshot", "dribl_url", "club_color", "club_accent"):
@@ -557,12 +641,16 @@ def main():
     if profiles:
         pf = profile_frame(profiles).set_index("player_id")
         season = season.join(pf.drop(columns=["_club_colors"]), on="player_id", rsuffix="_p")
-        for c in ("age", "nationality", "flag", "headshot", "dribl_url"):
+        for c in ("age", "nationality", "flag", "headshot"):
             season[c] = season.pop(f"{c}_p")
         colors = season.apply(lambda r: (pf.loc[r.player_id, "_club_colors"].get(r.club) if r.player_id in pf.index else None) or (None, None), axis=1)
         season["club_color"] = [c[0] for c in colors]
         season["club_accent"] = [c[1] for c in colors]
     season["club_slug"] = season.club.map(slugify)
+    season["dribl_url"] = [links["saasl" if div == "SAASL" else "fsa"].format(id=pid)
+                            for div, pid in zip(season.division, season.player_id)]
+    if year != 2026:
+        season["age"] = np.nan
 
     # Emerging Senior: U21 playing Senior NPL with Sofascore rating >= 7.0 or xG+xA/90 >= 0.40
     is_u21 = (season.age.notna() & (season.age <= 21)) | season.u18_player
@@ -599,37 +687,62 @@ def main():
         "teams.csv": tidy(ctx, TEAM_COLS),
         "ladders.csv": tidy(ladders, LADDER_COLS),
     }
-    if careers:
-        exports["careers.csv"] = tidy(career_frame(careers), CAREER_COLS)
-    if member_matches:
-        player_teams = app_play.groupby("player_id").team_id.agg(set).to_dict()
-        player_clubs = app_play.groupby("player_id").club.agg(set).to_dict()
-        exports["member_matches.parquet"] = tidy(member_match_frame(member_matches, set(matches.match_hash_id), player_teams, player_clubs, app_play=app_play), MEMBER_MATCH_COLS, bool_as_text=False)
+    exports["careers.csv"] = tidy(career_frame(careers), CAREER_COLS)
+    history_conflicts = 0
+    for pid, rows in member_matches.items():
+        member_matches[pid], conflicts = unique_entries(rows, "match_hash_id", "played")
+        history_conflicts += conflicts
+    player_teams = app_play.groupby("player_id").team_id.agg(lambda ids: {t.split(":")[0] for t in ids}).to_dict()
+    player_clubs = app_play.groupby("player_id").club.agg(set).to_dict()
+    exports["member_matches.parquet"] = tidy(member_match_frame(member_matches, set(matches.match_hash_id), player_teams, player_clubs, app_play=app_play), MEMBER_MATCH_COLS, bool_as_text=False)
     for name, df in exports.items():
+        if name != "careers.csv":
+            df["season"] = year
         missing = [c for c in df.columns if c not in LABELS]
         assert not missing, f"{name}: no LABELS entry for {missing}"
+
+    leagues = matches[["league", "division", "grade"]].drop_duplicates("league")
+    leagues["is_finals"] = leagues.league.str.contains("Final")
+    meta = {"extracted_at": raw["extracted_at"], "season": year, "matches": len(matches),
+            "profiles": len(profiles), "with_age": int(season.age.notna().sum()) if "age" in season else 0,
+            "players": int(season.player_id.nunique()), "player_seasons": len(season), "teams": len(ctx),
+            "appearances": len(app_play), "leagues": len(leagues)}
+    meta["missing_profiles"] = len(set(season.player_id) - profiles.keys())
+    meta["missing_lineups"] = 2 * len(matches) - len(raw["members"])
+    meta["empty_lineups"] = sum(not v for v in raw["members"].values())
+    meta["unidentified_appearances"] = int(app_play.player_id.isna().sum())
+    meta["conflicts"] = raw["conflicts"]
+    meta["history_conflicts"] = history_conflicts
+    return exports, meta, [dict(l, season=year) for l in league_order(leagues)]
+
+
+def main():
+    frames, seasons, leagues = {}, [], []
+    for year in range(2026, 2022, -1):
+        exports, meta, year_leagues = year_exports(year)
+        seasons.append(meta)
+        leagues.extend(year_leagues)
+        for name, df in exports.items():
+            if name in ("players.csv", "shortlist.csv"):
+                directory = SITE_DATA if year == 2026 else SITE_DATA / str(year)
+                directory.mkdir(exist_ok=True)
+                df.to_csv(directory / name, index=False)
+                continue
+            frames.setdefault(name, []).append(df)
+    for name, parts in frames.items():
+        df = pd.concat(parts, ignore_index=True)
         if name.endswith(".parquet"):
             df.to_parquet(SITE_DATA / name, index=False)
         else:
             df.to_csv(SITE_DATA / name, index=False)
-        print(f"{name}: {len(df)} rows x {len(df.columns)} cols, {(SITE_DATA / name).stat().st_size / 1e6:.2f} MB")
-
+        print(name, len(df))
     chat_copies(SITE_DATA)
-
     labels = {c: {"label": v[0], "short": v[1], "desc": v[2], "fmt": v[3], "higher_is_better": v[4], "metric": v[5]}
               for c, v in LABELS.items()}
     (SITE_DATA / "labels.json").write_text(json.dumps(labels, indent=1))
-
-    leagues = matches[["league", "division", "grade"]].drop_duplicates("league")
-    leagues["is_finals"] = leagues.league.str.contains("Final")
-    (SITE_DATA / "leagues.json").write_text(json.dumps(league_order(leagues), indent=1))
+    (SITE_DATA / "leagues.json").write_text(json.dumps(leagues, indent=1))
     (SITE_DATA / "notes.json").write_text(json.dumps([{"topic": t, "note": n} for t, n in build_scouting.NOTES], indent=1))
-    meta = {"extracted_at": tables["raw"].get("extracted_at"), "season": "2026", "matches": len(matches),
-            "profiles": len(profiles), "with_age": int(season.age.notna().sum()) if "age" in season else 0,
-            "players": int(season.player_id.nunique()), "player_seasons": len(season), "teams": len(ctx),
-            "appearances": len(app_play), "leagues": len(leagues)}
-    (SITE_DATA / "meta.json").write_text(json.dumps(meta, indent=1))
-    print("labels.json, leagues.json, notes.json, meta.json written;", meta)
+    (SITE_DATA / "meta.json").write_text(json.dumps({"seasons": seasons}, indent=1))
 
 
 if __name__ == "__main__":

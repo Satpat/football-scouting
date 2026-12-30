@@ -10,11 +10,13 @@ sql:
 ```js
 import {labels, label, short, describe, fmt, iconHeaders, formats, metricOptions, groupMetricSelect, crest, clubCell, shortLeague, shortLeagueOnly, GRADES, GRADE_NAME, GRADE_COLORS, withTooltip} from "./components/labels.js";
 import {gemMark} from "./components/icons.js";
-const players = await FileAttachment("./data/players.csv").csv({typed: true});
-const leagues = await FileAttachment("./data/leagues.json").json();
-const meta = await FileAttachment("./data/meta.json").json();
-const playerCols = Object.keys(players[0]);
+import {loadPlayers, year, meta, leagues, seasonNav} from "./components/season-data.js";
+import {playerLink} from "./components/seasons.js";
+const players = await loadPlayers();
+const playerCols = Object.keys(players[0]).filter(c => players.some(d => d[c] != null));
 ```
+
+${seasonNav()}
 
 <p class="muted">${meta.matches.toLocaleString()} matches · ${meta.players.toLocaleString()} players · ${meta.appearances.toLocaleString()} appearances · State League 1 &amp; 2, the NPL and SAASL, all grades.</p>
 
@@ -24,8 +26,8 @@ const playerCols = Object.keys(players[0]);
 ```js
 const role = view(Inputs.radio(["All", "Outfield", "GK"], {value: "All", label: "Role"}));
 const gemsOnly = view(withTooltip(Inputs.toggle({label: "💎 Hidden gems only", value: false}), "Active in Reserves/U18 with 0 senior minutes across the season."));
-const emergingOnly = view(withTooltip(Inputs.toggle({label: "⚡ Emerging seniors only", value: false}), "U21 players in Senior NPL with Sofascore rating ≥ 7.0 or (xG/90 + xA/90) ≥ 0.40."));
-const undervaluedOnly = view(withTooltip(Inputs.toggle({label: "🎯 Undervalued only", value: false}), "Players on bottom-half NPL teams (min 450 minutes) with duel win rate ≥ 60% or passing accuracy ≥ 80%."));
+const emergingOnly = view(withTooltip(Inputs.toggle({label: "⚡ Emerging seniors only", value: false, disabled: year !== 2026}), "U21 players in Senior NPL with Sofascore rating ≥ 7.0 or (xG/90 + xA/90) ≥ 0.40."));
+const undervaluedOnly = view(withTooltip(Inputs.toggle({label: "🎯 Undervalued only", value: false, disabled: year !== 2026}), "Players on bottom-half NPL teams (min 450 minutes) with duel win rate ≥ 60% or passing accuracy ≥ 80%."));
 ```
   </div>
   <div class="preset-stack">
@@ -39,7 +41,7 @@ const PRESETS = {
   duels: {label: "Duels (Duels/90 vs Win %)", x: "duels_p90", y: "duel_win_pct"},
   retention: {label: "Retention (Passes/90 vs Pass %)", x: "passes_p90", y: "pass_acc_pct"},
 };
-const preset = view(Inputs.radio(new Map(Object.entries(PRESETS).map(([k, v]) => [v.label, k])), {value: "custom", label: "Preset"}));
+const preset = view(Inputs.radio(new Map(Object.entries(PRESETS).filter(([k,v]) => k === "custom" || playerCols.includes(v.x) && playerCols.includes(v.y)).map(([k, v]) => [v.label, k])), {value: "custom", label: "Preset", disabled: year !== 2026}));
 ```
   </div>
   <div>
@@ -185,7 +187,7 @@ function detail(d) {
       ${crest(d.club, 28)}
       <div>
         <h2>
-          <a href="./player?id=${d.player_id}&team=${d.team_id}">
+          <a href=${playerLink(d)}>
             ${d.player_name}
           </a>
         </h2>
@@ -219,7 +221,7 @@ function detail(d) {
     </div>
 
     <div class="player-links">
-      <a href="./player?id=${d.player_id}&team=${d.team_id}">
+      <a href=${playerLink(d)}>
         <b>Open full profile →</b>
       </a>
       ·

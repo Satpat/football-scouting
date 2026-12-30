@@ -53,6 +53,8 @@ def grade_of(league: str) -> str:
 
 
 DIVISION_BY_COMPETITION = {
+    "State League 1": "SL1",
+    "State League 2": "SL2",
     "HPG Homes State League 1": "SL1",
     "HPG Homes State League 2": "SL2",
     "RAA National Premier League": "NPL",
@@ -266,6 +268,17 @@ def goal_timeline(m: dict, match_len: int) -> list:
 # appearances
 # ---------------------------------------------------------------------------
 
+def scope_shared_teams(matches, ladders):
+    # SAASL 2023 used the same team ID in two regular divisions.
+    regular = ladders.loc[~ladders.is_finals, "team_id"]
+    shared = regular[regular.duplicated()]
+    if shared.empty:
+        return
+    for frame, col in ((matches, "home_team_id"), (matches, "away_team_id"), (ladders, "team_id")):
+        mask = frame[col].isin(shared)
+        frame.loc[mask, col] = frame.loc[mask, col] + ":" + frame.loc[mask, "league_id"]
+
+
 def build_appearances(raw: dict, matches: pd.DataFrame, ladders: pd.DataFrame, sofa: dict = None) -> pd.DataFrame:
     meta = matches.set_index("match_hash_id")
     reg = ladders[~ladders["is_finals"]].set_index("team_id")
@@ -346,15 +359,16 @@ def build_appearances(raw: dict, matches: pd.DataFrame, ladders: pd.DataFrame, s
                             ga_on += 1
             full_match = playing and start == 0 and end == match_len
 
-            opp_lad = reg.loc[opp] if opp in reg.index else None
+            opp_id = mm[f"{opp_side}_team_id"]
+            opp_lad = reg.loc[opp_id] if opp_id in reg.index else None
             sa = sofa_apps.get(f"{mid}:{p['user_hash_id']}", {})
             rows.append({
                 "player_id": p["user_hash_id"],
                 "player_name": f"{p.get('first_name', '')} {p.get('last_name', '')}".strip(),
-                "team_id": team, "team": m[f"{side}_team_name"], "club": m[f"{side}_club_name"],
+                "team_id": mm[f"{side}_team_id"], "team": m[f"{side}_team_name"], "club": m[f"{side}_club_name"],
                 "league": mm["league"], "grade": mm["grade"], "division": mm["division"], "is_finals": mm["is_finals"],
                 "match_hash_id": mid, "fixture_id": mm["fixture_id"], "date_local": mm["date_local"], "round": mm["round"],
-                "opponent": m[f"{opp_side}_team_name"], "opponent_id": opp, "home_away": "H" if side == "home" else "A",
+                "opponent": m[f"{opp_side}_team_name"], "opponent_id": opp_id, "home_away": "H" if side == "home" else "A",
                 "team_gf": gf, "team_ga": ga, "result": "W" if points == 3 else "D" if points == 1 else "L", "points": points,
                 "opp_ladder_pos": None if opp_lad is None else opp_lad["position"],
                 "opp_top_half": None if opp_lad is None else bool(opp_lad["top_half"]),
@@ -902,12 +916,16 @@ def run_checks(raw, matches, app, season, events):
 
 def compute(raw_path: Path = RAW, sofa_path: Path = SOFA_ENRICHED) -> dict:
     """Build every table from the raw dump and return them (no files written)."""
-    raw = load_raw(raw_path)
-    sofa = load_sofascore(sofa_path)
+    return compute_tables(load_raw(raw_path), sofa_path)
+
+
+def compute_tables(raw: dict, sofa_path=None) -> dict:
+    sofa = load_sofascore(sofa_path) if sofa_path else {}
     if sofa:
         print(f"Loaded Sofascore enrichment from {sofa_path}")
     matches = build_matches(raw, sofa)
     ladders = build_ladders(raw)
+    scope_shared_teams(matches, ladders)
     events = build_events(raw, matches)
     app = build_appearances(raw, matches, ladders, sofa)
     ctx = build_team_context(matches, app, ladders)
